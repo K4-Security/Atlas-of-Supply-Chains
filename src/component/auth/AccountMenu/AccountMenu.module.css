@@ -1,0 +1,88 @@
+.wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-medium);
+  color: var(--color-text);
+  font-size: var(--font-size-small);
+}
+
+.trigger:hover {
+  background: var(--color-bg-subtle);
+}
+
+.email,
+.chevron {
+  display: none;
+}
+
+.email {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  right: 0;
+  display: grid;
+  gap: var(--space-1);
+  width: max-content;
+  min-width: 220px;
+  max-width: min(320px, calc(100vw - 2 * var(--page-padding-mobile)));
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-overlay);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.signedInAs {
+  font-size: var(--font-size-xsmall);
+  color: var(--color-text-muted);
+}
+
+.panelEmail {
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.company {
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+
+.logout {
+  min-height: var(--touch-min);
+  margin-top: var(--space-2);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-medium);
+  font-size: var(--font-size-small);
+  font-weight: 700;
+}
+
+.logout:hover {
+  background: var(--color-bg-subtle);
+}
+
+@media (--laptop-up) {
+  .email,
+  .chevron {
+    display: inline;
+  }
+}

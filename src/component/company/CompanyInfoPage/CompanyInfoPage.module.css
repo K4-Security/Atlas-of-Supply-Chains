@@ -1,0 +1,19 @@
+.basicFields {
+  display: grid;
+  grid-template-columns: max-content minmax(max-content, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  overflow-x: auto;
+  font-size: var(--font-size-small);
+  white-space: nowrap;
+}
+
+.basicFields dt {
+  color: var(--color-text-muted);
+}
+
+.verifiedIcon {
+  flex: none;
+  margin-inline-end: var(--space-1);
+}

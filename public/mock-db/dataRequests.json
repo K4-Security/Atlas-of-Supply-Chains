@@ -1,0 +1,1886 @@
+[
+  {
+    "id": "dr-buyer-3a01",
+    "requesterId": "company-buyer",
+    "supplierId": "co-3a01",
+    "items": [
+      {
+        "id": "dr-buyer-3a01-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3a01/carbon-footprint",
+        "updatedAt": "2026-01-25T04:20:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/3a01/carbon-footprint",
+          "updatedAt": "2026-01-25T04:20:00.000Z"
+        }
+      },
+      {
+        "id": "dr-buyer-3a01-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3a01/material-composition",
+        "updatedAt": "2026-01-24T07:20:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/3a01/material-composition",
+          "updatedAt": "2026-01-24T07:20:00.000Z"
+        }
+      },
+      {
+        "id": "dr-buyer-3a01-i3",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3a01/origin-certificate",
+        "updatedAt": "2026-01-24T06:20:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/3a01/origin-certificate",
+          "updatedAt": "2026-01-24T06:20:00.000Z"
+        }
+      },
+      {
+        "id": "dr-buyer-3a01-i4",
+        "name": "RECYCLED_CONTENT",
+        "sampleCode": "RECYCLED_CONTENT",
+        "required": false,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3a01/recycled-content",
+        "updatedAt": "2026-01-26T10:20:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/3a01/recycled-content",
+          "updatedAt": "2026-01-26T10:20:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-02-05",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-01-22T04:20:00.000Z",
+    "status": "APPROVED",
+    "approvedAt": "2026-02-11T02:10:00.000Z",
+    "submittedAt": "2026-01-26T10:20:00.000Z"
+  },
+  {
+    "id": "dr-buyer-3a04",
+    "requesterId": "company-buyer",
+    "supplierId": "co-3a04",
+    "items": [
+      {
+        "id": "dr-buyer-3a04-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3a04/carbon-footprint",
+        "updatedAt": "2026-03-17T07:00:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/3a04/carbon-footprint",
+          "updatedAt": "2026-03-17T07:00:00.000Z"
+        }
+      },
+      {
+        "id": "dr-buyer-3a04-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3a04/material-composition",
+        "updatedAt": "2026-03-14T09:00:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/3a04/material-composition",
+          "updatedAt": "2026-03-14T09:00:00.000Z"
+        }
+      },
+      {
+        "id": "dr-buyer-3a04-i3",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3a04/origin-certificate",
+        "updatedAt": "2026-03-16T05:00:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/3a04/origin-certificate",
+          "updatedAt": "2026-03-16T05:00:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-03-27",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-03-13T03:00:00.000Z",
+    "status": "APPROVED",
+    "approvedAt": "2026-04-02T07:50:00.000Z",
+    "submittedAt": "2026-03-17T07:00:00.000Z"
+  },
+  {
+    "id": "dr-buyer-3a03",
+    "requesterId": "company-buyer",
+    "supplierId": "co-3a03",
+    "items": [
+      {
+        "id": "dr-buyer-3a03-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3a03/carbon-footprint",
+        "updatedAt": "2026-10-11T05:10:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/3a03/carbon-footprint",
+          "updatedAt": "2026-10-11T05:10:00.000Z"
+        }
+      },
+      {
+        "id": "dr-buyer-3a03-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3a03/material-composition",
+        "updatedAt": "2026-10-13T08:10:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/3a03/material-composition",
+          "updatedAt": "2026-10-13T08:10:00.000Z"
+        }
+      },
+      {
+        "id": "dr-buyer-3a03-i3",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3a03/origin-certificate",
+        "updatedAt": "2026-10-12T10:10:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/3a03/origin-certificate",
+          "updatedAt": "2026-10-12T10:10:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-10-23",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-10-09T04:10:00.000Z",
+    "status": "APPROVED",
+    "approvedAt": "2026-10-24T01:20:00.000Z",
+    "submittedAt": "2026-10-13T08:10:00.000Z"
+  },
+  {
+    "id": "dr-buyer-3a02",
+    "requesterId": "company-buyer",
+    "supplierId": "co-3a02",
+    "items": [
+      {
+        "id": "dr-buyer-3a02-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3a02/carbon-footprint",
+        "updatedAt": "2026-11-07T06:30:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/3a02/carbon-footprint",
+          "updatedAt": "2026-11-07T06:30:00.000Z"
+        }
+      },
+      {
+        "id": "dr-buyer-3a02-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3a02/material-composition",
+        "updatedAt": "2026-11-05T07:30:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/3a02/material-composition",
+          "updatedAt": "2026-11-05T07:30:00.000Z"
+        }
+      },
+      {
+        "id": "dr-buyer-3a02-i3",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3a02/origin-certificate",
+        "updatedAt": "2026-11-07T07:30:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/3a02/origin-certificate",
+          "updatedAt": "2026-11-07T07:30:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-11-17",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-11-03T04:30:00.000Z",
+    "status": "APPROVED",
+    "approvedAt": "2026-11-18T07:00:00.000Z",
+    "submittedAt": "2026-11-07T07:30:00.000Z"
+  },
+  {
+    "id": "dr-buyer-3a01-2",
+    "requesterId": "company-buyer",
+    "supplierId": "co-3a01",
+    "items": [
+      {
+        "id": "dr-buyer-3a01-2-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3a01/carbon-footprint",
+        "updatedAt": "2026-11-30T02:50:00.000Z"
+      },
+      {
+        "id": "dr-buyer-3a01-2-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3a01/material-composition",
+        "updatedAt": "2026-11-28T06:50:00.000Z"
+      },
+      {
+        "id": "dr-buyer-3a01-2-i3",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "MISMATCH",
+        "method": "LINK",
+        "value": "https://data.example.com/3a01/origin-certificate-old",
+        "updatedAt": "2026-11-28T03:50:00.000Z",
+        "reason": "VALUE_MISMATCH"
+      },
+      {
+        "id": "dr-buyer-3a01-2-i4",
+        "name": "RECYCLED_CONTENT",
+        "sampleCode": "RECYCLED_CONTENT",
+        "required": false,
+        "status": "MISSING"
+      }
+    ],
+    "dueDate": "2026-12-10",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-11-26T02:50:00.000Z",
+    "status": "OPEN"
+  },
+  {
+    "id": "dr-buyer-3a03-2",
+    "requesterId": "company-buyer",
+    "supplierId": "co-3a03",
+    "items": [
+      {
+        "id": "dr-buyer-3a03-2-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3a03/carbon-footprint",
+        "updatedAt": "2026-11-20T04:20:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/3a03/carbon-footprint",
+          "updatedAt": "2026-11-20T04:20:00.000Z"
+        }
+      },
+      {
+        "id": "dr-buyer-3a03-2-i2",
+        "name": "CODE_OF_CONDUCT",
+        "sampleCode": "CODE_OF_CONDUCT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3a03/code-of-conduct",
+        "updatedAt": "2026-11-19T01:20:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/3a03/code-of-conduct",
+          "updatedAt": "2026-11-19T01:20:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-12-02",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-11-18T00:20:00.000Z",
+    "status": "OPEN",
+    "submittedAt": "2026-11-20T04:20:00.000Z"
+  },
+  {
+    "id": "dr-buyer-3a02-2",
+    "requesterId": "company-buyer",
+    "supplierId": "co-3a02",
+    "items": [
+      {
+        "id": "dr-buyer-3a02-2-i1",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3a02/origin-certificate",
+        "updatedAt": "2026-12-02T11:00:00.000Z"
+      },
+      {
+        "id": "dr-buyer-3a02-2-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "MISSING"
+      }
+    ],
+    "dueDate": "2026-12-13",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-11-29T08:00:00.000Z",
+    "status": "OPEN",
+    "extension": {
+      "until": "2026-12-20",
+      "reason": "We are waiting for composition data from our own supplier.",
+      "status": "REQUESTED",
+      "requestedAt": "2026-12-07T02:20:00.000Z"
+    }
+  },
+  {
+    "id": "dr-buyer-3a02-3",
+    "requesterId": "company-buyer",
+    "supplierId": "co-3a02",
+    "items": [
+      {
+        "id": "dr-buyer-3a02-3-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3a02/carbon-footprint",
+        "updatedAt": "2026-08-14T08:50:00.000Z"
+      },
+      {
+        "id": "dr-buyer-3a02-3-i2",
+        "name": "SAFETY_DATA_SHEET",
+        "sampleCode": "SAFETY_DATA_SHEET",
+        "required": true,
+        "status": "MISSING"
+      }
+    ],
+    "dueDate": "2026-08-24",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-08-10T05:50:00.000Z",
+    "status": "CANCELLED",
+    "cancelledAt": "2026-08-30T01:00:00.000Z"
+  },
+  {
+    "id": "dr-buyer-3x02",
+    "requesterId": "company-buyer",
+    "supplierId": "co-3x02",
+    "items": [
+      {
+        "id": "dr-buyer-3x02-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3x02/carbon-footprint",
+        "updatedAt": "2026-07-12T05:40:00.000Z"
+      },
+      {
+        "id": "dr-buyer-3x02-i2",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "MISSING"
+      }
+    ],
+    "dueDate": "2026-07-25",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-07-11T01:40:00.000Z",
+    "status": "CANCELLED",
+    "cancelledAt": "2026-10-29T08:20:00.000Z"
+  },
+  {
+    "id": "dr-buyer-3a04-2",
+    "requesterId": "company-buyer",
+    "supplierId": "co-3a04",
+    "items": [
+      {
+        "id": "dr-buyer-3a04-2-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "MISSING"
+      },
+      {
+        "id": "dr-buyer-3a04-2-i2",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "MISSING"
+      }
+    ],
+    "dueDate": "2026-12-04",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-11-20T07:30:00.000Z",
+    "status": "OPEN"
+  },
+  {
+    "id": "dr-3c01-buyer",
+    "requesterId": "co-3c01",
+    "supplierId": "company-buyer",
+    "items": [
+      {
+        "id": "dr-3c01-buyer-i1",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/company-buyer/origin-certificate",
+        "updatedAt": "2026-10-03T06:50:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/company-buyer/origin-certificate",
+          "updatedAt": "2026-10-03T06:50:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-10-13",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-09-29T02:50:00.000Z",
+    "status": "APPROVED",
+    "approvedAt": "2026-10-14T03:00:00.000Z",
+    "submittedAt": "2026-10-03T06:50:00.000Z"
+  },
+  {
+    "id": "dr-3c01-buyer-2",
+    "requesterId": "co-3c01",
+    "supplierId": "company-buyer",
+    "items": [
+      {
+        "id": "dr-3c01-buyer-2-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/company-buyer/carbon-footprint",
+        "updatedAt": "2026-11-29T10:20:00.000Z"
+      },
+      {
+        "id": "dr-3c01-buyer-2-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "MISSING"
+      }
+    ],
+    "dueDate": "2026-12-12",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-11-28T04:20:00.000Z",
+    "status": "OPEN"
+  },
+  {
+    "id": "dr-3a01-6t01",
+    "requesterId": "co-3a01",
+    "supplierId": "co-6t01",
+    "items": [
+      {
+        "id": "dr-3a01-6t01-i1",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/6t01/material-composition",
+        "updatedAt": "2026-11-09T07:10:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/6t01/material-composition",
+          "updatedAt": "2026-11-09T07:10:00.000Z"
+        }
+      },
+      {
+        "id": "dr-3a01-6t01-i2",
+        "name": "RECYCLED_CONTENT",
+        "sampleCode": "RECYCLED_CONTENT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/6t01/recycled-content",
+        "updatedAt": "2026-11-09T02:10:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/6t01/recycled-content",
+          "updatedAt": "2026-11-09T02:10:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-11-22",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-11-08T01:10:00.000Z",
+    "status": "OPEN",
+    "submittedAt": "2026-11-09T07:10:00.000Z"
+  },
+  {
+    "id": "dr-3a01-6t02",
+    "requesterId": "co-3a01",
+    "supplierId": "co-6t02",
+    "items": [
+      {
+        "id": "dr-3a01-6t02-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/6t02/carbon-footprint",
+        "updatedAt": "2026-09-02T07:40:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/6t02/carbon-footprint",
+          "updatedAt": "2026-09-02T07:40:00.000Z"
+        }
+      },
+      {
+        "id": "dr-3a01-6t02-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/6t02/material-composition",
+        "updatedAt": "2026-08-31T12:40:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/6t02/material-composition",
+          "updatedAt": "2026-08-31T12:40:00.000Z"
+        }
+      },
+      {
+        "id": "dr-3a01-6t02-i3",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/6t02/origin-certificate",
+        "updatedAt": "2026-09-03T12:40:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/6t02/origin-certificate",
+          "updatedAt": "2026-09-03T12:40:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-09-13",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-08-30T06:40:00.000Z",
+    "status": "APPROVED",
+    "approvedAt": "2026-09-14T00:20:00.000Z",
+    "submittedAt": "2026-09-03T12:40:00.000Z"
+  },
+  {
+    "id": "dr-3a02-6t03",
+    "requesterId": "co-3a02",
+    "supplierId": "co-6t03",
+    "items": [
+      {
+        "id": "dr-3a02-6t03-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/6t03/carbon-footprint",
+        "updatedAt": "2026-09-01T08:40:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/6t03/carbon-footprint",
+          "updatedAt": "2026-09-01T08:40:00.000Z"
+        }
+      },
+      {
+        "id": "dr-3a02-6t03-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/6t03/material-composition",
+        "updatedAt": "2026-09-03T07:40:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/6t03/material-composition",
+          "updatedAt": "2026-09-03T07:40:00.000Z"
+        }
+      },
+      {
+        "id": "dr-3a02-6t03-i3",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/6t03/origin-certificate",
+        "updatedAt": "2026-09-03T07:40:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/6t03/origin-certificate",
+          "updatedAt": "2026-09-03T07:40:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-09-13",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-08-30T04:40:00.000Z",
+    "status": "APPROVED",
+    "approvedAt": "2026-09-14T06:50:00.000Z",
+    "submittedAt": "2026-09-03T07:40:00.000Z"
+  },
+  {
+    "id": "dr-3c02-buyer",
+    "requesterId": "co-3c02",
+    "supplierId": "company-buyer",
+    "items": [
+      {
+        "id": "dr-3c02-buyer-i1",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/company-buyer/material-composition",
+        "updatedAt": "2026-02-12T05:30:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/company-buyer/material-composition",
+          "updatedAt": "2026-02-12T05:30:00.000Z"
+        }
+      },
+      {
+        "id": "dr-3c02-buyer-i2",
+        "name": "SAFETY_DATA_SHEET",
+        "sampleCode": "SAFETY_DATA_SHEET",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/company-buyer/safety-data-sheet",
+        "updatedAt": "2026-02-12T07:30:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/company-buyer/safety-data-sheet",
+          "updatedAt": "2026-02-12T07:30:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-02-25",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-02-11T03:30:00.000Z",
+    "status": "APPROVED",
+    "approvedAt": "2026-02-26T06:30:00.000Z",
+    "submittedAt": "2026-02-12T07:30:00.000Z"
+  },
+  {
+    "id": "dr-6u01-3c01",
+    "requesterId": "co-6u01",
+    "supplierId": "co-3c01",
+    "items": [
+      {
+        "id": "dr-6u01-3c01-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3c01/carbon-footprint",
+        "updatedAt": "2026-02-12T09:00:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/3c01/carbon-footprint",
+          "updatedAt": "2026-02-12T09:00:00.000Z"
+        }
+      },
+      {
+        "id": "dr-6u01-3c01-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3c01/material-composition",
+        "updatedAt": "2026-02-15T07:00:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/3c01/material-composition",
+          "updatedAt": "2026-02-15T07:00:00.000Z"
+        }
+      },
+      {
+        "id": "dr-6u01-3c01-i3",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3c01/origin-certificate",
+        "updatedAt": "2026-02-15T03:00:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/3c01/origin-certificate",
+          "updatedAt": "2026-02-15T03:00:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-02-25",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-02-11T03:00:00.000Z",
+    "status": "APPROVED",
+    "approvedAt": "2026-03-03T06:10:00.000Z",
+    "submittedAt": "2026-02-15T07:00:00.000Z"
+  },
+  {
+    "id": "dr-6u02-3c01",
+    "requesterId": "co-6u02",
+    "supplierId": "co-3c01",
+    "items": [
+      {
+        "id": "dr-6u02-3c01-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3c01/carbon-footprint",
+        "updatedAt": "2026-07-12T04:40:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/3c01/carbon-footprint",
+          "updatedAt": "2026-07-12T04:40:00.000Z"
+        }
+      },
+      {
+        "id": "dr-6u02-3c01-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3c01/material-composition",
+        "updatedAt": "2026-07-12T06:40:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/3c01/material-composition",
+          "updatedAt": "2026-07-12T06:40:00.000Z"
+        }
+      },
+      {
+        "id": "dr-6u02-3c01-i3",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3c01/origin-certificate",
+        "updatedAt": "2026-07-15T03:40:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/3c01/origin-certificate",
+          "updatedAt": "2026-07-15T03:40:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-07-25",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-07-11T03:40:00.000Z",
+    "status": "APPROVED",
+    "approvedAt": "2026-07-21T07:40:00.000Z",
+    "submittedAt": "2026-07-15T03:40:00.000Z"
+  },
+  {
+    "id": "dr-6u03-3c02",
+    "requesterId": "co-6u03",
+    "supplierId": "co-3c02",
+    "items": [
+      {
+        "id": "dr-6u03-3c02-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3c02/carbon-footprint",
+        "updatedAt": "2026-04-06T04:30:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/3c02/carbon-footprint",
+          "updatedAt": "2026-04-06T04:30:00.000Z"
+        }
+      },
+      {
+        "id": "dr-6u03-3c02-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3c02/material-composition",
+        "updatedAt": "2026-04-05T00:30:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/3c02/material-composition",
+          "updatedAt": "2026-04-05T00:30:00.000Z"
+        }
+      },
+      {
+        "id": "dr-6u03-3c02-i3",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/3c02/origin-certificate",
+        "updatedAt": "2026-04-04T03:30:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/3c02/origin-certificate",
+          "updatedAt": "2026-04-04T03:30:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-04-16",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-04-02T00:30:00.000Z",
+    "status": "APPROVED",
+    "approvedAt": "2026-04-17T08:50:00.000Z",
+    "submittedAt": "2026-04-06T04:30:00.000Z"
+  },
+  {
+    "id": "dr-7g01-guest",
+    "requesterId": "co-7g01",
+    "supplierId": "company-guest",
+    "items": [
+      {
+        "id": "dr-7g01-guest-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/company-guest/carbon-footprint",
+        "updatedAt": "2026-01-15T08:10:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/company-guest/carbon-footprint",
+          "updatedAt": "2026-01-15T08:10:00.000Z"
+        }
+      },
+      {
+        "id": "dr-7g01-guest-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/company-guest/material-composition",
+        "updatedAt": "2026-01-16T04:10:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/company-guest/material-composition",
+          "updatedAt": "2026-01-16T04:10:00.000Z"
+        }
+      },
+      {
+        "id": "dr-7g01-guest-i3",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/company-guest/origin-certificate",
+        "updatedAt": "2026-01-14T07:10:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/company-guest/origin-certificate",
+          "updatedAt": "2026-01-14T07:10:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-01-26",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-01-12T02:10:00.000Z",
+    "status": "APPROVED",
+    "approvedAt": "2026-01-27T06:20:00.000Z",
+    "submittedAt": "2026-01-16T04:10:00.000Z"
+  },
+  {
+    "id": "dr-7g01-guest-2",
+    "requesterId": "co-7g01",
+    "supplierId": "company-guest",
+    "items": [
+      {
+        "id": "dr-7g01-guest-2-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/company-guest/carbon-footprint",
+        "updatedAt": "2026-12-04T01:30:00.000Z"
+      },
+      {
+        "id": "dr-7g01-guest-2-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "MISSING"
+      },
+      {
+        "id": "dr-7g01-guest-2-i3",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "MISSING"
+      }
+    ],
+    "dueDate": "2026-12-14",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-11-30T01:30:00.000Z",
+    "status": "OPEN"
+  },
+  {
+    "id": "dr-guest-7g02",
+    "requesterId": "company-guest",
+    "supplierId": "co-7g02",
+    "items": [
+      {
+        "id": "dr-guest-7g02-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g02/carbon-footprint",
+        "updatedAt": "2026-02-14T02:50:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g02/carbon-footprint",
+          "updatedAt": "2026-02-14T02:50:00.000Z"
+        }
+      },
+      {
+        "id": "dr-guest-7g02-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g02/material-composition",
+        "updatedAt": "2026-02-14T00:50:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g02/material-composition",
+          "updatedAt": "2026-02-14T00:50:00.000Z"
+        }
+      },
+      {
+        "id": "dr-guest-7g02-i3",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g02/origin-certificate",
+        "updatedAt": "2026-02-12T02:50:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g02/origin-certificate",
+          "updatedAt": "2026-02-12T02:50:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-02-25",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-02-11T00:50:00.000Z",
+    "status": "APPROVED",
+    "approvedAt": "2026-02-21T03:40:00.000Z",
+    "submittedAt": "2026-02-14T02:50:00.000Z"
+  },
+  {
+    "id": "dr-guest-7g02-2",
+    "requesterId": "company-guest",
+    "supplierId": "co-7g02",
+    "items": [
+      {
+        "id": "dr-guest-7g02-2-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g02/carbon-footprint",
+        "updatedAt": "2026-11-27T08:40:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g02/carbon-footprint",
+          "updatedAt": "2026-11-27T08:40:00.000Z"
+        }
+      },
+      {
+        "id": "dr-guest-7g02-2-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g02/material-composition",
+        "updatedAt": "2026-11-24T11:40:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g02/material-composition",
+          "updatedAt": "2026-11-24T11:40:00.000Z"
+        }
+      },
+      {
+        "id": "dr-guest-7g02-2-i3",
+        "name": "RECYCLED_CONTENT",
+        "sampleCode": "RECYCLED_CONTENT",
+        "required": false,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g02/recycled-content",
+        "updatedAt": "2026-11-27T14:40:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g02/recycled-content",
+          "updatedAt": "2026-11-27T14:40:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-12-07",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-11-23T08:40:00.000Z",
+    "status": "OPEN",
+    "submittedAt": "2026-11-27T14:40:00.000Z"
+  },
+  {
+    "id": "dr-guest-7g04",
+    "requesterId": "company-guest",
+    "supplierId": "co-7g04",
+    "items": [
+      {
+        "id": "dr-guest-7g04-i1",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g04/origin-certificate",
+        "updatedAt": "2026-12-04T08:10:00.000Z"
+      },
+      {
+        "id": "dr-guest-7g04-i2",
+        "name": "SAFETY_DATA_SHEET",
+        "sampleCode": "SAFETY_DATA_SHEET",
+        "required": true,
+        "status": "MISSING"
+      }
+    ],
+    "dueDate": "2026-12-16",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-12-02T03:10:00.000Z",
+    "status": "OPEN"
+  },
+  {
+    "id": "dr-7g03-7g01",
+    "requesterId": "co-7g03",
+    "supplierId": "co-7g01",
+    "items": [
+      {
+        "id": "dr-7g03-7g01-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g01/carbon-footprint",
+        "updatedAt": "2026-05-23T07:30:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g01/carbon-footprint",
+          "updatedAt": "2026-05-23T07:30:00.000Z"
+        }
+      },
+      {
+        "id": "dr-7g03-7g01-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g01/material-composition",
+        "updatedAt": "2026-05-23T12:30:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g01/material-composition",
+          "updatedAt": "2026-05-23T12:30:00.000Z"
+        }
+      },
+      {
+        "id": "dr-7g03-7g01-i3",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g01/origin-certificate",
+        "updatedAt": "2026-05-26T08:30:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g01/origin-certificate",
+          "updatedAt": "2026-05-26T08:30:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-06-05",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-05-22T07:30:00.000Z",
+    "status": "APPROVED",
+    "approvedAt": "2026-06-06T01:50:00.000Z",
+    "submittedAt": "2026-05-26T08:30:00.000Z"
+  },
+  {
+    "id": "dr-7g02-7g06",
+    "requesterId": "co-7g02",
+    "supplierId": "co-7g06",
+    "items": [
+      {
+        "id": "dr-7g02-7g06-i1",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g06/material-composition",
+        "updatedAt": "2026-03-05T08:00:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g06/material-composition",
+          "updatedAt": "2026-03-05T08:00:00.000Z"
+        }
+      },
+      {
+        "id": "dr-7g02-7g06-i2",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g06/origin-certificate",
+        "updatedAt": "2026-03-04T07:00:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g06/origin-certificate",
+          "updatedAt": "2026-03-04T07:00:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-03-17",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-03-03T02:00:00.000Z",
+    "status": "APPROVED",
+    "approvedAt": "2026-03-13T05:20:00.000Z",
+    "submittedAt": "2026-03-05T08:00:00.000Z"
+  },
+  {
+    "id": "dr-guest-7g07",
+    "requesterId": "company-guest",
+    "supplierId": "co-7g07",
+    "items": [
+      {
+        "id": "dr-guest-7g07-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g07/carbon-footprint",
+        "updatedAt": "2026-02-12T03:10:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g07/carbon-footprint",
+          "updatedAt": "2026-02-12T03:10:00.000Z"
+        }
+      },
+      {
+        "id": "dr-guest-7g07-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g07/material-composition",
+        "updatedAt": "2026-02-12T06:10:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g07/material-composition",
+          "updatedAt": "2026-02-12T06:10:00.000Z"
+        }
+      },
+      {
+        "id": "dr-guest-7g07-i3",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g07/origin-certificate",
+        "updatedAt": "2026-02-14T07:10:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g07/origin-certificate",
+          "updatedAt": "2026-02-14T07:10:00.000Z"
+        }
+      },
+      {
+        "id": "dr-guest-7g07-i4",
+        "name": "RECYCLED_CONTENT",
+        "sampleCode": "RECYCLED_CONTENT",
+        "required": false,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g07/recycled-content",
+        "updatedAt": "2026-02-15T06:10:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g07/recycled-content",
+          "updatedAt": "2026-02-15T06:10:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-02-25",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-02-11T02:10:00.000Z",
+    "status": "APPROVED",
+    "approvedAt": "2026-02-26T02:00:00.000Z",
+    "submittedAt": "2026-02-15T06:10:00.000Z"
+  },
+  {
+    "id": "dr-guest-7g08",
+    "requesterId": "company-guest",
+    "supplierId": "co-7g08",
+    "items": [
+      {
+        "id": "dr-guest-7g08-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g08/carbon-footprint",
+        "updatedAt": "2026-10-10T04:20:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g08/carbon-footprint",
+          "updatedAt": "2026-10-10T04:20:00.000Z"
+        }
+      },
+      {
+        "id": "dr-guest-7g08-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g08/material-composition",
+        "updatedAt": "2026-10-10T05:20:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g08/material-composition",
+          "updatedAt": "2026-10-10T05:20:00.000Z"
+        }
+      },
+      {
+        "id": "dr-guest-7g08-i3",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g08/origin-certificate",
+        "updatedAt": "2026-10-10T06:20:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g08/origin-certificate",
+          "updatedAt": "2026-10-10T06:20:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-10-23",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-10-09T01:20:00.000Z",
+    "status": "APPROVED",
+    "approvedAt": "2026-10-24T01:00:00.000Z",
+    "submittedAt": "2026-10-10T06:20:00.000Z"
+  },
+  {
+    "id": "dr-guest-7g10",
+    "requesterId": "company-guest",
+    "supplierId": "co-7g10",
+    "items": [
+      {
+        "id": "dr-guest-7g10-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g10/carbon-footprint",
+        "updatedAt": "2026-11-04T09:00:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g10/carbon-footprint",
+          "updatedAt": "2026-11-04T09:00:00.000Z"
+        }
+      },
+      {
+        "id": "dr-guest-7g10-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g10/material-composition",
+        "updatedAt": "2026-11-06T13:00:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g10/material-composition",
+          "updatedAt": "2026-11-06T13:00:00.000Z"
+        }
+      },
+      {
+        "id": "dr-guest-7g10-i3",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g10/origin-certificate",
+        "updatedAt": "2026-11-07T14:00:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g10/origin-certificate",
+          "updatedAt": "2026-11-07T14:00:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-11-17",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-11-03T08:00:00.000Z",
+    "status": "APPROVED",
+    "approvedAt": "2026-11-18T03:30:00.000Z",
+    "submittedAt": "2026-11-07T14:00:00.000Z"
+  },
+  {
+    "id": "dr-guest-7g07-2",
+    "requesterId": "company-guest",
+    "supplierId": "co-7g07",
+    "items": [
+      {
+        "id": "dr-guest-7g07-2-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g07/carbon-footprint",
+        "updatedAt": "2026-11-29T07:00:00.000Z"
+      },
+      {
+        "id": "dr-guest-7g07-2-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g07/material-composition",
+        "updatedAt": "2026-12-01T05:00:00.000Z"
+      },
+      {
+        "id": "dr-guest-7g07-2-i3",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "MISMATCH",
+        "method": "LINK",
+        "value": "https://data.example.com/7g07/origin-certificate-old",
+        "updatedAt": "2026-11-28T03:00:00.000Z",
+        "reason": "VALUE_MISMATCH"
+      },
+      {
+        "id": "dr-guest-7g07-2-i4",
+        "name": "RECYCLED_CONTENT",
+        "sampleCode": "RECYCLED_CONTENT",
+        "required": false,
+        "status": "MISSING"
+      }
+    ],
+    "dueDate": "2026-12-11",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-11-27T02:00:00.000Z",
+    "status": "OPEN"
+  },
+  {
+    "id": "dr-guest-7g08-2",
+    "requesterId": "company-guest",
+    "supplierId": "co-7g08",
+    "items": [
+      {
+        "id": "dr-guest-7g08-2-i1",
+        "name": "SAFETY_DATA_SHEET",
+        "sampleCode": "SAFETY_DATA_SHEET",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g08/safety-data-sheet",
+        "updatedAt": "2026-12-03T13:20:00.000Z"
+      },
+      {
+        "id": "dr-guest-7g08-2-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "MISSING"
+      }
+    ],
+    "dueDate": "2026-12-13",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-11-29T07:20:00.000Z",
+    "status": "OPEN",
+    "extension": {
+      "until": "2026-12-20",
+      "reason": "Our cell supplier is still preparing the composition sheet.",
+      "status": "REQUESTED",
+      "requestedAt": "2026-12-07T08:10:00.000Z"
+    }
+  },
+  {
+    "id": "dr-guest-7g08-3",
+    "requesterId": "company-guest",
+    "supplierId": "co-7g08",
+    "items": [
+      {
+        "id": "dr-guest-7g08-3-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g08/carbon-footprint",
+        "updatedAt": "2026-08-02T01:20:00.000Z"
+      },
+      {
+        "id": "dr-guest-7g08-3-i2",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "MISSING"
+      }
+    ],
+    "dueDate": "2026-08-14",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-07-31T01:20:00.000Z",
+    "status": "CANCELLED",
+    "cancelledAt": "2026-08-20T08:40:00.000Z"
+  },
+  {
+    "id": "dr-guest-7g15",
+    "requesterId": "company-guest",
+    "supplierId": "co-7g15",
+    "items": [
+      {
+        "id": "dr-guest-7g15-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g15/carbon-footprint",
+        "updatedAt": "2026-07-02T03:10:00.000Z"
+      },
+      {
+        "id": "dr-guest-7g15-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "MISSING"
+      }
+    ],
+    "dueDate": "2026-07-15",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-07-01T01:10:00.000Z",
+    "status": "CANCELLED",
+    "cancelledAt": "2026-11-03T06:20:00.000Z"
+  },
+  {
+    "id": "dr-7g09-guest",
+    "requesterId": "co-7g09",
+    "supplierId": "company-guest",
+    "items": [
+      {
+        "id": "dr-7g09-guest-i1",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/company-guest/origin-certificate",
+        "updatedAt": "2026-09-23T02:50:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/company-guest/origin-certificate",
+          "updatedAt": "2026-09-23T02:50:00.000Z"
+        }
+      },
+      {
+        "id": "dr-7g09-guest-i2",
+        "name": "SAFETY_DATA_SHEET",
+        "sampleCode": "SAFETY_DATA_SHEET",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/company-guest/safety-data-sheet",
+        "updatedAt": "2026-09-21T00:50:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/company-guest/safety-data-sheet",
+          "updatedAt": "2026-09-21T00:50:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-10-03",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-09-19T00:50:00.000Z",
+    "status": "APPROVED",
+    "approvedAt": "2026-10-03T03:30:00.000Z",
+    "submittedAt": "2026-09-23T02:50:00.000Z"
+  },
+  {
+    "id": "dr-7g07-7g17",
+    "requesterId": "co-7g07",
+    "supplierId": "co-7g17",
+    "items": [
+      {
+        "id": "dr-7g07-7g17-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g17/carbon-footprint",
+        "updatedAt": "2026-08-31T11:40:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g17/carbon-footprint",
+          "updatedAt": "2026-08-31T11:40:00.000Z"
+        }
+      },
+      {
+        "id": "dr-7g07-7g17-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g17/material-composition",
+        "updatedAt": "2026-08-31T08:40:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g17/material-composition",
+          "updatedAt": "2026-08-31T08:40:00.000Z"
+        }
+      },
+      {
+        "id": "dr-7g07-7g17-i3",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g17/origin-certificate",
+        "updatedAt": "2026-09-01T09:40:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g17/origin-certificate",
+          "updatedAt": "2026-09-01T09:40:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-09-13",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-08-30T06:40:00.000Z",
+    "status": "APPROVED",
+    "approvedAt": "2026-09-14T02:20:00.000Z",
+    "submittedAt": "2026-09-01T09:40:00.000Z"
+  },
+  {
+    "id": "dr-7g08-7g18",
+    "requesterId": "co-7g08",
+    "supplierId": "co-7g18",
+    "items": [
+      {
+        "id": "dr-7g08-7g18-i1",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g18/material-composition",
+        "updatedAt": "2026-11-09T02:10:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g18/material-composition",
+          "updatedAt": "2026-11-09T02:10:00.000Z"
+        }
+      },
+      {
+        "id": "dr-7g08-7g18-i2",
+        "name": "RECYCLED_CONTENT",
+        "sampleCode": "RECYCLED_CONTENT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g18/recycled-content",
+        "updatedAt": "2026-11-09T03:10:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g18/recycled-content",
+          "updatedAt": "2026-11-09T03:10:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-11-22",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-11-08T01:10:00.000Z",
+    "status": "OPEN",
+    "submittedAt": "2026-11-09T03:10:00.000Z"
+  },
+  {
+    "id": "dr-7g19-7g09",
+    "requesterId": "co-7g19",
+    "supplierId": "co-7g09",
+    "items": [
+      {
+        "id": "dr-7g19-7g09-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g09/carbon-footprint",
+        "updatedAt": "2026-07-13T02:20:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g09/carbon-footprint",
+          "updatedAt": "2026-07-13T02:20:00.000Z"
+        }
+      },
+      {
+        "id": "dr-7g19-7g09-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g09/material-composition",
+        "updatedAt": "2026-07-15T04:20:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g09/material-composition",
+          "updatedAt": "2026-07-15T04:20:00.000Z"
+        }
+      },
+      {
+        "id": "dr-7g19-7g09-i3",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g09/origin-certificate",
+        "updatedAt": "2026-07-12T00:20:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g09/origin-certificate",
+          "updatedAt": "2026-07-12T00:20:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-07-25",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-07-11T00:20:00.000Z",
+    "status": "APPROVED",
+    "approvedAt": "2026-07-21T02:20:00.000Z",
+    "submittedAt": "2026-07-15T04:20:00.000Z"
+  },
+  {
+    "id": "dr-7g10-7g20",
+    "requesterId": "co-7g10",
+    "supplierId": "co-7g20",
+    "items": [
+      {
+        "id": "dr-7g10-7g20-i1",
+        "name": "CARBON_FOOTPRINT",
+        "sampleCode": "CARBON_FOOTPRINT",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g20/carbon-footprint",
+        "updatedAt": "2026-04-03T10:30:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g20/carbon-footprint",
+          "updatedAt": "2026-04-03T10:30:00.000Z"
+        }
+      },
+      {
+        "id": "dr-7g10-7g20-i2",
+        "name": "MATERIAL_COMPOSITION",
+        "sampleCode": "MATERIAL_COMPOSITION",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g20/material-composition",
+        "updatedAt": "2026-04-03T10:30:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g20/material-composition",
+          "updatedAt": "2026-04-03T10:30:00.000Z"
+        }
+      },
+      {
+        "id": "dr-7g10-7g20-i3",
+        "name": "ORIGIN_CERTIFICATE",
+        "sampleCode": "ORIGIN_CERTIFICATE",
+        "required": true,
+        "status": "DONE",
+        "method": "LINK",
+        "value": "https://data.example.com/7g20/origin-certificate",
+        "updatedAt": "2026-04-04T07:30:00.000Z",
+        "submitted": {
+          "status": "DONE",
+          "method": "LINK",
+          "value": "https://data.example.com/7g20/origin-certificate",
+          "updatedAt": "2026-04-04T07:30:00.000Z"
+        }
+      }
+    ],
+    "dueDate": "2026-04-16",
+    "message": "We need the following data to calculate our product carbon footprint.",
+    "createdAt": "2026-04-02T04:30:00.000Z",
+    "status": "APPROVED",
+    "approvedAt": "2026-04-17T02:50:00.000Z",
+    "submittedAt": "2026-04-04T07:30:00.000Z"
+  }
+]

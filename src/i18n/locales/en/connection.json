@@ -1,0 +1,181 @@
+{
+  "status": {
+    "supply": {
+      "NOT_CONNECTED": "Not connected",
+      "REQUESTED": "Pending",
+      "CONNECTED": "Connected",
+      "REJECTED": "Rejected"
+    }
+  },
+  "sent": {
+    "newRequest": "Find Companies",
+    "count": {
+      "all": "All",
+      "REQUESTED": "Pending",
+      "CONNECTED": "Connected",
+      "REJECTED": "Rejected"
+    },
+    "tableTitle": "Sent connection requests",
+    "col": {
+      "company": "Company",
+      "content": "Request details",
+      "requestedAt": "Requested on",
+      "status": "Status",
+      "action": "Action"
+    },
+    "revise": "Edit and resend request",
+    "reviseTitle": "Revise connection request",
+    "requestAgain": "Resend request"
+  },
+  "received": {
+    "tableTitle": "Received connection requests",
+    "col": {
+      "company": "Company",
+      "content": "Request details",
+      "requestedAt": "Requested on",
+      "status": "Connection status",
+      "decision": "Actions"
+    },
+    "acceptTitle": "Accept {{company}}'s connection request?",
+    "acceptBody": "The companies will be connected and the requester will receive a notification.",
+    "rejectTitle": "Reject {{company}}'s connection request?",
+    "rejectKind": "Rejection type",
+    "rejectOther": "Other reason",
+    "rejectReason": "Reason",
+    "rejectMessage": "Additional message (optional)",
+    "tab": {
+      "pending": "Pending",
+      "done": "Reviewed"
+    },
+    "emptyPending": "No connection requests to handle.",
+    "accepted": "Accepted the request from {{company}}.",
+    "rejected": "Rejected the request from {{company}}."
+  },
+  "type": {
+    "SUPPLY_PARTNER": "Supply chain partnership",
+    "PURCHASING": "Purchasing",
+    "TECHNICAL": "Technical collaboration",
+    "OTHER": "Other"
+  },
+  "detail": {
+    "title": "Request",
+    "type": "Connection type",
+    "date": "Requested on",
+    "message": "Message",
+    "noMessage": "No message"
+  },
+  "result": {
+    "changesRequested": "Changes requested · {{date}}",
+    "byUs": "By you · {{date}}",
+    "byThem": "By the other company · {{date}}",
+    "reasonTitle": "Reason",
+    "kind": {
+      "NEEDS_INFO": "Needs more info",
+      "REJECTED": "Rejected"
+    }
+  },
+  "action": {
+    "accept": "Accept",
+    "reject": "Reject"
+  },
+  "rejectReason": {
+    "INSUFFICIENT_INFO": "More request details are needed.",
+    "NOT_RELEVANT": "The connection purpose is not relevant.",
+    "DUPLICATE": "This request was already handled.",
+    "OTHER": "Other"
+  },
+  "request": {
+    "title": "Request a connection with {{company}}",
+    "sent": "Connection request sent to {{company}}."
+  },
+  "disconnect": {
+    "action": "Disconnect",
+    "title": "Disconnect from {{company}}?",
+    "body": "Open data requests are cancelled. Approved data is kept. The other company is notified.",
+    "done": "Disconnected from {{company}}.",
+    "status": "Disconnected",
+    "byUs": "Disconnected by you · {{date}}",
+    "byThem": "Disconnected by the other company · {{date}}"
+  },
+  "verificationRequired": "Your company must complete identifier verification first.",
+  "error": {
+    "REQUEST_EXISTS": "You are already connected or have an open request with this company.",
+    "COMPANY_NOT_REQUESTABLE": "You cannot request a connection with this company.",
+    "IDENTIFIER_VERIFICATION_REQUIRED": "Your company must complete identifier verification first.",
+    "REQUEST_ALREADY_DECIDED": "This request has already been handled.",
+    "NOT_CONNECTED": "You are not connected with this company.",
+    "RESUBMISSION_NOT_ALLOWED": "This request cannot be sent again.",
+    "INVALID_INPUT": "Check your input.",
+    "PARTNER_IDENTIFIER_VERIFICATION_REQUIRED": "The other company must complete identifier verification first.",
+    "NOT_FOUND": "Request not found.",
+    "IDENTITY_EXPIRED": "Your verification has expired. Re-verify it in Identity verification.",
+    "PARTNER_IDENTITY_EXPIRED": "The other company's verification has expired, so you cannot connect.",
+    "DISCLOSURE_REQUIRED": "Choose your supply chain disclosure first."
+  },
+  "filter": {
+    "requestedAt": "Requested",
+    "company": "Selected company"
+  },
+  "requests": {
+    "title": "Connect with companies",
+    "description": "See the companies you’re connected with, track the requests you’ve sent, and review incoming requests.",
+    "view": {
+      "connected": "Connected",
+      "received": "Received",
+      "sent": "Sent"
+    },
+    "hint": {
+      "connected": "Companies you are connected with. Use Request data on a row to ask that company for data.",
+      "received": "Connection requests other companies sent to you. Accept or reject them here.",
+      "sent": "Connection requests you sent to other companies. Select View details to see the request and the reply, and to revise or resend it."
+    }
+  },
+  "review": {
+    "open": "View details",
+    "title": "Connection request",
+    "titleReceived": "Connection request from {{company}}",
+    "titleSent": "Connection request to {{company}}",
+    "company": "Company",
+    "identifier": "Verification status",
+    "status": "Connection status",
+    "companySent": "Requested company",
+    "rejectedAt": "Rejected at",
+    "connectedAt": "Connected at",
+    "disconnectedAt": "Disconnected",
+    "rejectMessage": "Rejection message"
+  },
+  "connected": {
+    "tableTitle": "Connected companies",
+    "empty": "No connected companies yet.",
+    "emptyHint": "Find a company and send a connection request.",
+    "emptySearch": "No connected company matches your search or filters."
+  },
+  "emptyState": {
+    "received": "No connection requests received.",
+    "receivedHint": "Requests from other companies appear here.",
+    "doneHint": "Requests you accept or reject appear here.",
+    "done": "No handled requests.",
+    "sent": "No connection requests sent.",
+    "sentHint": "Find a company and send a request.",
+    "sentTab": "No requests with this status."
+  },
+  "partnerRelation": {
+    "SUPPLIER": "Supplier",
+    "CUSTOMER": "Customer"
+  },
+  "withdraw": {
+    "action": "Cancel request",
+    "title": "Cancel the connection request to {{company}}?",
+    "body": "The other company is notified. You can request again later.",
+    "done": "Cancelled the connection request to {{company}}."
+  },
+  "disclosure": {
+    "label": "Supply chain disclosure",
+    "placeholder": "Select",
+    "option": {
+      "ALLOW": "Show partners",
+      "DENY": "Hide partners"
+    },
+    "firstHint": "If you hide partners, connected companies won’t see your other partners’ names or identifiers. You can change this in Profile."
+  }
+}

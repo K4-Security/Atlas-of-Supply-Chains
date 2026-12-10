@@ -1,0 +1,32 @@
+.shell {
+  display: flex;
+  min-height: 100dvh;
+}
+
+.column {
+  flex: 1;
+  min-width: 0;
+}
+
+.main {
+  min-width: 0;
+}
+
+.content {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-6) var(--page-padding-mobile);
+  /* Keeps the end of every page clear of the floating chat button. */
+  padding-bottom: calc(var(--chat-launcher-size) + 2 * var(--chat-launcher-offset));
+}
+
+.content > :global(.u-notice) {
+  margin-bottom: var(--space-4);
+}
+
+@media (--compact-up) {
+  .content {
+    padding: var(--space-6) var(--page-padding-pc);
+    padding-bottom: calc(var(--chat-launcher-size) + 2 * var(--chat-launcher-offset));
+  }
+}

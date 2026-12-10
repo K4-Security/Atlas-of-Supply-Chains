@@ -1,0 +1,14 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+  padding-bottom: var(--space-8);
+}
+
+@media (--compact-up) {
+  .page {
+    padding: var(--space-4) 0 var(--space-14);
+  }
+}

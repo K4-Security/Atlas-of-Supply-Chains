@@ -1,0 +1,187 @@
+{
+  "item": {
+    "LEI": "LEI",
+    "DID": "DID",
+    "GLN": "GLN",
+    "VLEI": "vLEI credential"
+  },
+  "status": {
+    "item": {
+      "NOT_ENTERED": "Not added",
+      "UNVERIFIED": "Not verified",
+      "VERIFYING": "Under verification",
+      "PASSED": "Verified",
+      "FAILED": "Failed",
+      "EXPIRED": "Expired"
+    }
+  },
+  "reason": {
+    "LEI_INVALID_FORMAT": "Enter a 20-character LEI with uppercase letters, numbers, and two valid check digits.",
+    "LEI_NOT_FOUND": "No LEI record was found.",
+    "DID_NOT_RESOLVED": "The DID document could not be resolved.",
+    "UNKNOWN": "Verification failed.",
+    "GLN_NOT_FOUND": "The GLN could not be verified.",
+    "VLEI_INVALID_FORMAT": "The vLEI credential could not be read. Choose the JSON credential file.",
+    "VLEI_SIGNATURE_INVALID": "The vLEI credential signature is not valid.",
+    "VLEI_LEI_MISMATCH": "The vLEI credential is for a different LEI.",
+    "VLEI_REVOKED": "The vLEI credential has been revoked.",
+    "VLEI_EXPIRED": "The vLEI credential has expired."
+  },
+  "action": {
+    "verify": "Verify",
+    "edit": "Edit",
+    "register": "Add",
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "error": {
+    "INVALID_INPUT": "Check your input.",
+    "IDENTIFIER_CHECK_IN_PROGRESS": "Verification is in progress. Try again once the result is in.",
+    "IDENTIFIER_VERIFICATION_REQUIRED": "Your company must complete identifier verification first.",
+    "NOT_FOUND": "Request not found.",
+    "IDENTIFIER_NOTHING_TO_CHECK": "Add an identifier first.",
+    "IDENTIFIER_LAST_ITEM": "At least one identifier is needed. Add another one first.",
+    "VLEI_LEI_REQUIRED": "Add an LEI before adding a vLEI credential.",
+    "VLEI_INVALID_FORMAT": "The vLEI credential could not be read. Choose the JSON credential file.",
+    "VLEI_SIGNATURE_INVALID": "The vLEI credential signature is not valid.",
+    "VLEI_LEI_MISMATCH": "The vLEI credential is for a different LEI than the one registered.",
+    "VLEI_REVOKED": "The vLEI credential has been revoked.",
+    "VLEI_EXPIRED": "The vLEI credential has expired."
+  },
+  "page": {
+    "historyTitle": "Verification history",
+    "historyOpen": "View history",
+    "recheckBusy": "Verification is in progress. Please wait."
+  },
+  "banner": {
+    "VERIFYING": "Verification is in progress. Connections and data requests open when it is done.",
+    "FAILED": "Some identifiers failed verification. Correct them.",
+    "UNREGISTERED": "Complete identifier verification to use connections and data requests.",
+    "EXPIRED": "Your verification has expired, so new connections and data exchange are limited. Verify it.",
+    "link": "Go to My Company"
+  },
+  "history": {
+    "empty": "No verification history yet.",
+    "col": {
+      "requestedAt": "Date",
+      "trigger": "Type",
+      "items": "Items checked",
+      "result": "Result"
+    },
+    "trigger": {
+      "REGISTER": "Registration",
+      "EDIT": "Edit",
+      "RECHECK": "Verification"
+    },
+    "emptyHint": "Verification records appear here after you add an identifier."
+  },
+  "issuance": {
+    "title": "Identifier Issuance",
+    "description": "Get a new identifier from its issuer, then add and verify it in My Company.",
+    "link": "Go to {{provider}}",
+    "linkOf": "Get {{name}} from {{provider}}",
+    "issuers": {
+      "godiddy": {
+        "name": "DID",
+        "full": "Decentralized Identifier",
+        "short": "godiddy",
+        "body": "A verifiable identifier your company controls, resolvable without a central registry."
+      },
+      "gs1": {
+        "name": "GLN",
+        "full": "Global Location Number",
+        "short": "GS1 Korea",
+        "body": "A GS1 number that identifies your company and its locations across supply chains."
+      },
+      "gleif": {
+        "name": "LEI · vLEI",
+        "full": "Legal Entity Identifier · Verifiable LEI",
+        "short": "GLEIF",
+        "body": "Your company’s legal entity code, and the digital credential that proves it."
+      }
+    },
+    "manage": "Manage in My Company",
+    "steps": {
+      "label": "How to get an identifier",
+      "issue": {
+        "title": "Get it from the issuer",
+        "body": "Use the button on a card below to go to its issuer."
+      },
+      "add": {
+        "title": "Add it to your company",
+        "before": "Enter the value under Registered identifiers."
+      },
+      "verify": {
+        "title": "Verify it",
+        "body": "Select Verify next to the identifier. Verified identifiers unlock connections and data requests."
+      }
+    }
+  },
+  "verification": {
+    "title": "Identity verification",
+    "itemsTitle": "Identifiers and credentials"
+  },
+  "check": {
+    "run": "Verify",
+    "runOf": "Verify {{item}}",
+    "error": "Verification is unavailable right now. Try again shortly.",
+    "passedOf": "{{item}} verified.",
+    "failedOf": "{{item}} failed verification.",
+    "waitingOf": "Verifying {{item}}. This takes a few seconds."
+  },
+  "identity": {
+    "col": {
+      "item": "Type",
+      "value": "Value",
+      "status": "Status",
+      "expiresAt": "Valid until",
+      "action": "Actions"
+    },
+    "soon": "Expires soon",
+    "saveHint": "Saving checks the format only. Select Verify in the table to verify the value.",
+    "planned": "Not yet supported",
+    "plannedOf": "{{item}} is not yet supported",
+    "unchangedHintOf": {
+      "LEI": "Enter a different LEI to save your changes.",
+      "DID": "Enter a different DID to save your changes.",
+      "GLN": "Enter a different GLN to save your changes."
+    }
+  },
+  "summary": {
+    "VERIFIED": "All added identifiers passed their latest checks.",
+    "EXPIRED": "Some identifiers have expired. Verify them to lift the limit.",
+    "VERIFYING": "Verifying. Please wait a moment.",
+    "FAILED": "Correct the identifiers that failed.",
+    "UNREGISTERED": "Add an LEI, DID, or vLEI credential and verify it to complete identifier verification."
+  },
+  "remove": {
+    "action": "Remove",
+    "title": "Remove the {{item}}?",
+    "body": "The value is removed and your verification status is decided by the identifiers that remain. You can add it again later.",
+    "done": "Removed the {{item}}.",
+    "lastOne": "At least one identifier is needed. Add another one before removing this."
+  },
+  "glnUnavailable": "GLN (Support Planned)",
+  "vlei": {
+    "label": "vLEI credential",
+    "fileLabel": "vLEI credential file (.json)",
+    "choose": "Choose file",
+    "chooseOther": "Choose another file",
+    "noFile": "No file chosen",
+    "saveHint": "Upload a vLEI credential in JSON format (.json). Saving checks the file and that it is for your registered LEI. Select Verify in the table to verify it.",
+    "onFile": "Credential on file",
+    "forLei": "For LEI {{lei}}",
+    "replace": "Edit",
+    "fileError": {
+      "format": "Choose a .json file containing a JSON object.",
+      "read": "The file could not be read. Choose the file again.",
+      "size": "The file is too large. Choose a credential file up to 64 KiB."
+    }
+  },
+  "format": {
+    "LEI": "Enter a 20-character LEI using letters and numbers.",
+    "DID": "Enter a DID in the form did:<method>:<id>.",
+    "GLN": "Enter a 13-digit GLN."
+  },
+  "saved": "Saved the {{item}}. Select Verify to verify it."
+}

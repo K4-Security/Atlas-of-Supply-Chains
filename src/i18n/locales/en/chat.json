@@ -1,0 +1,85 @@
+{
+  "title": "Messages",
+  "menuLabel_zero": "Messages",
+  "menuLabel_one": "Messages, {{count}} unread",
+  "menuLabel_other": "Messages, {{count}} unread",
+  "open": "Chat",
+  "launcher": {
+    "close": "Close messages"
+  },
+  "dock": {
+    "back": "Back to conversations",
+    "recent": "Recent conversations",
+    "more": "More options"
+  },
+  "list": {
+    "empty": "No conversations yet.",
+    "emptyHint": "Open a connected company from search or the supply network to start one.",
+    "error": "Conversations could not be loaded.",
+    "loadMore": "Show more conversations",
+    "loadingMore": "Loading conversations.",
+    "moreError": "More conversations could not be loaded.",
+    "noMessages": "No messages yet.",
+    "unread_one": "{{count}} unread message",
+    "unread_other": "{{count}} unread messages",
+    "readOnly": "Read-only",
+    "blocked": {
+      "NOT_CONNECTED": "Not connected",
+      "DISCONNECTED": "Connection ended",
+      "UNAVAILABLE": "Company left",
+      "CLOSED": "Closed"
+    },
+    "showClosed": "Closed conversations",
+    "closedTitle": "Closed conversations",
+    "closedEmpty": "No closed conversations.",
+    "backToActive": "Back to conversations"
+  },
+  "window": {
+    "title": "Chat with {{name}}",
+    "history": "Message history",
+    "older": "Show earlier messages",
+    "olderLoading": "Loading earlier messages.",
+    "readError": "Could not mark as read, so the change was undone.",
+    "olderError": "Earlier messages could not be loaded. Try again.",
+    "empty": "Send a message to get started.",
+    "emptyBlocked": "No messages yet.",
+    "you": "You",
+    "input": "Message",
+    "placeholder": "Write a message",
+    "hint": "Press Enter to send and Shift+Enter for a new line.",
+    "send": "Send",
+    "sending": "Sending."
+  },
+  "blocked": {
+    "NOT_CONNECTED": "You can send messages only to connected companies. Past messages stay visible.",
+    "DISCONNECTED": "This connection has ended. You can read past messages but cannot send new ones.",
+    "UNAVAILABLE": "This company has left the platform. You can read past messages but cannot send new ones.",
+    "CLOSED": "This conversation is closed. You can read past messages but cannot send new ones."
+  },
+  "error": {
+    "CHAT_NOT_CONNECTED": "You can send messages only to connected companies.",
+    "CHAT_DISCONNECTED": "This connection has ended, so the message was not sent.",
+    "CHAT_UNAVAILABLE": "This company has left the platform, so the message was not sent.",
+    "NOT_FOUND": "This conversation could not be found.",
+    "CHAT_CLOSED": "This conversation is closed, so the message was not sent."
+  },
+  "header": {
+    "viewAll": "View all",
+    "viewAllLabel": "View all company details for {{name}}"
+  },
+  "close": {
+    "action": "Close conversation",
+    "title": "Close this conversation?",
+    "body": "Neither you nor {{name}} will be able to send new messages. The message history is kept, and both companies can still read it under Closed conversations.",
+    "confirm": "Close conversation",
+    "closing": "Closing."
+  },
+  "closed": {
+    "byMe": "You closed this conversation on {{date}}.",
+    "byPartner": "{{name}} closed this conversation on {{date}}.",
+    "reopenHint": "Reopen it to send messages again.",
+    "noReopen": "It can be reopened only while your companies are connected.",
+    "reopen": "Reopen conversation",
+    "reopening": "Reopening."
+  }
+}

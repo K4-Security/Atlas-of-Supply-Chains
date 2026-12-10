@@ -1,0 +1,301 @@
+.u-stack-xs,
+.u-stack-sm,
+.u-stack,
+.u-stack-lg {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-width: 0;
+}
+
+.u-stack-xs {
+  gap: var(--space-1);
+}
+
+.u-stack-sm {
+  gap: var(--space-3);
+}
+
+.u-stack {
+  gap: var(--space-4);
+}
+
+.u-stack-lg {
+  gap: var(--space-6);
+}
+
+.u-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.u-split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.u-actions {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-2);
+}
+
+.u-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.u-span-all {
+  grid-column: 1 / -1;
+}
+
+.u-title {
+  font-size: var(--font-size-title);
+  line-height: 1.3;
+}
+
+.u-heading {
+  font-size: var(--font-size-body);
+  font-weight: 700;
+}
+
+.u-small {
+  font-size: var(--font-size-small);
+}
+
+.u-muted {
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+
+.u-danger {
+  font-size: var(--font-size-small);
+  color: var(--color-text-danger);
+}
+
+.u-warning {
+  font-size: var(--font-size-small);
+  color: var(--color-text-warning);
+}
+
+.u-link {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+}
+
+.u-link-touch {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  color: var(--color-text-primary);
+  text-decoration: underline;
+}
+
+.u-box {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  font-size: var(--font-size-small);
+}
+
+.u-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-medium);
+  background: var(--color-primary-subtle);
+  font-size: var(--font-size-small);
+  font-weight: 700;
+}
+
+.u-notice > svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--color-primary);
+}
+
+.u-notice-warning {
+  background: var(--color-warning-subtle);
+  color: var(--color-text-warning);
+}
+
+.u-notice-warning > svg {
+  color: var(--color-warning);
+}
+
+.u-empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 8rem;
+  padding: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  text-align: center;
+}
+
+.u-fields {
+  display: grid;
+  grid-template-columns: minmax(96px, 35%) minmax(0, 1fr);
+  gap: var(--space-3);
+  font-size: var(--font-size-small);
+}
+
+.u-fields dt {
+  color: var(--color-text-muted);
+}
+
+.u-fields dd {
+  overflow-wrap: anywhere;
+}
+
+.u-narrow {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.u-self-start {
+  justify-self: start;
+}
+
+.u-primary {
+  color: var(--color-text-primary);
+}
+
+.u-plain-list {
+  list-style: none;
+}
+
+@media (--compact-up) {
+  .u-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .u-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .u-fields {
+    grid-template-columns: 160px minmax(0, 1fr);
+  }
+
+  /* Wide dialogs: room for long labels such as "Business registration number" on one line */
+  .u-fields-wide {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+}
+
+@media (--laptop-up) {
+}
+
+.u-break {
+  overflow-wrap: anywhere;
+}
+
+.u-inline {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+}
+
+.u-truncate {
+  display: inline-block;
+  max-width: 24ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.u-scroll-margin {
+  scroll-margin-top: var(--space-14);
+}
+
+.u-block {
+  display: block;
+}
+
+.u-text {
+  color: var(--color-text);
+  white-space: normal;
+}
+
+.u-review-list {
+  display: grid;
+  gap: var(--space-2);
+  max-height: 320px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.u-review-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+}
+
+.u-min0 {
+  min-width: 0;
+}
+
+.u-pre {
+  white-space: pre-line;
+}
+
+.u-sections {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.u-sections > * {
+  min-width: 0;
+}
+
+.u-sections > * + * {
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.fi {
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--color-border);
+}
+
+.u-fieldset {
+  min-inline-size: 0;
+  border: 0;
+}
+
+/* Compact previews reserve the same space for short and empty content. */
+.u-preview-title {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.u-preview-body {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  block-size: 2lh;
+  min-inline-size: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,227 @@
+{
+  "registration": {
+    "title": "Register company",
+    "description": "Register your company to use the service.",
+    "identifiers": {
+      "unverified": "Not verified",
+      "placeholder": {
+        "lei": "Enter your 20-character LEI",
+        "gln": "e.g. 9520123456788 (demo)",
+        "did": "Enter your DID"
+      },
+      "hint": "Verify an LEI, DID, or vLEI credential for your company.",
+      "title": "Identity verification"
+    },
+    "field": {
+      "name": "Company name",
+      "businessNumber": "Business registration number",
+      "country": "Country or region of registration",
+      "countryPlaceholder": "Select country or region",
+      "address": "Address",
+      "addressDetail": "Address details",
+      "lei": "LEI",
+      "did": "DID",
+      "countryNoResult": "No results.",
+      "businessNumberPlaceholder": "Enter registration number",
+      "representativeName": "Representative's name",
+      "openingDate": "Date business started",
+      "openingDateHint": "The date business started",
+      "addressOptional": "Address (optional)",
+      "addressDetailOptional": "Address details (optional)",
+      "vatNumber": "VAT number",
+      "gln": "GLN"
+    },
+    "address": {
+      "search": "Search address",
+      "searchTitle": "Road-name address search",
+      "searchPlaceholder": "Use Search address to choose one",
+      "roadHint": "For Korea, enter the address with the road-name address search.",
+      "searchError": "Could not load the address search. Try again later."
+    },
+    "submit": "Complete registration",
+    "basicTitle": "Company"
+  },
+  "error": {
+    "INVALID_INPUT": "Check your input.",
+    "COMPANY_ALREADY_REGISTERED": "Your company is already registered.",
+    "BUSINESS_NUMBER_TAKEN": "This business registration number is already registered. Check the number.",
+    "NOT_FOUND": "Company not found.",
+    "BUSINESS_NOT_VERIFIED": "Verify your business registration to save.",
+    "NOT_CONNECTED": "You can send this only to connected companies.",
+    "IDENTIFIER_NOTICE_NOT_NEEDED": "You can send this only when the verification has expired or failed.",
+    "IDENTIFIER_NOTICE_SENT": "You already sent one in the last 7 days.",
+    "IDENTIFIER_NOT_VERIFIED": "The identifier could not be verified. Check the value."
+  },
+  "search": {
+    "title": "Find Companies",
+    "description": "Find companies to connect with and request data from.",
+    "prompt": "Search for a company",
+    "promptHint": "Enter a company name or identifier to see matching companies. You can filter the results after that.",
+    "searchTitle": "Company search",
+    "placeholder": "Company name or identifier",
+    "submit": "Search",
+    "invite": "Invite a company",
+    "resultTitle": "Search results",
+    "col": {
+      "company": "Company",
+      "identifier": "Verification status",
+      "relation": "Connection status",
+      "detail": "Details"
+    },
+    "identifier": {
+      "lei": "LEI",
+      "did": "DID",
+      "gln": "GLN"
+    },
+    "empty": "No company matches your search.",
+    "relation": {
+      "NONE": "Not connected",
+      "REQUESTED": "Pending",
+      "CONNECTED": "Connected",
+      "REJECTED": "Rejected"
+    },
+    "request": "Request connection",
+    "dataRequest": "Request data",
+    "type": "Connection type",
+    "otherType": "Describe the other type",
+    "message": "Message (optional)",
+    "fieldLabel": "Search by",
+    "termLabel": "Search term",
+    "field": {
+      "ALL": "Any field",
+      "NAME": "Company name",
+      "DID": "DID",
+      "LEI": "LEI",
+      "GLN": "GLN"
+    },
+    "filter": {
+      "identifier": "Verification status",
+      "relation": "Connection status",
+      "scope": "Scope",
+      "supply": "Supply relation",
+      "supplyOption": {
+        "SUPPLIER": "Supplier",
+        "CUSTOMER": "Customer",
+        "INVITE": "Connected by invite"
+      }
+    },
+    "route": {
+      "INVITE": "Connected by invite"
+    },
+    "reason": {
+      "ownVerificationRequired": "Your company must complete identifier verification first.",
+      "partnerVerificationRequired": "The other company must complete identifier verification first.",
+      "partnerExpired": "The other company's verification has expired, so you cannot send a request.",
+      "ourExpired": "Your verification has expired. Verify it in Identity verification."
+    },
+    "view": {
+      "partners": "Connected companies only"
+    },
+    "viewDetail": "View details",
+    "viewDetailOf": "{{name}} details",
+    "emptyHint": "Invite a company to join.",
+    "emptyPartners": "You have no connected companies yet.",
+    "emptyPartnersHint": "Find a company and request a connection.",
+    "showAll": "Show all companies",
+    "count_one": "{{count}} company",
+    "count_other": "{{count}} companies"
+  },
+  "info": {
+    "title": "My Company",
+    "description": "View and edit your company details.",
+    "edit": "Edit",
+    "businessCheckRequired": "Verify the business registration first.",
+    "basicTitle": "Basic information",
+    "cancelTitle": "Delete account",
+    "cancelDescription": "Deleting your account permanently deletes your company information, connections, and open requests. Closed data requests remain available to the other company.",
+    "cancel": "Delete account",
+    "registeredAt": "Registered on",
+    "saved": "Company information saved.",
+    "save": "Save",
+    "cancelled": "Registration cancelled. Sign in to register again.",
+    "cancelConfirmTitle": "Cancel the company registration?",
+    "cancelEffect": {
+      "data": "Deleting your account permanently deletes your company information, connections, and open requests. Closed data requests remain available to the other company.",
+      "partners": "Connected companies are notified, and your company no longer appears in their network and lists.",
+      "logout": "You are signed out and taken to sign-in. The same business can register again."
+    },
+    "identifyTitle": "Registered identifiers",
+    "optionalDetails": "You can add any optional company details you skipped during registration."
+  },
+  "identifyStatus": {
+    "UNREGISTERED": "Not registered",
+    "VERIFYING": "Verification in progress",
+    "VERIFIED": "Verified",
+    "FAILED": "Verification failed",
+    "EXPIRED": "Verification expired"
+  },
+  "inviteModal": {
+    "title": "Invite a company",
+    "description": "Invite a company that has not registered yet. After registration, you are connected automatically when both companies have valid identifier verification.",
+    "linkLabel": "Your invite link",
+    "copy": "Copy link",
+    "copied": "Invite link copied.",
+    "linkHint": "The link stays the same and can be used by many companies.",
+    "close": "Close"
+  },
+  "detail": {
+    "title": "Company details",
+    "noData": "No data requests.",
+    "profile": "Company information",
+    "identity": "Identifiers and verification",
+    "onboarding": "Data exchange",
+    "identifierCheckedAt": "Last verified {{date}}",
+    "openConnection": {
+      "SENT": "View sent connection request",
+      "RECEIVED": "View received connection request"
+    },
+    "openData": {
+      "SENT": "View sent data requests ({{count}})",
+      "RECEIVED": "View received data requests ({{count}})"
+    },
+    "identifyNotice": {
+      "action": "Send a verification notice",
+      "done": "Sent a verification notice to {{company}}.",
+      "sentAt": "Sent on {{date}}. You can send one every 7 days."
+    }
+  },
+  "businessCheck": {
+    "title": "Business registration verification",
+    "run": "Verify business registration",
+    "checking": "Verifying",
+    "done": "Business verified.",
+    "none": "Not verified",
+    "result": {
+      "VERIFIED": "Verified",
+      "CLOSED": "Suspended or closed",
+      "MISMATCH": "Mismatch",
+      "ERROR": "Unavailable"
+    },
+    "message": {
+      "CLOSED": "This business is suspended or closed. Please check the number.",
+      "MISMATCH": "No matching business. Please check what you entered.",
+      "ERROR": "We cannot check this right now. Please try again shortly."
+    },
+    "alertTitle": "Please check your business details",
+    "needFields": "Business registration verification needs the legal representative and the date business started.",
+    "example": "Example: legal representative {{name}}, date business started {{date}}, business registration number {{number}}",
+    "badge": "Business verified"
+  },
+  "disclosure": {
+    "title": "Supply chain disclosure",
+    "description": "Choose whether connected companies can see your other supply chain partners. This setting does not affect company search, connections, or data requests.",
+    "hint": "If you hide partners, connected companies won’t see your other partners’ names or identifiers.",
+    "unsetHint": "Not chosen yet, so it counts as allowed.",
+    "saved": "Saved supply chain disclosure. ({{value}})"
+  },
+  "vatCheck": {
+    "run": "Verify registration number",
+    "checking": "Verifying",
+    "done": "The VAT registration is valid.",
+    "alertTitle": "Please check the VAT number",
+    "message": {
+      "MISMATCH": "This VAT number is not registered in VIES. Check the number.",
+      "UNAVAILABLE": "VIES cannot check this right now. Please try again shortly."
+    }
+  }
+}

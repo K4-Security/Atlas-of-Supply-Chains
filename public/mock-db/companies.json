@@ -1,0 +1,2637 @@
+[
+  {
+    "id": "company-buyer",
+    "email": null,
+    "password": null,
+    "name": "SOULBRAIN",
+    "roles": [
+      "BUYER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "0988672413",
+    "country": "KR",
+    "address": "127 Pangyo Techno-ro, Seongnam-si, Gyeonggi-do",
+    "representativeName": "HAN DOYUN",
+    "openingDate": "20160314",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2025-11-03T05:20:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R70042CFSUOSG0WP27",
+      "did": "did:example:soulbrain"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2026-12-28T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-02-06T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2025-11-03T05:20:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-company-buyer-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2025-11-03T05:20:00.000Z",
+        "settledAt": "2025-11-03T05:20:03.600Z"
+      },
+      {
+        "id": "identifier-company-buyer-did",
+        "trigger": "EDIT",
+        "items": [
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2025-11-03T06:32:00.000Z",
+        "settledAt": "2025-11-03T06:32:03.600Z"
+      },
+      {
+        "id": "identifier-company-buyer-recheck",
+        "trigger": "RECHECK",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-08-11T06:00:00.000Z",
+        "settledAt": "2026-08-11T06:00:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "co-1r01",
+    "email": null,
+    "password": null,
+    "name": "MITSUBISHI GAS CHEMICAL",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "2120901027418",
+    "country": "JP",
+    "address": "8-41 Marunouchi 2-chome, Chiyoda-ku, Tokyo 100-0005",
+    "identifiers": {
+      "lei": "98R7008I8ZZXXN5EPG57",
+      "did": "did:example:mitsubishi-gas-chemical"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-03-31T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-03-31T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-11-29T04:30:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-1r01-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-11-29T04:30:00.000Z",
+        "settledAt": "2026-11-29T04:30:03.600Z"
+      }
+    ]
+  },
+  {
+    "id": "co-2v01",
+    "email": null,
+    "password": null,
+    "name": "SK SPECIALTY",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFYING",
+    "businessNumber": "0968652084",
+    "country": "KR",
+    "address": "218 Gaheungsandan-ro, Yeongju-si, Gyeongsangbuk-do 36059",
+    "representativeName": "YOON SEOJIN",
+    "openingDate": "20170412",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2026-11-26T01:30:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700WZQ7XQC0SBL344",
+      "did": "did:example:sk-specialty"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "VERIFYING"
+      },
+      "DID": {
+        "result": "VERIFYING"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-12-02T03:40:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-2v01-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFYING",
+        "failed": [],
+        "requestedAt": "2026-12-02T03:40:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "co-2w01",
+    "email": null,
+    "password": null,
+    "name": "LG DISPLAY",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "0938171525",
+    "country": "KR",
+    "address": "245 LG-ro, Wollong-myeon, Paju-si, Gyeonggi-do 10845",
+    "representativeName": "LIM TAEHYUK",
+    "openingDate": "19850221",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2026-07-11T08:40:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700VLIINV3VZ21F20",
+      "did": "did:example:lg-display"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-07-15T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-07-15T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-12-04T00:30:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-2w01-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-12-04T00:30:00.000Z",
+        "settledAt": "2026-12-04T00:30:03.600Z"
+      }
+    ]
+  },
+  {
+    "id": "co-3a01",
+    "email": null,
+    "password": null,
+    "name": "FOOSUNG",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "0958804638",
+    "country": "KR",
+    "address": "47 Cheoyong-ro 586beon-gil, Nam-gu, Ulsan 44784",
+    "representativeName": "PARK JUNHO",
+    "openingDate": "20090518",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2025-11-03T06:00:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R70017A5IC8M89F094",
+      "did": "did:example:foosung"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-09-06T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-09-06T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2025-12-04T00:40:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-3a01-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2025-12-04T00:40:00.000Z",
+        "settledAt": "2025-12-04T00:40:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "co-3a02",
+    "email": null,
+    "password": null,
+    "name": "STELLA CHEMIFA",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "4250001049637",
+    "country": "JP",
+    "address": "6-27 Awajimachi 4-chome, Chuo-ku, Osaka 541-0047",
+    "identifiers": {
+      "lei": "98R700R5H41UZGRSQL60",
+      "did": "did:example:stella-chemifa"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-10-29T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-10-29T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-07-17T07:10:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-3a02-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-07-17T07:10:00.000Z",
+        "settledAt": "2026-07-17T07:10:03.600Z"
+      }
+    ],
+    "disclosure": "DENY"
+  },
+  {
+    "id": "co-3a03",
+    "email": null,
+    "password": null,
+    "name": "HANSOL CHEMICAL",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "0918735277",
+    "country": "KR",
+    "address": "812 Wanjusandan 5-ro, Bongdong-eup, Wanju-gun, Jeonbuk-do 55321",
+    "representativeName": "CHO EUNWOO",
+    "openingDate": "19981007",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2025-11-03T03:10:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700VQ6KNWN97NYS05",
+      "did": "did:example:hansol-chemical"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-12-21T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-12-21T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-04-30T07:00:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-3a03-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-04-30T07:00:00.000Z",
+        "settledAt": "2026-04-30T07:00:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "co-3a04",
+    "email": null,
+    "password": null,
+    "name": "TOKUYAMA",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "1010001096284",
+    "country": "JP",
+    "address": "3-52 Mikage-cho, Shunan-shi, Yamaguchi 745-0053",
+    "identifiers": {
+      "lei": "98R700B2J2W191RGAZ48",
+      "did": "did:example:tokuyama"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-03-09T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2026-11-28T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-02-05T08:10:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-3a04-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-02-05T08:10:00.000Z",
+        "settledAt": "2026-02-05T08:10:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "co-3c01",
+    "email": null,
+    "password": null,
+    "name": "SAMSUNG SDS",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "0948816392",
+    "country": "KR",
+    "address": "412 Olympic-ro 35-gil, Songpa-gu, Seoul 05510",
+    "representativeName": "BAEK SUNGMIN",
+    "openingDate": "19850501",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2025-11-13T00:40:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700C7UIZJ2OFGIR97",
+      "did": "did:example:samsung-sds"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-05-01T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-05-01T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-03-01T05:20:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-3c01-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-03-01T05:20:00.000Z",
+        "settledAt": "2026-03-01T05:20:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "co-3x01",
+    "email": null,
+    "password": null,
+    "name": "KANTO DENKA KOGYO",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "9010001138475",
+    "country": "JP",
+    "address": "5-38 Kanda-Nishikicho 3-chome, Chiyoda-ku, Tokyo 101-0054",
+    "identifiers": {
+      "lei": "98R700CDC3A9DIQL6M16",
+      "did": "did:example:kanto-denka-kogyo"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-06-23T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-06-23T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-09-01T00:00:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-3x01-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-09-01T00:00:00.000Z",
+        "settledAt": "2026-09-01T00:00:03.600Z"
+      }
+    ]
+  },
+  {
+    "id": "co-3x02",
+    "email": null,
+    "password": null,
+    "name": "CHEMTRONICS",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "0978138469",
+    "country": "KR",
+    "address": "93 Gongdanseo-ro, Anseong-si, Gyeonggi-do 17599",
+    "representativeName": "SHIN JAEYOON",
+    "openingDate": "20041103",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2026-02-11T06:30:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R7007KE52QURDBW730",
+      "did": "did:example:chemtronics"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-08-15T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-08-15T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-05-17T06:40:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-3x02-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-05-17T06:40:00.000Z",
+        "settledAt": "2026-05-17T06:40:03.600Z"
+      }
+    ]
+  },
+  {
+    "id": "co-5n01",
+    "email": null,
+    "password": null,
+    "name": "ENTEGRIS",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "89-4172306",
+    "country": "US",
+    "address": "274 Concord Road, Billerica, MA 01821",
+    "identifiers": {
+      "lei": "98R7008TB82WSEQGWZ68",
+      "did": "did:example:entegris"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-10-07T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-10-07T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-01-26T01:00:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-5n01-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-01-26T01:00:00.000Z",
+        "settledAt": "2026-01-26T01:00:03.600Z"
+      }
+    ]
+  },
+  {
+    "id": "co-5n02",
+    "email": null,
+    "password": null,
+    "name": "BASF",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "DE947215380",
+    "country": "DE",
+    "address": "Rheinallee 412, 67059 Ludwigshafen am Rhein",
+    "identifiers": {
+      "lei": "98R7004KGUF46MAAT811",
+      "did": "did:example:basf"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-11-29T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-11-29T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-07-24T08:30:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-5n02-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-07-24T08:30:00.000Z",
+        "settledAt": "2026-07-24T08:30:03.600Z"
+      }
+    ]
+  },
+  {
+    "id": "co-5n03",
+    "email": null,
+    "password": null,
+    "name": "SHIN-ETSU CHEMICAL",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "1120001072951",
+    "country": "JP",
+    "address": "9-64 Marunouchi 1-chome, Chiyoda-ku, Tokyo 100-0005",
+    "identifiers": {
+      "lei": "98R700B3K990EP4L3T28",
+      "did": "did:example:shin-etsu-chemical"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-02-15T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-02-15T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-04-03T02:50:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-5n03-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-04-03T02:50:00.000Z",
+        "settledAt": "2026-04-03T02:50:03.600Z"
+      }
+    ]
+  },
+  {
+    "id": "co-5n04",
+    "email": null,
+    "password": null,
+    "name": "SOLVAY",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "FAILED",
+    "businessNumber": "BE0000000001",
+    "country": "BE",
+    "address": "Rue de Ransbeek 586, 1120 Brussels",
+    "identifiers": {
+      "lei": "98R7009P9ITY3RM8WK70",
+      "did": "did:example:solvay"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "FAILED",
+        "reason": "LEI_NOT_FOUND"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-04-09T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-10-19T04:10:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-5n04-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "FAILED",
+        "failed": [
+          {
+            "item": "LEI",
+            "reason": "LEI_NOT_FOUND"
+          }
+        ],
+        "requestedAt": "2026-10-19T04:10:00.000Z",
+        "settledAt": "2026-10-19T04:10:03.600Z"
+      }
+    ]
+  },
+  {
+    "id": "co-5n05",
+    "email": null,
+    "password": null,
+    "name": "LINDE",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFYING",
+    "businessNumber": "IE0000000A",
+    "country": "IE",
+    "address": "84 Forge Business Park, Naas Road, Dublin 12",
+    "identifiers": {
+      "lei": "98R700PTSKN7S21JUP13",
+      "did": "did:example:linde"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "VERIFYING"
+      },
+      "DID": {
+        "result": "VERIFYING"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-03-06T01:20:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-5n05-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFYING",
+        "failed": [],
+        "requestedAt": "2026-03-06T01:20:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "co-6t01",
+    "email": null,
+    "password": null,
+    "name": "ORBIA",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "OBI871342K95",
+    "country": "MX",
+    "address": "Av. Paseo de la Reforma 1873, Cuauhtémoc, 06500 Ciudad de México",
+    "identifiers": {
+      "lei": "98R7000POCVV3VKZKD74",
+      "did": "did:example:orbia"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-07-24T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-07-24T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2025-11-23T04:50:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-6t01-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2025-11-23T04:50:00.000Z",
+        "settledAt": "2025-11-23T04:50:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "co-6t02",
+    "email": null,
+    "password": null,
+    "name": "MASAN HIGH-TECH MATERIALS",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "0309472186",
+    "country": "VN",
+    "address": "Lot 27, Ha Thuong Commune, Dai Tu District, Thai Nguyen",
+    "identifiers": {
+      "lei": "98R700F1CA4KH3ET3045",
+      "did": "did:example:masan-high-tech-materials"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-09-15T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-09-15T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2025-12-13T00:20:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-6t02-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2025-12-13T00:20:00.000Z",
+        "settledAt": "2025-12-13T00:20:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "co-6t03",
+    "email": null,
+    "password": null,
+    "name": "MORITA CHEMICAL INDUSTRIES",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "3010001155328",
+    "country": "JP",
+    "address": "7-45 Koraibashi 4-chome, Chuo-ku, Osaka 541-0043",
+    "identifiers": {
+      "lei": "98R7001KLHFJ93MA5E18",
+      "did": "did:example:morita-chemical-industries"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-11-07T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-11-07T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-01-02T06:20:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-6t03-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-01-02T06:20:00.000Z",
+        "settledAt": "2026-01-02T06:20:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "co-3a05",
+    "email": null,
+    "password": null,
+    "name": "DONGJIN SEMICHEM",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "1348152076",
+    "country": "KR",
+    "address": "644 Gajwa-ro, Seo-gu, Incheon 22825",
+    "representativeName": "HWANG DOYUN",
+    "openingDate": "19730320",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2026-03-23T06:00:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700DJ5S1M3CHE7A93",
+      "did": "did:example:dongjin-semichem"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-12-30T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-12-30T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-06-02T08:10:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-3a05-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-06-02T08:10:00.000Z",
+        "settledAt": "2026-06-02T08:10:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "co-1r02",
+    "email": null,
+    "password": null,
+    "name": "SOULBRAIN",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "1248175562",
+    "country": "KR",
+    "address": "34 Pangyo-ro 255beon-gil, Bundang-gu, Seongnam-si, Gyeonggi-do 13486",
+    "representativeName": "KIM HAJUN",
+    "openingDate": "19860715",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2026-11-08T04:20:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700SB8R4N2KQ6WT73",
+      "did": "did:example:soulbrain"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-03-18T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-03-18T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-11-24T05:20:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-1r02-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-11-24T05:20:00.000Z",
+        "settledAt": "2026-11-24T05:20:03.600Z"
+      }
+    ]
+  },
+  {
+    "id": "co-3x03",
+    "email": null,
+    "password": null,
+    "name": "ENF TECHNOLOGY",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "1288164034",
+    "country": "KR",
+    "address": "78 Sangeop-ro 156beon-gil, Gwonseon-gu, Suwon-si, Gyeonggi-do 16648",
+    "representativeName": "LEE SOMIN",
+    "openingDate": "20000901",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2026-04-02T02:40:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700EF3T9C5LGH2N76",
+      "did": "did:example:enf-technology"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-05-10T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-05-10T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-09-22T00:20:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-3x03-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-09-22T00:20:00.000Z",
+        "settledAt": "2026-09-22T00:20:03.600Z"
+      }
+    ]
+  },
+  {
+    "id": "co-3c02",
+    "email": null,
+    "password": null,
+    "name": "SK HYNIX",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "0924130447",
+    "country": "KR",
+    "address": "3150 Gyeongchung-daero, Bubal-eup, Icheon-si, Gyeonggi-do 17336",
+    "representativeName": "NAM JIHOON",
+    "openingDate": "19960821",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2025-11-08T07:20:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700J895IZBBJ5YF62",
+      "did": "did:example:sk-hynix"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-07-02T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-07-02T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2025-11-08T07:20:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-3c02-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2025-11-08T07:20:00.000Z",
+        "settledAt": "2025-11-08T07:20:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "co-6t05",
+    "email": null,
+    "password": null,
+    "name": "DAIKIN INDUSTRIES",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "2120001077462",
+    "country": "JP",
+    "address": "4-12 Nakazaki-Nishi 2-chome, Kita-ku, Osaka 530-8323",
+    "identifiers": {
+      "lei": "98R700PUWDJ2G4F7NR20",
+      "did": "did:example:daikin-industries"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-08-24T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-08-24T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-01-12T03:10:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-6t05-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-01-12T03:10:00.000Z",
+        "settledAt": "2026-01-12T03:10:03.600Z"
+      }
+    ]
+  },
+  {
+    "id": "co-6u01",
+    "email": null,
+    "password": null,
+    "name": "SAMSUNG ELECTRONICS",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "0939704269",
+    "country": "KR",
+    "address": "386 Samsung-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do 16677",
+    "representativeName": "JEONG MINSEO",
+    "openingDate": "19690113",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2025-11-05T04:50:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700WAPUGQVU83KY14",
+      "did": "did:example:samsung-electronics"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-10-16T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-10-16T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2025-11-05T04:50:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-6u01-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2025-11-05T04:50:00.000Z",
+        "settledAt": "2025-11-05T04:50:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "co-6u02",
+    "email": null,
+    "password": null,
+    "name": "SAMSUNG BIOLOGICS",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "0972362237",
+    "country": "KR",
+    "address": "58 Songdobio-daero, Yeonsu-gu, Incheon 21987",
+    "representativeName": "KANG HAEUN",
+    "openingDate": "20110422",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2026-03-23T03:10:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R7004G3D1TB5NI2I59",
+      "did": "did:example:samsung-biologics"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-12-08T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-12-08T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-03-23T03:10:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-6u02-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-03-23T03:10:00.000Z",
+        "settledAt": "2026-03-23T03:10:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "co-6u03",
+    "email": null,
+    "password": null,
+    "name": "NVIDIA",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "78-6193042",
+    "country": "US",
+    "address": "4120 Bowers Avenue, Santa Clara, CA 95054",
+    "identifiers": {
+      "lei": "98R7000SAXA86GT0K431",
+      "did": "did:example:nvidia"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-02-24T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-02-24T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2025-11-13T07:40:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-6u03-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2025-11-13T07:40:00.000Z",
+        "settledAt": "2025-11-13T07:40:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "company-guest",
+    "email": "guest",
+    "password": "guest",
+    "name": "K4SECURITY",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "3498701400",
+    "country": "KR",
+    "address": "1113, 243, Digital-ro, Guro-gu, Seoul, Republic of Korea",
+    "representativeName": "Kyoung-chul Park",
+    "openingDate": "20160314",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2025-10-14T01:00:00.000Z"
+    },
+    "identifiers": {
+      "lei": "988400BQSDNLP1S2T789",
+      "did": "did:example:k4security"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-04-18T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-04-18T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2025-10-14T01:00:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-company-guest-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2025-10-14T01:00:00.000Z",
+        "settledAt": "2025-10-14T01:00:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "co-7g01",
+    "email": null,
+    "password": null,
+    "name": "K3SECURITY",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "3498701415",
+    "country": "KR",
+    "address": "15 Teheran-ro 52-gil, Gangnam-gu, Seoul 06212",
+    "representativeName": "LEE MINJAE",
+    "openingDate": "20120601",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2025-04-17T01:20:00.000Z"
+    },
+    "identifiers": {
+      "lei": "988400K3SECURTY0A144",
+      "did": "did:example:k3security"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-06-10T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-06-10T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2025-04-17T01:20:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-7g01-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2025-04-17T01:20:00.000Z",
+        "settledAt": "2025-04-17T01:20:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "co-7g02",
+    "email": null,
+    "password": null,
+    "name": "K5SECURITY",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "3498701429",
+    "country": "KR",
+    "address": "77 Gasan digital 1-ro, Geumcheon-gu, Seoul 08594",
+    "representativeName": "CHOI SEOYEON",
+    "openingDate": "20190902",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2025-11-23T07:00:00.000Z"
+    },
+    "identifiers": {
+      "lei": "988400K5SECURTY0A289",
+      "did": "did:example:k5security"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-08-02T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-08-02T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2025-11-23T07:00:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-7g02-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2025-11-23T07:00:00.000Z",
+        "settledAt": "2025-11-23T07:00:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "co-7g03",
+    "email": null,
+    "password": null,
+    "name": "NOVA MOBILITY",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "2148705338",
+    "country": "KR",
+    "address": "88 Jangsaengpo-ro, Nam-gu, Ulsan 44780",
+    "representativeName": "YOO JIHO",
+    "openingDate": "20010305",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2025-01-07T03:10:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700NOVAMOB12X3490",
+      "did": "did:example:nova-mobility"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-09-24T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-09-24T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2025-01-07T03:10:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-7g03-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2025-01-07T03:10:00.000Z",
+        "settledAt": "2025-01-07T03:10:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "co-7g04",
+    "email": null,
+    "password": null,
+    "name": "HANBIT CIRCUITS",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "3128604179",
+    "country": "KR",
+    "address": "31 Sandan-ro, Danwon-gu, Ansan-si, Gyeonggi-do 15434",
+    "representativeName": "KWON MINJUN",
+    "openingDate": "20081110",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2026-01-02T03:50:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700HANBTCRC56Y781",
+      "did": "did:example:hanbit-circuits"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-11-16T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-11-16T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-01-02T03:50:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-7g04-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-01-02T03:50:00.000Z",
+        "settledAt": "2026-01-02T03:50:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "co-7g05",
+    "email": null,
+    "password": null,
+    "name": "ORION SENSOR TECH",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "6068102557",
+    "country": "KR",
+    "address": "200 Techno 2-ro, Yuseong-gu, Daejeon 34025",
+    "representativeName": "OH YUNA",
+    "openingDate": "20140520",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2026-10-09T02:20:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700ORNSNSR89Z0120",
+      "did": "did:example:orion-sensor-tech"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2028-01-08T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2028-01-08T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-10-09T02:20:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-7g05-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-10-09T02:20:00.000Z",
+        "settledAt": "2026-10-09T02:20:03.600Z"
+      }
+    ]
+  },
+  {
+    "id": "co-7g06",
+    "email": null,
+    "password": null,
+    "name": "SEOHAE MATERIALS",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "1378603924",
+    "country": "KR",
+    "address": "45 Seohaean-ro, Siheung-si, Gyeonggi-do 15078",
+    "representativeName": "NAM GEON",
+    "openingDate": "19990715",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2025-07-26T07:20:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700SEOHAEMT23W475",
+      "did": "did:example:seohae-materials"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-03-27T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-03-27T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2025-07-26T07:20:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-7g06-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2025-07-26T07:20:00.000Z",
+        "settledAt": "2025-07-26T07:20:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "co-7g07",
+    "email": null,
+    "password": null,
+    "name": "DAEWON OPTICS",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "1308617425",
+    "country": "KR",
+    "address": "52 Cheomdan-ro, Buk-gu, Gwangju 61008",
+    "representativeName": "SEO JIWON",
+    "openingDate": "20060403",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2026-01-12T08:10:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700DAEWONOPT7Q213",
+      "did": "did:example:daewon-optics"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-05-19T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-05-19T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-01-12T08:10:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-7g07-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-01-12T08:10:00.000Z",
+        "settledAt": "2026-01-12T08:10:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "co-7g08",
+    "email": null,
+    "password": null,
+    "name": "MIRAE POWER CELLS",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "3018625573",
+    "country": "KR",
+    "address": "19 Ochang-eup Gwahaksaneop 2-ro, Cheongwon-gu, Cheongju-si 28116",
+    "representativeName": "JANG HYEJIN",
+    "openingDate": "20110822",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2026-02-21T07:30:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700MIRAEPWR4C8562",
+      "did": "did:example:mirae-power-cells"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-07-11T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-07-11T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-02-21T07:30:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-7g08-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-02-21T07:30:00.000Z",
+        "settledAt": "2026-02-21T07:30:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "co-7g09",
+    "email": null,
+    "password": null,
+    "name": "SEJONG SMART HOMES",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "3148609216",
+    "country": "KR",
+    "address": "261 Hannuri-daero, Sejong 30127",
+    "representativeName": "BAE SUNGHO",
+    "openingDate": "20130218",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2026-02-01T01:30:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700SEJONGSH9M4127",
+      "did": "did:example:sejong-smart-homes"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-09-02T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-09-02T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-02-01T01:30:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-7g09-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-02-01T01:30:00.000Z",
+        "settledAt": "2026-02-01T01:30:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "co-7g10",
+    "email": null,
+    "password": null,
+    "name": "ARIRANG PLASTICS",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "1228615847",
+    "country": "KR",
+    "address": "33 Namdong-daero 215beon-gil, Namdong-gu, Incheon 21633",
+    "representativeName": "HAN DAEUN",
+    "openingDate": "19941012",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2025-09-14T04:20:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700ARIRANGP5L3809",
+      "did": "did:example:arirang-plastics"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-10-25T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-10-25T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2025-09-14T04:20:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-7g10-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2025-09-14T04:20:00.000Z",
+        "settledAt": "2025-09-14T04:20:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "co-7g11",
+    "email": null,
+    "password": null,
+    "name": "BLUEWAVE CONNECTORS",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "6158603398",
+    "country": "KR",
+    "address": "120 Marine city 2-ro, Haeundae-gu, Busan 48120",
+    "representativeName": "MOON JAEHYUN",
+    "openingDate": "20090630",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2026-09-09T04:50:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700BLUWVCON2T6458",
+      "did": "did:example:bluewave-connectors"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-12-17T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-12-17T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-09-09T04:50:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-7g11-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-09-09T04:50:00.000Z",
+        "settledAt": "2026-09-09T04:50:03.600Z"
+      }
+    ]
+  },
+  {
+    "id": "co-7g12",
+    "email": null,
+    "password": null,
+    "name": "JINHAE METALWORKS",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFYING",
+    "businessNumber": "6098617260",
+    "country": "KR",
+    "address": "58 Jinhae-daero, Jinhae-gu, Changwon-si, Gyeongsangnam-do 51623",
+    "representativeName": "KIM YERIN",
+    "openingDate": "20020115",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2026-11-28T00:10:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700JINHAEMW8K1734",
+      "did": "did:example:jinhae-metalworks"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "VERIFYING"
+      },
+      "DID": {
+        "result": "VERIFYING"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-11-28T00:10:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-7g12-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFYING",
+        "failed": [],
+        "requestedAt": "2026-11-28T00:10:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "co-7g13",
+    "email": null,
+    "password": null,
+    "name": "HYPERION DRONES",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "1448620735",
+    "country": "KR",
+    "address": "65 Daewangpangyo-ro 644beon-gil, Bundang-gu, Seongnam-si 13493",
+    "representativeName": "YANG TAEMIN",
+    "openingDate": "20180917",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2026-10-29T05:30:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700HYPRNDRN6V5091",
+      "did": "did:example:hyperion-drones"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-04-27T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-04-27T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-10-29T05:30:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-7g13-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-10-29T05:30:00.000Z",
+        "settledAt": "2026-10-29T05:30:03.600Z"
+      }
+    ]
+  },
+  {
+    "id": "co-7g14",
+    "email": null,
+    "password": null,
+    "name": "TAEYANG ADHESIVES",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "1358619042",
+    "country": "KR",
+    "address": "41 Gongdan-ro 140beon-gil, Gunpo-si, Gyeonggi-do 15845",
+    "representativeName": "RYU SEUNGWOO",
+    "openingDate": "19970508",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2026-05-22T08:00:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700TAEYANGA3D9276",
+      "did": "did:example:taeyang-adhesives"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-06-19T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-06-19T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-05-22T08:00:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-7g14-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-05-22T08:00:00.000Z",
+        "settledAt": "2026-05-22T08:00:03.600Z"
+      }
+    ]
+  },
+  {
+    "id": "co-7g15",
+    "email": null,
+    "password": null,
+    "name": "KORYO WIRE",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "5138606684",
+    "country": "KR",
+    "address": "88 Gumi-daero, Gumi-si, Gyeongsangbuk-do 39253",
+    "representativeName": "JO MINHYUK",
+    "openingDate": "19881201",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2025-11-23T03:40:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700KORYOWIR1E2645",
+      "did": "did:example:koryo-wire"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-08-11T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-08-11T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2025-11-23T03:40:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-7g15-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2025-11-23T03:40:00.000Z",
+        "settledAt": "2025-11-23T03:40:03.600Z"
+      }
+    ]
+  },
+  {
+    "id": "co-7g16",
+    "email": null,
+    "password": null,
+    "name": "SUNRISE GLASS",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "4108611959",
+    "country": "KR",
+    "address": "27 Haean-ro, Danwon-gu, Ansan-si, Gyeonggi-do 15588",
+    "representativeName": "CHA EUNJI",
+    "openingDate": "20050725",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2026-07-01T01:30:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700SUNRSGLS0F7382",
+      "did": "did:example:sunrise-glass"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-10-03T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-10-03T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2026-07-01T01:30:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-7g16-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2026-07-01T01:30:00.000Z",
+        "settledAt": "2026-07-01T01:30:03.600Z"
+      }
+    ]
+  },
+  {
+    "id": "co-7g17",
+    "email": null,
+    "password": null,
+    "name": "HANA LENS GLASS",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "1308620186",
+    "country": "KR",
+    "address": "14 Hanam-sandan 6beon-ro, Gwangsan-gu, Gwangju 62215",
+    "representativeName": "IM SOYEON",
+    "openingDate": "20030311",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2025-07-26T05:40:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700HANALENS2G8803",
+      "did": "did:example:hana-lens-glass"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-11-25T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-11-25T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2025-07-26T05:40:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-7g17-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2025-07-26T05:40:00.000Z",
+        "settledAt": "2025-07-26T05:40:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "co-7g18",
+    "email": null,
+    "password": null,
+    "name": "GREEN LITHIUM KOREA",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "5068614372",
+    "country": "KR",
+    "address": "70 Cheolgang-ro, Nam-gu, Pohang-si, Gyeongsangbuk-do 37877",
+    "representativeName": "KO DONGHYUN",
+    "openingDate": "20161104",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2025-10-14T04:40:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700GRNLITHK5R4417",
+      "did": "did:example:green-lithium-korea"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-02-11T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-02-11T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2025-10-14T04:40:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-7g18-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2025-10-14T04:40:00.000Z",
+        "settledAt": "2025-10-14T04:40:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "co-7g19",
+    "email": null,
+    "password": null,
+    "name": "METRO SECURITY SYSTEMS",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "2208623457",
+    "country": "KR",
+    "address": "330 Yeongdong-daero, Gangnam-gu, Seoul 06177",
+    "representativeName": "SONG HARIN",
+    "openingDate": "20070820",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2025-05-27T06:40:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700METROSEC3S9952",
+      "did": "did:example:metro-security-systems"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-04-05T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-04-05T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2025-05-27T06:40:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-7g19-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2025-05-27T06:40:00.000Z",
+        "settledAt": "2025-05-27T06:40:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  },
+  {
+    "id": "co-7g20",
+    "email": null,
+    "password": null,
+    "name": "POLYCORE RESINS",
+    "roles": [
+      "BUYER",
+      "SUPPLIER"
+    ],
+    "identifierStatus": "VERIFIED",
+    "businessNumber": "6108605931",
+    "country": "KR",
+    "address": "25 Yeocheon-ro, Nam-gu, Ulsan 44715",
+    "representativeName": "WOO JIAN",
+    "openingDate": "19910614",
+    "businessCheck": {
+      "result": "VERIFIED",
+      "status": null,
+      "checkedAt": "2025-04-17T05:50:00.000Z"
+    },
+    "identifiers": {
+      "lei": "98R700POLYCORE7R1368",
+      "did": "did:example:polycore-resins"
+    },
+    "identifierItems": {
+      "LEI": {
+        "result": "PASSED",
+        "expiresAt": "2027-05-28T07:07:07.667Z"
+      },
+      "DID": {
+        "result": "PASSED",
+        "expiresAt": "2027-05-28T07:07:07.667Z"
+      },
+      "GLN": {
+        "result": "NOT_ENTERED"
+      },
+      "VLEI": {
+        "result": "NOT_ENTERED"
+      }
+    },
+    "registeredAt": "2025-04-17T05:50:00.000Z",
+    "identifierHistory": [
+      {
+        "id": "identifier-co-7g20-register",
+        "trigger": "REGISTER",
+        "items": [
+          "LEI",
+          "DID"
+        ],
+        "status": "VERIFIED",
+        "failed": [],
+        "requestedAt": "2025-04-17T05:50:00.000Z",
+        "settledAt": "2025-04-17T05:50:03.600Z"
+      }
+    ],
+    "disclosure": "ALLOW"
+  }
+]

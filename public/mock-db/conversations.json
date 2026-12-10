@@ -1,0 +1,178 @@
+[
+  {
+    "id": "5",
+    "pairKey": "co-3a01:company-buyer",
+    "companyIds": [
+      "company-buyer",
+      "co-3a01"
+    ],
+    "createdAt": "2026-12-06T05:07:07.667Z",
+    "lastReadMessageId": {
+      "co-3a01": "48",
+      "company-buyer": "46"
+    },
+    "status": "ACTIVE",
+    "closedAt": null,
+    "closedBy": null
+  },
+  {
+    "id": "10",
+    "pairKey": "co-3c01:company-buyer",
+    "companyIds": [
+      "company-buyer",
+      "co-3c01"
+    ],
+    "createdAt": "2026-12-07T01:07:07.667Z",
+    "lastReadMessageId": {
+      "co-3c01": "76",
+      "company-buyer": "74"
+    },
+    "status": "ACTIVE",
+    "closedAt": null,
+    "closedBy": null
+  },
+  {
+    "id": "1",
+    "pairKey": "co-3x02:company-buyer",
+    "companyIds": [
+      "company-buyer",
+      "co-3x02"
+    ],
+    "createdAt": "2026-10-24T07:07:07.667Z",
+    "lastReadMessageId": {
+      "co-3x02": "1",
+      "company-buyer": "2"
+    },
+    "status": "ACTIVE",
+    "closedAt": null,
+    "closedBy": null
+  },
+  {
+    "id": "7",
+    "pairKey": "co-7g01:company-guest",
+    "companyIds": [
+      "company-guest",
+      "co-7g01"
+    ],
+    "createdAt": "2026-12-06T15:07:07.667Z",
+    "lastReadMessageId": {
+      "co-7g01": "61",
+      "company-guest": "63"
+    },
+    "status": "ACTIVE",
+    "closedAt": null,
+    "closedBy": null
+  },
+  {
+    "id": "4",
+    "pairKey": "co-7g02:company-guest",
+    "companyIds": [
+      "company-guest",
+      "co-7g02"
+    ],
+    "createdAt": "2026-12-04T16:37:07.667Z",
+    "lastReadMessageId": {
+      "co-7g02": "78",
+      "company-guest": "72"
+    },
+    "status": "ACTIVE",
+    "closedAt": null,
+    "closedBy": null
+  },
+  {
+    "id": "11",
+    "pairKey": "co-7g07:company-guest",
+    "companyIds": [
+      "company-guest",
+      "co-7g07"
+    ],
+    "createdAt": "2026-12-07T09:07:07.667Z",
+    "lastReadMessageId": {
+      "co-7g07": "82",
+      "company-guest": "81"
+    },
+    "status": "ACTIVE",
+    "closedAt": null,
+    "closedBy": null
+  },
+  {
+    "id": "9",
+    "pairKey": "co-7g08:company-guest",
+    "companyIds": [
+      "company-guest",
+      "co-7g08"
+    ],
+    "createdAt": "2026-12-07T00:07:07.667Z",
+    "lastReadMessageId": {
+      "co-7g08": "79",
+      "company-guest": "77"
+    },
+    "status": "ACTIVE",
+    "closedAt": null,
+    "closedBy": null
+  },
+  {
+    "id": "8",
+    "pairKey": "co-7g09:company-guest",
+    "companyIds": [
+      "company-guest",
+      "co-7g09"
+    ],
+    "createdAt": "2026-12-06T21:07:07.667Z",
+    "lastReadMessageId": {
+      "co-7g09": "71",
+      "company-guest": "83"
+    },
+    "status": "ACTIVE",
+    "closedAt": null,
+    "closedBy": null
+  },
+  {
+    "id": "6",
+    "pairKey": "co-7g10:company-guest",
+    "companyIds": [
+      "company-guest",
+      "co-7g10"
+    ],
+    "createdAt": "2026-12-06T10:07:07.667Z",
+    "lastReadMessageId": {
+      "co-7g10": "69",
+      "company-guest": "75"
+    },
+    "status": "ACTIVE",
+    "closedAt": null,
+    "closedBy": null
+  },
+  {
+    "id": "3",
+    "pairKey": "co-7g04:company-guest",
+    "companyIds": [
+      "company-guest",
+      "co-7g04"
+    ],
+    "createdAt": "2026-12-03T07:07:07.667Z",
+    "lastReadMessageId": {
+      "co-7g04": "5",
+      "company-guest": "6"
+    },
+    "status": "CLOSED",
+    "closedAt": "2026-12-04T04:07:07.667Z",
+    "closedBy": "co-7g04"
+  },
+  {
+    "id": "2",
+    "pairKey": "co-7g15:company-guest",
+    "companyIds": [
+      "company-guest",
+      "co-7g15"
+    ],
+    "createdAt": "2026-10-29T07:07:07.667Z",
+    "lastReadMessageId": {
+      "co-7g15": "3",
+      "company-guest": "4"
+    },
+    "status": "ACTIVE",
+    "closedAt": null,
+    "closedBy": null
+  }
+]

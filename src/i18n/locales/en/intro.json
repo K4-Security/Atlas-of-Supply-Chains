@@ -1,0 +1,114 @@
+{
+  "hero": {
+    "title": "Discover and map your supply chain",
+    "lead": "Connect with verified companies, map your supply chain and\nrequest permission to reference partner data.",
+    "start": "Get Started",
+    "slogan": "Trust built into\nevery link.",
+    "sloganSub": "Verified companies. Connected supply chains.\nPermission-based data references.",
+    "eyebrow": "DID · GLN · LEI · vLEI",
+    "startSignedIn": "Get started"
+  },
+  "parts": {
+    "name": "Atlas of Supply Chains",
+    "title": "The foundations of\nsupply chain transparency",
+    "lead": "Use identifiers and digital credentials to support company verification. Map your supply chain and request permission to reference partner data.",
+    "identity": {
+      "title": "Find companies",
+      "body": "Find companies by name, LEI, DID, or GLN.",
+      "tags": [
+        "LEI",
+        "DID",
+        "GLN"
+      ]
+    },
+    "network": {
+      "title": "Connect with companies",
+      "body": "Establish business connections and gain visibility across your supply chain.",
+      "tags": [
+        "Suppliers",
+        "Customers",
+        "Supply chain disclosure"
+      ]
+    },
+    "data": {
+      "title": "Register and request data references",
+      "body": "Register links to your data and manage reference requests. The data stays at its source.",
+      "tags": [
+        "Data references",
+        "Approval"
+      ]
+    }
+  },
+  "journey": {
+    "title": "How it works",
+    "stepLabel": "STEP {{n}}",
+    "join": "Join ASC",
+    "use": "Use ASC",
+    "step": {
+      "1": {
+        "title": "Create an account",
+        "body": "Create an account and register your company."
+      },
+      "2": {
+        "title": "Identity verification",
+        "body": "Verify your company’s identifiers and credentials."
+      },
+      "3": {
+        "title": "Find companies",
+        "body": "Discover companies in your supply chain."
+      },
+      "4": {
+        "title": "Connect with companies",
+        "body": "Send and accept connection requests."
+      },
+      "5": {
+        "title": "Manage data references",
+        "body": "Send data requests, submit links, and review responses."
+      }
+    }
+  },
+  "scene": {
+    "label": "Supply chains connected through the platform hub",
+    "hub": {
+      "name": "Platform hub"
+    },
+    "tier": "Tier {{n}}",
+    "chains": {
+      "a": {
+        "mark": "A",
+        "title": "Supply chain A",
+        "tiers": [
+          "Raw materials",
+          "Components",
+          "Assembly"
+        ]
+      },
+      "b": {
+        "mark": "B",
+        "title": "Supply chain B",
+        "tiers": [
+          "Components",
+          "Assembly"
+        ]
+      },
+      "c": {
+        "mark": "C",
+        "title": "Supply chain C",
+        "tiers": [
+          "Raw materials",
+          "Components",
+          "Assembly"
+        ]
+      },
+      "d": {
+        "mark": "D",
+        "title": "Supply chain D",
+        "tiers": [
+          "Raw materials",
+          "Components",
+          "Assembly"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,433 @@
+[
+  {
+    "id": "conn-buyer-3a01",
+    "requesterId": "company-buyer",
+    "receiverId": "co-3a01",
+    "status": "CONNECTED",
+    "type": "TECHNICAL",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2025-12-13T00:40:00.000Z",
+    "decidedAt": "2025-12-16T00:40:00.000Z"
+  },
+  {
+    "id": "conn-buyer-3a04",
+    "requesterId": "company-buyer",
+    "receiverId": "co-3a04",
+    "status": "CONNECTED",
+    "type": "TECHNICAL",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-02-11T08:10:00.000Z",
+    "decidedAt": "2026-02-14T08:10:00.000Z"
+  },
+  {
+    "id": "conn-3c01-buyer",
+    "requesterId": "co-3c01",
+    "receiverId": "company-buyer",
+    "status": "CONNECTED",
+    "type": "TECHNICAL",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-03-03T05:20:00.000Z",
+    "decidedAt": "2026-03-04T05:20:00.000Z"
+  },
+  {
+    "id": "conn-buyer-3a03",
+    "requesterId": "company-buyer",
+    "receiverId": "co-3a03",
+    "status": "CONNECTED",
+    "type": "PURCHASING",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-05-02T07:00:00.000Z",
+    "decidedAt": "2026-05-04T11:00:00.000Z"
+  },
+  {
+    "id": "conn-buyer-3a02",
+    "requesterId": "company-buyer",
+    "receiverId": "co-3a02",
+    "status": "CONNECTED",
+    "type": "TECHNICAL",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-07-21T07:10:00.000Z",
+    "decidedAt": "2026-07-24T10:10:00.000Z"
+  },
+  {
+    "id": "conn-buyer-3x01",
+    "requesterId": "company-buyer",
+    "receiverId": "co-3x01",
+    "status": "REJECTED",
+    "type": "PURCHASING",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-09-04T00:00:00.000Z",
+    "decidedAt": "2026-09-06T00:00:00.000Z",
+    "decision": {
+      "kind": "NEEDS_INFO",
+      "reason": "INSUFFICIENT_INFO",
+      "message": "Please describe the scope of cooperation and the data items you need."
+    }
+  },
+  {
+    "id": "conn-buyer-3x02",
+    "requesterId": "company-buyer",
+    "receiverId": "co-3x02",
+    "status": "REJECTED",
+    "type": "SUPPLY_PARTNER",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-05-22T06:40:00.000Z",
+    "decidedAt": "2026-05-23T06:40:00.000Z",
+    "disconnectedAt": "2026-10-29T08:20:00.000Z",
+    "disconnectedBy": "co-3x02"
+  },
+  {
+    "id": "conn-buyer-1r01",
+    "requesterId": "company-buyer",
+    "receiverId": "co-1r01",
+    "status": "REQUESTED",
+    "type": "PURCHASING",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-12-02T04:30:00.000Z"
+  },
+  {
+    "id": "conn-buyer-2v01",
+    "requesterId": "company-buyer",
+    "receiverId": "co-2v01",
+    "status": "REQUESTED",
+    "type": "SUPPLY_PARTNER",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-12-05T03:40:00.000Z"
+  },
+  {
+    "id": "conn-2w01-buyer",
+    "requesterId": "co-2w01",
+    "receiverId": "company-buyer",
+    "status": "REQUESTED",
+    "type": "TECHNICAL",
+    "message": "We source etching chemicals from you and would like to connect.\nWe need carbon footprint and origin data.",
+    "createdAt": "2026-12-06T00:30:00.000Z"
+  },
+  {
+    "id": "conn-buyer-3a05",
+    "requesterId": "company-buyer",
+    "receiverId": "co-3a05",
+    "status": "CONNECTED",
+    "type": "PURCHASING",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-06-11T08:10:00.000Z",
+    "decidedAt": "2026-06-12T10:10:00.000Z"
+  },
+  {
+    "id": "conn-buyer-1r02",
+    "requesterId": "company-buyer",
+    "receiverId": "co-1r02",
+    "status": "REQUESTED",
+    "type": "SUPPLY_PARTNER",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-12-03T05:20:00.000Z"
+  },
+  {
+    "id": "conn-buyer-3x03",
+    "requesterId": "company-buyer",
+    "receiverId": "co-3x03",
+    "status": "REJECTED",
+    "type": "SUPPLY_PARTNER",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-09-24T00:20:00.000Z",
+    "decidedAt": "2026-09-25T00:20:00.000Z",
+    "decision": {
+      "kind": "REJECTED",
+      "reason": "NOT_RELEVANT",
+      "message": "We are not sourcing this material at the moment."
+    }
+  },
+  {
+    "id": "conn-3a01-6t01",
+    "requesterId": "co-3a01",
+    "receiverId": "co-6t01",
+    "status": "CONNECTED",
+    "type": "PURCHASING",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-05-22T02:50:00.000Z",
+    "decidedAt": "2026-05-25T02:50:00.000Z"
+  },
+  {
+    "id": "conn-3a01-6t02",
+    "requesterId": "co-3a01",
+    "receiverId": "co-6t02",
+    "status": "CONNECTED",
+    "type": "SUPPLY_PARTNER",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-08-10T07:10:00.000Z",
+    "decidedAt": "2026-08-11T07:10:00.000Z"
+  },
+  {
+    "id": "conn-3a02-6t03",
+    "requesterId": "co-3a02",
+    "receiverId": "co-6t03",
+    "status": "CONNECTED",
+    "type": "PURCHASING",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-07-31T06:40:00.000Z",
+    "decidedAt": "2026-08-02T06:40:00.000Z"
+  },
+  {
+    "id": "conn-3c02-buyer",
+    "requesterId": "co-3c02",
+    "receiverId": "company-buyer",
+    "status": "CONNECTED",
+    "type": "SUPPLY_PARTNER",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-01-12T08:20:00.000Z",
+    "decidedAt": "2026-01-15T10:20:00.000Z"
+  },
+  {
+    "id": "conn-3a01-6t05",
+    "requesterId": "co-3a01",
+    "receiverId": "co-6t05",
+    "status": "REJECTED",
+    "type": "TECHNICAL",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-09-29T08:20:00.000Z",
+    "decidedAt": "2026-10-01T09:20:00.000Z",
+    "decision": {
+      "kind": "REJECTED",
+      "reason": "NOT_RELEVANT",
+      "message": "We are not sourcing this material at the moment."
+    }
+  },
+  {
+    "id": "conn-6u01-3c01",
+    "requesterId": "co-6u01",
+    "receiverId": "co-3c01",
+    "status": "CONNECTED",
+    "type": "TECHNICAL",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2025-11-23T02:20:00.000Z",
+    "decidedAt": "2025-11-24T03:20:00.000Z"
+  },
+  {
+    "id": "conn-6u02-3c01",
+    "requesterId": "co-6u02",
+    "receiverId": "co-3c01",
+    "status": "CONNECTED",
+    "type": "TECHNICAL",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-05-22T03:10:00.000Z",
+    "decidedAt": "2026-05-24T08:10:00.000Z"
+  },
+  {
+    "id": "conn-6u03-3c02",
+    "requesterId": "co-6u03",
+    "receiverId": "co-3c02",
+    "status": "CONNECTED",
+    "type": "TECHNICAL",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-02-11T04:20:00.000Z",
+    "decidedAt": "2026-02-14T07:20:00.000Z"
+  },
+  {
+    "id": "conn-7g01-guest",
+    "requesterId": "co-7g01",
+    "receiverId": "company-guest",
+    "status": "CONNECTED",
+    "type": "SUPPLY_PARTNER",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2025-11-03T08:50:00.000Z",
+    "decidedAt": "2025-11-05T10:50:00.000Z"
+  },
+  {
+    "id": "conn-guest-7g02",
+    "requesterId": "company-guest",
+    "receiverId": "co-7g02",
+    "status": "CONNECTED",
+    "type": "PURCHASING",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2025-12-13T02:30:00.000Z",
+    "decidedAt": "2025-12-14T02:30:00.000Z"
+  },
+  {
+    "id": "conn-guest-7g04",
+    "requesterId": "company-guest",
+    "receiverId": "co-7g04",
+    "status": "CONNECTED",
+    "type": "PURCHASING",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-02-11T01:50:00.000Z",
+    "decidedAt": "2026-02-14T03:50:00.000Z"
+  },
+  {
+    "id": "conn-7g03-7g01",
+    "requesterId": "co-7g03",
+    "receiverId": "co-7g01",
+    "status": "CONNECTED",
+    "type": "TECHNICAL",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2025-05-27T00:00:00.000Z",
+    "decidedAt": "2025-05-28T02:00:00.000Z"
+  },
+  {
+    "id": "conn-7g02-7g06",
+    "requesterId": "co-7g02",
+    "receiverId": "co-7g06",
+    "status": "CONNECTED",
+    "type": "TECHNICAL",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2025-12-23T00:20:00.000Z",
+    "decidedAt": "2025-12-26T02:20:00.000Z"
+  },
+  {
+    "id": "conn-guest-7g05",
+    "requesterId": "company-guest",
+    "receiverId": "co-7g05",
+    "status": "REQUESTED",
+    "type": "TECHNICAL",
+    "message": "We are looking for a second source of security sensor modules.",
+    "createdAt": "2026-12-04T08:20:00.000Z"
+  },
+  {
+    "id": "conn-guest-7g07",
+    "requesterId": "company-guest",
+    "receiverId": "co-7g07",
+    "status": "CONNECTED",
+    "type": "SUPPLY_PARTNER",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-01-22T07:40:00.000Z",
+    "decidedAt": "2026-01-24T12:40:00.000Z"
+  },
+  {
+    "id": "conn-guest-7g08",
+    "requesterId": "company-guest",
+    "receiverId": "co-7g08",
+    "status": "CONNECTED",
+    "type": "TECHNICAL",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-03-03T07:30:00.000Z",
+    "decidedAt": "2026-03-05T09:30:00.000Z"
+  },
+  {
+    "id": "conn-7g09-guest",
+    "requesterId": "co-7g09",
+    "receiverId": "company-guest",
+    "status": "CONNECTED",
+    "type": "PURCHASING",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-02-11T00:10:00.000Z",
+    "decidedAt": "2026-02-14T03:10:00.000Z"
+  },
+  {
+    "id": "conn-guest-7g10",
+    "requesterId": "company-guest",
+    "receiverId": "co-7g10",
+    "status": "CONNECTED",
+    "type": "TECHNICAL",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-04-12T01:10:00.000Z",
+    "decidedAt": "2026-04-14T05:10:00.000Z"
+  },
+  {
+    "id": "conn-guest-7g11",
+    "requesterId": "company-guest",
+    "receiverId": "co-7g11",
+    "status": "REQUESTED",
+    "type": "TECHNICAL",
+    "message": "We need a second source of board-to-board connectors for the camera module.",
+    "createdAt": "2026-12-03T08:40:00.000Z"
+  },
+  {
+    "id": "conn-guest-7g12",
+    "requesterId": "company-guest",
+    "receiverId": "co-7g12",
+    "status": "REQUESTED",
+    "type": "TECHNICAL",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-12-05T06:00:00.000Z"
+  },
+  {
+    "id": "conn-7g13-guest",
+    "requesterId": "co-7g13",
+    "receiverId": "company-guest",
+    "status": "REQUESTED",
+    "type": "TECHNICAL",
+    "message": "We plan to mount your camera modules on our inspection drones.\nWe will need carbon footprint and origin data.",
+    "createdAt": "2026-12-06T07:50:00.000Z"
+  },
+  {
+    "id": "conn-guest-7g14",
+    "requesterId": "company-guest",
+    "receiverId": "co-7g14",
+    "status": "REJECTED",
+    "type": "SUPPLY_PARTNER",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-09-04T05:50:00.000Z",
+    "decidedAt": "2026-09-06T10:50:00.000Z",
+    "decision": {
+      "kind": "NEEDS_INFO",
+      "reason": "INSUFFICIENT_INFO",
+      "message": "Please tell us which adhesive grades and data items you need."
+    }
+  },
+  {
+    "id": "conn-guest-7g15",
+    "requesterId": "company-guest",
+    "receiverId": "co-7g15",
+    "status": "REJECTED",
+    "type": "TECHNICAL",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-05-12T05:10:00.000Z",
+    "decidedAt": "2026-05-13T09:10:00.000Z",
+    "disconnectedAt": "2026-11-03T06:20:00.000Z",
+    "disconnectedBy": "co-7g15"
+  },
+  {
+    "id": "conn-guest-7g16",
+    "requesterId": "company-guest",
+    "receiverId": "co-7g16",
+    "status": "REJECTED",
+    "type": "PURCHASING",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-09-29T08:10:00.000Z",
+    "decidedAt": "2026-10-02T13:10:00.000Z",
+    "decision": {
+      "kind": "REJECTED",
+      "reason": "NOT_RELEVANT",
+      "message": "We are not supplying cover glass for this product line."
+    }
+  },
+  {
+    "id": "conn-7g07-7g17",
+    "requesterId": "co-7g07",
+    "receiverId": "co-7g17",
+    "status": "CONNECTED",
+    "type": "PURCHASING",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-02-01T06:20:00.000Z",
+    "decidedAt": "2026-02-02T08:20:00.000Z"
+  },
+  {
+    "id": "conn-7g08-7g18",
+    "requesterId": "co-7g08",
+    "receiverId": "co-7g18",
+    "status": "CONNECTED",
+    "type": "TECHNICAL",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2026-03-23T06:20:00.000Z",
+    "decidedAt": "2026-03-25T11:20:00.000Z"
+  },
+  {
+    "id": "conn-7g19-7g09",
+    "requesterId": "co-7g19",
+    "receiverId": "co-7g09",
+    "status": "CONNECTED",
+    "type": "TECHNICAL",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2025-11-03T00:30:00.000Z",
+    "decidedAt": "2025-11-06T01:30:00.000Z"
+  },
+  {
+    "id": "conn-7g10-7g20",
+    "requesterId": "co-7g10",
+    "receiverId": "co-7g20",
+    "status": "CONNECTED",
+    "type": "TECHNICAL",
+    "message": "We’d like to connect so we can request data references from your company.",
+    "createdAt": "2025-11-23T01:30:00.000Z",
+    "decidedAt": "2025-11-26T06:30:00.000Z"
+  }
+]

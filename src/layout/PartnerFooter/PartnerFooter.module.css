@@ -1,0 +1,84 @@
+.footer {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-3);
+  min-height: var(--partner-footer-h);
+  margin-top: var(--space-10);
+  padding: var(--space-10) var(--page-padding-mobile);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3) var(--space-5);
+  list-style: none;
+}
+
+.item {
+  display: flex;
+}
+
+.logo {
+  width: auto;
+  height: 22px;
+}
+
+.logo[data-logo='difKorea'] {
+  height: 16px;
+}
+
+.logo[data-logo='gleif'],
+.logo[data-logo='gs1'] {
+  height: 34px;
+}
+
+.logo[data-logo='k4'] {
+  height: 18px;
+}
+
+.logo[data-logo='godiddy'] {
+  height: 26px;
+}
+
+@media (--compact-up) {
+  .logos {
+    gap: var(--space-5) var(--space-10);
+  }
+
+  .logo {
+    height: 32px;
+  }
+
+  .logo[data-logo='difKorea'] {
+    height: 24px;
+  }
+
+  .logo[data-logo='gleif'],
+  .logo[data-logo='gs1'] {
+    height: 48px;
+  }
+
+  .logo[data-logo='k4'] {
+    height: 34px;
+  }
+
+  .logo[data-logo='godiddy'] {
+    height: 38px;
+  }
+}
+
+@media (--laptop-up) {
+  .footer {
+    grid-template-columns: auto auto;
+    margin-top: var(--space-14);
+    padding-block: var(--space-10);
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: max(var(--page-padding-pc), calc((100% - var(--content-max)) / 2 + var(--page-padding-pc)));
+  }
+}

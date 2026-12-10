@@ -1,0 +1,217 @@
+.canvas {
+  position: relative;
+  overflow: hidden;
+  height: 280px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-bg-subtle);
+}
+
+/* The dashboard map leads its page at full width, so it gets more room than the default canvas. */
+.canvas[data-size='compact'] {
+  height: 360px;
+}
+
+@media (--laptop-up) {
+  .root[data-size='compact'],
+  .root[data-size='compact'] > :first-child {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .root[data-size='compact'] > :first-child {
+    flex: 1;
+  }
+
+  .canvas[data-size='compact'] {
+    flex: 1;
+    height: auto;
+    min-height: 520px;
+  }
+}
+
+.canvas[data-size='full'] {
+  height: 520px;
+}
+
+.canvas[data-size='large'] {
+  height: min(60dvh, 720px);
+}
+
+.half {
+  position: absolute;
+  top: var(--space-3);
+  font-size: var(--font-size-body);
+  font-weight: 700;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.upstream {
+  left: var(--space-4);
+}
+
+.downstream {
+  right: var(--space-4);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-small);
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.maskSample {
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.listItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-bg);
+  text-align: left;
+}
+
+.listItem > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.listItem[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  color: var(--color-text-primary);
+}
+
+.viewBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--font-size-small);
+}
+
+.mobileGroup {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+}
+
+.keyList {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  list-style: none;
+  white-space: nowrap;
+}
+
+.keyList:focus-within {
+  bottom: var(--space-2);
+  left: var(--space-2);
+  z-index: 6;
+  width: auto;
+  max-width: calc(100% - var(--space-4));
+  height: auto;
+  max-height: 60%;
+  clip-path: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-overlay);
+}
+
+.keyItems {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-2);
+  overflow: hidden auto;
+  list-style: none;
+}
+
+.keyItem {
+  display: flex;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-small);
+  text-align: left;
+  cursor: pointer;
+}
+
+.keyItem[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  color: var(--color-text-primary);
+}
+
+.popover {
+  position: absolute;
+  z-index: 7;
+  max-width: calc(100% - 2 * var(--space-2));
+  max-height: calc(100% - 2 * var(--space-2));
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-overlay);
+  font-size: var(--font-size-small);
+}
+
+.popoverBody {
+  padding: var(--space-3) var(--space-4);
+  overflow-y: auto;
+}
+
+.popoverClose {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+}
+
+.popover dl {
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: var(--space-1) var(--space-2);
+  padding-right: var(--space-4);
+}

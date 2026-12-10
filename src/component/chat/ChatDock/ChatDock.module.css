@@ -1,0 +1,458 @@
+
+.dock {
+  position: fixed;
+  inset: var(--topnav-h) 0 var(--chat-keyboard, 0px) 0;
+  z-index: var(--z-drawer);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  font-size: var(--font-size-small);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-chat-panel);
+}
+
+.dock[hidden] {
+  display: none;
+}
+
+.head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-3) var(--space-2) var(--space-3) var(--space-4);
+  background: var(--color-bg);
+  box-shadow: 0 1px 0 var(--color-border), 0 4px 12px var(--krds-alpha-shadow1);
+}
+
+.heading {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.title {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title:focus {
+  outline: none;
+}
+
+.contact {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xsmall);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.textButton {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 0;
+  min-height: 24px;
+  margin-block: -2px;
+  white-space: nowrap;
+  font-size: var(--font-size-xsmall);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.textButton:hover {
+  text-decoration: underline;
+}
+
+.iconButton {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  border-radius: 50%;
+  color: var(--color-text-muted);
+}
+
+.iconButton:hover,
+.iconButton[aria-expanded='true'] {
+  background: var(--color-bg-subtle);
+  color: var(--color-text);
+}
+
+.head > .iconButton:first-child {
+  margin-inline-start: calc(-1 * var(--space-2));
+}
+
+.back {
+  transform: scaleX(-1);
+}
+
+.menuWrap {
+  position: relative;
+}
+
+.menu {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 4px);
+  z-index: 2;
+  min-width: 200px;
+  margin: 0;
+  padding: var(--space-1);
+  border-radius: 12px;
+  background: var(--color-bg);
+  box-shadow: var(--shadow-overlay);
+  list-style: none;
+}
+
+.menuItem {
+  display: block;
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-medium);
+  font-size: var(--font-size-small);
+  text-align: start;
+}
+
+.menuItem:hover,
+.menuItem:focus-visible {
+  background: var(--color-bg-subtle);
+}
+
+.menuItem[data-danger] {
+  color: var(--color-text-danger);
+}
+
+/* Never scrolls itself: the conversation list and the message history each scroll inside, so only one scrollbar shows. */
+.body {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.list {
+  display: grid;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  align-content: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list > li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+.moreConversations {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+
+.item {
+  display: grid;
+  gap: var(--space-1);
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.item[data-unread] {
+  background: color-mix(in srgb, var(--color-primary-subtle) 55%, var(--color-bg));
+}
+
+.item:hover {
+  background: var(--color-bg-subtle);
+}
+
+.item[aria-current='true'],
+.item:active {
+  background: var(--color-primary-subtle);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+.itemHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.name {
+  overflow: hidden;
+  font-size: var(--font-size-compact);
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.muted {
+  font-size: var(--font-size-xsmall);
+  color: var(--color-text-muted);
+}
+
+.time {
+  font-size: var(--font-size-caption);
+  color: var(--color-text-muted);
+}
+
+.preview {
+  font-size: var(--font-size-xsmall);
+  line-height: var(--line-height-body);
+  color: var(--color-text-muted);
+}
+
+/* Two-line preview with the unread badge at its right, so the unread count adds no line of its own */
+.itemBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 18px;
+  block-size: 18px;
+  padding-inline: 6px;
+  border-radius: 9px;
+  background: var(--color-danger);
+  color: var(--color-bg);
+  font-size: var(--font-size-caption);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.thread {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+  background: var(--color-bg-subtle);
+}
+
+.older {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+}
+
+.emptyThread {
+  align-self: stretch;
+  color: var(--color-text-muted);
+}
+
+.messages {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-height: 0;
+  margin: 0;
+  padding: var(--space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.message {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.message[data-mine] {
+  justify-items: end;
+}
+
+.sender {
+  font-size: var(--font-size-xsmall);
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.message[data-mine] .sender {
+  display: none;
+}
+
+.bubble {
+  max-width: 80%;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 18px;
+  border-start-start-radius: 6px;
+  background: var(--color-bg);
+  box-shadow: 0 1px 2px var(--krds-alpha-shadow2), 0 2px 8px var(--krds-alpha-shadow1);
+  color: var(--color-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* White on --color-primary is 4.6:1. */
+.message[data-mine] .bubble {
+  border-start-start-radius: 18px;
+  border-start-end-radius: 6px;
+  background: var(--color-primary);
+  color: var(--color-bg);
+}
+
+.composer,
+.closedBar {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-3) var(--space-3) max(var(--space-3), env(safe-area-inset-bottom));
+  background: var(--color-bg-subtle);
+}
+
+.closedBar {
+  justify-items: start;
+  padding-inline: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.closedBar > p {
+  margin: 0;
+}
+
+.composerRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-1);
+  padding: 4px 4px 4px var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  background: var(--color-bg);
+  box-shadow: 0 2px 10px var(--krds-alpha-shadow2);
+}
+
+/* The text field draws no ring of its own; the rounded row shows focus with a thin primary border instead. */
+.composerRow:focus-within {
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 1px var(--color-focus), 0 2px 10px var(--krds-alpha-shadow2);
+}
+
+.input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 7px var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: max(16px, 1em);
+  line-height: 1.5;
+  resize: none;
+  overflow-y: hidden;
+  transition: height 160ms ease-out;
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.input:focus,
+.input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-bg);
+}
+
+.send:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.send:disabled {
+  background: var(--color-disabled-bg);
+  color: var(--color-text-disabled);
+}
+
+.send:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input {
+    transition: none;
+  }
+}
+
+@media (--laptop-up) {
+  .dock {
+    /* Opens above the floating chat button, which stays visible to close it again. */
+    --chat-dock-bottom: calc(var(--chat-launcher-offset) + var(--chat-launcher-size) + var(--space-3));
+    inset: auto var(--chat-launcher-offset) var(--chat-dock-bottom) auto;
+    width: 400px;
+    height: min(
+      calc(var(--chat-dock-head-h) + var(--chat-visible-rows) * var(--chat-row-h)),
+      calc(100dvh - var(--topnav-h) - var(--chat-dock-bottom) - var(--space-5))
+    );
+    overflow: hidden;
+    border-radius: 20px;
+  }
+
+  .input {
+    font-size: inherit;
+  }
+}

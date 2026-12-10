@@ -1,0 +1,35 @@
+.cell {
+  display: grid;
+  gap: var(--space-1);
+  width: 13rem;
+}
+
+.bar {
+  display: flex;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--color-bg-subtle);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+}
+
+.fill[data-status='DONE'] { background: var(--color-success); }
+.fill[data-status='VERIFYING'] { background: var(--color-primary); }
+.fill[data-status='MISMATCH'] { background: var(--color-danger); }
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--font-size-small);
+}
+
+/* The cell's grid would shrink below the name; keep the name and its verified badge on one line, clear of the progress column */
+td .requestCompany {
+  min-width: max-content;
+  white-space: nowrap;
+}

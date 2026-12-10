@@ -1,0 +1,362 @@
+.scene {
+  --hub-gap: 96px;
+  --row-gap: var(--space-10);
+  /* How far the two columns slide apart, so the panels sit staggered like the earlier hero cards. */
+  --stagger: 28px;
+
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.scene [data-chain='a'] {
+  --chain: var(--color-intro-chain-a);
+}
+
+.scene [data-chain='b'] {
+  --chain: var(--color-intro-chain-b);
+}
+
+.scene [data-chain='c'] {
+  --chain: var(--color-intro-chain-c);
+}
+
+.scene [data-chain='d'] {
+  --chain: var(--color-intro-chain-d);
+}
+
+.hub {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  justify-self: center;
+  /* Icon only: no ring or panel around the hub mark. */
+  color: var(--color-bg);
+}
+
+.hubMark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow:
+    0 0 12px 2px var(--color-primary),
+    0 0 32px 8px color-mix(in srgb, var(--color-primary) 75%, transparent);
+}
+
+.hubMark svg {
+  width: 28px;
+  height: 28px;
+}
+
+.hubText {
+  display: grid;
+}
+
+.hubName {
+  font-size: var(--font-size-small);
+  font-weight: 700;
+}
+
+.hubSub {
+  color: var(--color-intro-light);
+  font-size: var(--font-size-xsmall);
+}
+
+.chains {
+  display: grid;
+  gap: var(--space-3);
+  list-style: none;
+}
+
+/* No frame: a soft glow in the chain's own color marks each network. */
+.chain {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  color: var(--color-bg);
+  animation: rise 0.5s ease-out backwards;
+}
+
+.orbit {
+  position: relative;
+  isolation: isolate;
+}
+
+
+.orbit::before,
+.orbit::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit::before {
+  inset: -22px -14px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--chain) 16%, transparent), transparent);
+}
+
+.orbit::after {
+  inset: 2px 18%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--chain) 22%, transparent), transparent);
+  filter: blur(6px);
+}
+
+.title {
+  font-size: var(--font-size-body);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* The panel's own supply chain: Tier 3 on the far side, Tier 1 next to the hub. */
+.network {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.link {
+  fill: none;
+  stroke: var(--chain);
+  stroke-width: 1.4;
+  stroke-opacity: 0.45;
+}
+
+.flow,
+.pulse {
+  fill: none;
+  stroke: var(--chain);
+  stroke-linecap: round;
+  stroke-dasharray: 10 130;
+  stroke-dashoffset: 12;
+  filter: drop-shadow(0 0 4px var(--chain));
+  animation: flow 3.6s linear infinite;
+}
+
+.flow {
+  stroke-width: 2.5;
+}
+
+.node3 {
+  fill: var(--color-intro-dark);
+  stroke: var(--chain);
+  stroke-width: 1.8;
+}
+
+/* Tier 2: a verified supplier, drawn as the earlier hero's checked nodes. */
+.node2 circle {
+  fill: var(--color-intro-node);
+  stroke: var(--chain);
+  stroke-width: 2;
+}
+
+.node2 path {
+  fill: none;
+  stroke: var(--color-bg);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Tier 1: the chain's mark in a glowing ring, next to the hub. */
+.node1Halo {
+  fill: var(--chain);
+  fill-opacity: 0.16;
+}
+
+.node1Core {
+  fill: var(--color-intro-dark);
+  stroke: var(--chain);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 10px var(--chain));
+}
+
+
+.mark {
+  fill: var(--chain);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.flipped {
+  display: none;
+}
+
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.tier {
+  display: grid;
+}
+
+/* Each tier keeps its own column, so a chain without Tier 3 leaves that column empty. */
+.tier[data-level='3'] {
+  grid-column: 1;
+}
+
+.tier[data-level='2'] {
+  grid-column: 2;
+  text-align: center;
+}
+
+.tier[data-level='1'] {
+  grid-column: 3;
+  text-align: right;
+}
+
+.tierLabel {
+  color: var(--color-intro-light);
+  font-size: var(--font-size-xsmall);
+}
+
+.tierItem {
+  font-size: var(--font-size-compact);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.branches {
+  display: none;
+}
+
+@media (--compact-up) {
+  .scene {
+    display: block;
+    padding-block: var(--stagger);
+  }
+
+  .chain {
+    position: relative;
+  }
+
+  .chain:nth-child(odd) {
+    top: calc(-1 * var(--stagger));
+  }
+
+  .chain:nth-child(even) {
+    top: var(--stagger);
+  }
+
+  .chains {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    column-gap: var(--hub-gap);
+    row-gap: var(--row-gap);
+  }
+
+  /* Right-hand panels mirror the template so their Tier 1 also faces the hub. */
+  .chain:nth-child(even) .network {
+    transform: scaleX(-1);
+  }
+
+  .chain:nth-child(even) .upright {
+    display: none;
+  }
+
+  .chain:nth-child(even) .flipped {
+    display: inline;
+  }
+
+  .chain:nth-child(even) .tiers {
+    direction: rtl;
+  }
+
+  .chain:nth-child(even) .tier {
+    direction: ltr;
+    text-align: right;
+  }
+
+  .chain:nth-child(even) .tier[data-level='2'] {
+    text-align: center;
+  }
+
+  .chain:nth-child(even) .tier[data-level='1'] {
+    text-align: left;
+  }
+
+
+  .branches {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .branch {
+    fill: none;
+    stroke: var(--chain);
+    stroke-width: 1.5;
+    stroke-opacity: 0.6;
+  }
+
+  .pulse {
+    stroke-width: 3;
+  }
+
+  .hub {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-1);
+    width: 148px;
+    height: 148px;
+    padding: 0;
+    border-radius: 50%;
+    text-align: center;
+    transform: translate(-50%, -50%);
+  }
+
+  .hubMark {
+    width: 60px;
+    height: 60px;
+  }
+
+  .hubMark svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .hubName {
+    font-size: var(--font-size-body);
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -128;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chain,
+  .flow,
+  .pulse {
+    animation: none;
+  }
+}

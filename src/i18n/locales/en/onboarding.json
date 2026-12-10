@@ -1,0 +1,347 @@
+{
+  "request": {
+    "title": "New data request",
+    "partner": "Partner",
+    "items": "Requested items",
+    "itemPlaceholder": "Item name (e.g. certificate of origin)",
+    "add": "Add",
+    "noItems": "No items added.",
+    "due": "Due date (UTC)",
+    "message": "Message (optional)",
+    "cancel": "Cancel",
+    "submit": "Send data request",
+    "confirmTitle": "Send this data request?",
+    "confirmBack": "Back to edit",
+    "optional": "Optional",
+    "samplesTitle": "Choose from common items",
+    "customTitle": "Add a custom item",
+    "selectedTitle": "Requested items ({{count}})",
+    "remove": "Remove {{name}}",
+    "sent": "Data requested from {{company}}.",
+    "partnerPlaceholder": "Search by company name or identifier",
+    "connectedAt": "Connected {{date}}",
+    "againNote": "Sending a cancelled request again. The partner and items are filled in; check the due date and message.",
+    "alreadyRequested": "Already in the request.",
+    "duplicateItem": "This item already exists.",
+    "addingTitle": "Items to add ({{count}})",
+    "expiredPartners": "({{count}} with expired verification excluded)",
+    "itemName": "Item name",
+    "linkPlaceholder": "Data link (optional)  https://",
+    "linkLabel": "Data link (optional)",
+    "linkOf": "Data link for {{name}} (optional)",
+    "filter": {
+      "view": "Show",
+      "noOpen": "Hide partners with an open request",
+      "country": "Country",
+      "connectedAt": "Connected"
+    },
+    "noPartnersTitle": "No partner is available for data requests.",
+    "noPartnersHint": "You can request data from connected, verified partners.",
+    "findPartners": "Go to company search",
+    "sourceMissing": "The request to send again could not be found. Create a new one.",
+    "partnerMissing": "You cannot request data from that partner now. Choose another partner.",
+    "side": {
+      "SUPPLIER": "Supplier",
+      "CUSTOMER": "Customer"
+    },
+    "dueHint": "Choose a due date between tomorrow and {{max}}.",
+    "partnerHint_one": "{{count}} partner available",
+    "partnerHint_other": "{{count}} partners available",
+    "itemsFull": "A request can have up to {{max}} items.",
+    "draftLeft": "You are still typing an item. Press Add or clear it."
+  },
+  "sampleItem": {
+    "CARBON_FOOTPRINT": "Carbon footprint report",
+    "MATERIAL_COMPOSITION": "Material composition",
+    "ORIGIN_CERTIFICATE": "Certificate of origin",
+    "RECYCLED_CONTENT": "Recycled content",
+    "SAFETY_DATA_SHEET": "Safety data sheet (SDS)",
+    "CODE_OF_CONDUCT": "Partner code of conduct"
+  },
+  "submission": {
+    "title": "Received data requests",
+    "description": "Add links to the requested data, then submit your response.",
+    "requestsTitle": "Received data requests",
+    "requestCol": {
+      "company": "Company",
+      "requestedAt": "Requested on",
+      "due": "Due date (UTC)"
+    },
+    "itemsTitle": "Progress",
+    "itemCol": {
+      "item": "Item",
+      "value": "Data link",
+      "verification": "Link status",
+      "action": "Action"
+    },
+    "submit": "Add",
+    "resubmit": "Resubmit",
+    "edit": "Edit",
+    "formTitleItem": "Add a link for {{item}}",
+    "current": "Currently saved",
+    "link": "Data link",
+    "linkPlaceholder": "https://",
+    "verifyingHint": "Being checked automatically. You can edit it after the result.",
+    "linkError": "Enter a valid link, e.g. https://example.com",
+    "save": "Save",
+    "saved": "Saved. The automatic check result appears shortly.",
+    "finalSubmit": "Submit data links",
+    "finalSubmitted": "Data submitted to {{company}}.",
+    "confirmTitle": "Submit to {{company}}?",
+    "confirmBody": "The items below are sent to the requester. After submitting you can edit them only if they are returned.",
+    "confirmListLabel": "Items to submit",
+    "draftNote": "Only your company can see these links until you submit them.",
+    "submittedNote": "Submitted on {{date}}. You can edit it only if the requester returns it.",
+    "blocked": {
+      "LOCKED": "This request is closed.",
+      "SUBMITTED": "Already submitted.",
+      "REQUIRED_MISSING": "Add every required item before submitting.",
+      "MISMATCH": "Fix the mismatched items. Optional items can be cleared.",
+      "VERIFYING": "You can submit after the automatic check finishes."
+    },
+    "linkHint": "Enter the URL where the data can be viewed.",
+    "clear": "Clear",
+    "cleared": "Cleared."
+  },
+  "requestsPage": {
+    "title": "Connect data",
+    "description": "Track the data you requested from partners and respond to the requests you received.",
+    "view": {
+      "sent": "Sent",
+      "received": "Received"
+    },
+    "hint": {
+      "sent": "Data you requested from connected companies. Review their responses and approve them here.",
+      "received": "Data other companies requested from you. Add the links and submit your response here."
+    },
+    "toConnected": "Go to connected companies"
+  },
+  "verification": {
+    "title": "Sent data requests",
+    "description": "Track data requests and review responses from partners.",
+    "partnersTitle": "Requests by partner",
+    "itemsTitle": "Progress",
+    "approve": "Approve submission",
+    "itemCol": {
+      "item": "Item",
+      "result": "Result"
+    },
+    "confirmTitle": "Approve the response from {{company}}?",
+    "confirmBody": "After approval the items are locked. To change them, send a new data request.",
+    "approved": "Response approved for {{company}}.",
+    "cancel": "Cancel",
+    "newRequest": "Request data",
+    "submittedNote": "{{company}} submitted a response on {{date}}. Review it before approving.",
+    "itemsTitleOf": "Request details for {{company}}"
+  },
+  "status": {
+    "data": {
+      "MISSING": "No link added",
+      "VERIFYING": "Under verification",
+      "MISMATCH": "Mismatch detected",
+      "DONE": "Link added"
+    },
+    "sent": {
+      "MISSING": "No link submitted",
+      "DONE": "Link submitted"
+    }
+  },
+  "common": {
+    "progress": "{{done}}/{{total}}",
+    "required": "Required",
+    "empty": "No data requests received.",
+    "emptySent": "No data requests sent.",
+    "selectRequest": "Select View details to see the status of a request.",
+    "approved": "Approved",
+    "approveHint": "You can approve after the partner submits.",
+    "tab": {
+      "open": "Open",
+      "closed": "Closed"
+    },
+    "itemsSummary": "Requested items",
+    "stage": "Stage",
+    "hideItems": "Hide details",
+    "updatedAt": "Last updated",
+    "resubmitted": "Resubmitted {{count}}×",
+    "ownVerificationRequired": "Your company must complete identifier verification first.",
+    "viewDetail": "View details",
+    "detailCol": "Details",
+    "ourExpired": "Your verification has expired. Verify it first (Profile › My Company).",
+    "guideLink": "Open the requester's data link",
+    "partnerVerificationRequired": "The other company must complete identifier verification first.",
+    "partnerExpired": "The other company's verification has expired, so this is on hold until they verify.",
+    "emptySentHint": "Send a data request from the Connected tab of Connect with companies.",
+    "emptyHint": "Requests from partners appear here.",
+    "emptyClosed": "No closed requests.",
+    "progressOf": "{{company}} item progress",
+    "mismatchCount": "{{count}} mismatched",
+    "withdrawn": "Registration cancelled",
+    "linksAdded_one": "{{done}} of {{count}} link added",
+    "linksAdded_other": "{{done}} of {{count}} links added",
+    "linksSubmitted_one": "{{done}} of {{count}} link submitted",
+    "linksSubmitted_other": "{{done}} of {{count}} links submitted"
+  },
+  "stage": {
+    "label": "Progress",
+    "REQUESTED": "Awaiting submission",
+    "SUBMITTED": "Awaiting approval",
+    "APPROVED": "Approved",
+    "CANCELLED": "Cancelled",
+    "cancelledNote": "This request was cancelled."
+  },
+  "reason": {
+    "ISSUER_MISMATCH": "The issuer name differs from the registered information.",
+    "VALUE_MISMATCH": "The submitted value does not meet the request.",
+    "LINK_UNREACHABLE": "This link cannot be opened. Please check the address."
+  },
+  "value": {
+    "none": "Not submitted"
+  },
+  "error": {
+    "REQUEST_LOCKED": "This request is approved or closed and cannot be changed.",
+    "PARTNER_NOT_CONNECTED": "You can request data only from connected companies.",
+    "IDENTIFIER_VERIFICATION_REQUIRED": "Your company must complete identifier verification first.",
+    "INVALID_INPUT": "Check your input.",
+    "NOT_FOUND": "Request not found.",
+    "DUPLICATE_REQUEST": "An open request with the same items to this partner already exists.",
+    "ITEM_VERIFYING": "This item is being checked. Submit again after the result.",
+    "EXTENSION_USED": "An extension can be requested only once per request.",
+    "EXTENSION_PAST_DUE": "The due date has passed.",
+    "EXTENSION_NOT_REQUESTED": "There is no extension request to handle.",
+    "NOT_SUBMITTED": "The partner has not submitted the data yet.",
+    "REQUEST_SUBMITTED": "This request was submitted and cannot be edited.",
+    "SUBMIT_REQUIRED_MISSING": "Add every required item before submitting.",
+    "SUBMIT_MISMATCH": "Fix the mismatched items. Optional items can be cleared.",
+    "SUBMIT_VERIFYING": "You can submit after the automatic check finishes.",
+    "SUBMIT_PAST_DUE": "The UTC deadline has passed. Ask the requesting company to set a new due date.",
+    "SUBMIT_SUBMITTED": "Already submitted.",
+    "DUPLICATE_ITEM": "This item is already in the request.",
+    "IDENTITY_EXPIRED": "Verify your expired identifier before starting a new data exchange.",
+    "PARTNER_IDENTITY_EXPIRED": "The other company's verification has expired, so this is on hold until they verify.",
+    "PARTNER_IDENTIFIER_VERIFICATION_REQUIRED": "The other company must complete identifier verification first.",
+    "ITEM_REQUIRED": "A required item cannot be cleared.",
+    "EDIT_SUBMITTED": "Submitted requests cannot be edited. Request changes first.",
+    "CANCEL_SUBMITTED": "Submitted requests cannot be cancelled.",
+    "DUE_NOT_LATER": "Pick a date later than the current due date.",
+    "DUE_REQUIRED": "This request is past due. Pick a new due date.",
+    "EXTENSION_DATE_INVALID": "Pick a valid date.",
+    "EXTENSION_DATE_NOT_LATER": "Pick a date after the current due date.",
+    "EXTENSION_DATE_PAST": "The requested date has passed, so it cannot be approved. Reject it instead.",
+    "EXTENSION_DATE_TOO_FAR": "Pick a date within one year from today.",
+    "DUE_OUT_OF_RANGE": "Pick a date from tomorrow up to one year from today."
+  },
+  "filter": {
+    "requestedAt": "Requested",
+    "dueLabel": "Due",
+    "due": {
+      "OVERDUE": "Overdue",
+      "SOON": "Within 7 days",
+      "LATER": "Later"
+    },
+    "company": "Selected company"
+  },
+  "extension": {
+    "request": "Request extension",
+    "requestTitle": "Request a deadline extension",
+    "requestHint": "You can request one extension before the current deadline.",
+    "reasonLabel": "Reason",
+    "rejectReasonLabel": "Rejection reason",
+    "rejectReasonOptional": "Rejection reason (optional)",
+    "send": "Send request",
+    "requested": "Asked {{company}} for an extension.",
+    "blocked": {
+      "used": "An extension can be requested only once per request.",
+      "pastDue": "The due date has passed, so an extension cannot be requested."
+    },
+    "short": {
+      "REQUESTED": "Extension requested (until {{date}})",
+      "APPROVED": "Extended to {{date}}",
+      "REJECTED": "Extension rejected",
+      "CLOSED": "Extension request closed"
+    },
+    "note": {
+      "REQUESTED": "Extension requested until {{until}} ({{date}})",
+      "APPROVED": "Due date extended to {{until}} ({{date}})",
+      "REJECTED": "The extension request was rejected ({{date}})",
+      "CLOSED": "The extension request closed before a decision ({{date}})"
+    },
+    "approve": "Approve extension",
+    "reject": "Reject extension",
+    "approveTitle": "Approve the extension for {{company}}?",
+    "approveBody": "The due date is extended to {{date}}. The partner is notified.",
+    "rejectTitle": "Reject the extension for {{company}}?",
+    "approved": "Approved the extension for {{company}}.",
+    "rejected": "Rejected the extension for {{company}}.",
+    "panelTitle": "Due date extension request",
+    "until": "New due date (UTC)",
+    "untilHint": "Choose a date after {{due}} and on or before {{max}}.",
+    "dateIssue": {
+      "INVALID": "Pick a valid date.",
+      "NOT_LATER": "Pick a date after the current due date ({{due}}).",
+      "PAST": "That date has passed. Pick another date.",
+      "TOO_FAR": "You can pick a date up to {{max}}."
+    },
+    "added_one": "+{{count}} day",
+    "added_other": "+{{count}} days"
+  },
+  "again": {
+    "action": "Request again",
+    "notConnected": "You can request again only after reconnecting with this partner."
+  },
+  "editRequest": {
+    "action": "Edit request",
+    "title": "Edit the request to {{company}}",
+    "note": "The partner is notified. Items already requested cannot be removed or changed.",
+    "overdue": "This request is past due. Pick a new due date.",
+    "dueHint": "The current due date is {{due}}. It can only move later, up to {{max}}.",
+    "items": "Items to add (optional)",
+    "submit": "Send changes",
+    "done": "Updated the request to {{company}}.",
+    "due": "New due date (UTC)",
+    "dueRange": "Pick a date from {{from}} to {{max}}."
+  },
+  "cancelRequest": {
+    "action": "Cancel request",
+    "title": "Cancel the data request to {{company}}?",
+    "body": "The partner is notified. Anything they have not submitted is deleted.",
+    "done": "Cancelled the data request to {{company}}."
+  },
+  "returned": {
+    "action": "Request changes",
+    "title": "Request changes to the data submitted by {{company}}?",
+    "body": "The request goes back to awaiting submission, and the partner can correct and submit it again.",
+    "reasonLabel": "Reason",
+    "done": "Requested changes to the data submitted by {{company}}.",
+    "note": "Changes requested on {{date}}"
+  },
+  "discard": {
+    "title": "Discard this request?",
+    "body": "What you entered will be lost.",
+    "confirm": "Discard",
+    "keep": "Keep editing"
+  },
+  "integration": {
+    "waiting": "Awaiting API contract",
+    "assets": {
+      "title": "Data onboarding",
+      "description": "Register data owned by your company.",
+      "body": "Registration will be available once the data asset contract is agreed."
+    },
+    "access": {
+      "title": "Data access",
+      "description": "Request access to a connected company’s registered data."
+    },
+    "request": {
+      "title": "Request data",
+      "body": "Request access to a data asset after selecting it from the provider’s catalog."
+    },
+    "decision": {
+      "title": "Access decision",
+      "body": "The data provider reviews each request and approves or rejects access."
+    },
+    "reference": {
+      "title": "Approved data",
+      "body": "The requesting company can open data within the access granted by the provider."
+    }
+  }
+}

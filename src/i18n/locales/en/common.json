@@ -1,0 +1,181 @@
+{
+  "appName": "Atlas of Supply Chains",
+  "appShort": "ASC",
+  "date": {
+    "placeholder": "Select a date"
+  },
+  "state": {
+    "loading": "Loading.",
+    "empty": "Nothing to show.",
+    "submitting": "Processing.",
+    "slow": "This is taking longer than usual. Please wait a moment."
+  },
+  "validation": {
+    "required": "This field is required.",
+    "email": "Enter a valid email address.",
+    "requiredMark": "required",
+    "agreeRequired": "Agree to the required terms.",
+    "passwordRule": "Use 8–64 characters with letters and numbers.",
+    "businessNumber": "Enter the 10-digit business registration number.",
+    "businessNumberInvalid": "This is not a valid business registration number.",
+    "dueRange": "Pick a date from tomorrow up to one year from today.",
+    "businessNumberFormat": "Check the format of the business registration number.",
+    "vatNumberFormat": "Check the VAT number format, including the country code.",
+    "vatNumberInvalid": "This is not a valid VAT number.",
+    "passwordMismatch": "The passwords do not match."
+  },
+  "action": {
+    "close": "Close",
+    "finishRequired": "Complete the required fields first.",
+    "checkFields": "Check the highlighted fields before continuing.",
+    "noChanges": "Make a change to continue.",
+    "reasonUnavailable": "Reason unavailable",
+    "newTab": "Opens in a new tab",
+    "cancel": "Cancel",
+    "filter": "Filter",
+    "confirm": "OK",
+    "retry": "Try again",
+    "back": "Go back",
+    "goDashboard": "Go to dashboard",
+    "clearConditions": "Clear search and filters",
+    "viewList": "View list"
+  },
+  "breadcrumb": "Breadcrumb",
+  "support": {
+    "description": "We are happy to help with any questions.",
+    "contactTitle": "Contact",
+    "email": "Email",
+    "hours": "Hours",
+    "hoursValue": "Weekdays 09:00–18:00"
+  },
+  "faq": {
+    "description": "Frequently asked questions.",
+    "items": [
+      {
+        "q": "Can I register without an invite?",
+        "a": "Yes, anyone can. With an invite link, you are connected to the inviting company once you are verified."
+      },
+      {
+        "q": "What if identifier verification fails?",
+        "a": "Edit the value or check again under Profile › My Company."
+      },
+      {
+        "q": "Which companies can I connect with?",
+        "a": "Verified companies. Find them in Find Companies."
+      }
+    ]
+  },
+  "filter": {
+    "labelWithCount": "Filter ({{count}} applied)",
+    "all": "All",
+    "reset": "Reset filters",
+    "period": {
+      "1m": "Past month",
+      "3m": "Past 3 months",
+      "6m": "Past 6 months",
+      "custom": "Custom",
+      "from": "{{label}} from",
+      "to": "{{label}} to",
+      "reversed": "The start date is after the end date. Check the dates."
+    },
+    "searchPlaceholder": "Search {{label}}",
+    "remove": "Remove {{label}}",
+    "company": "Clear filter: {{company}}"
+  },
+  "toast": {
+    "copied": "Copied.",
+    "copyFailed": "Couldn't copy. Select the text and copy it yourself."
+  },
+  "table": {
+    "searchLabel": "Search {{caption}}",
+    "searchPlaceholder": "Search this table",
+    "pager": "{{caption}} pages",
+    "prev": "Previous page",
+    "next": "Next page",
+    "noMatch": "No items match.",
+    "countRich": "<b>{{count}}</b> total",
+    "noMatchHint": "Change the search or filters.",
+    "pageEmpty": "There is nothing on this page.",
+    "firstPage": "Go to the first page",
+    "number": "No."
+  },
+  "picker": {
+    "placeholder": "Search by name or DID",
+    "noResult": "No matching company."
+  },
+  "partners": {
+    "label": "Organizations",
+    "owner": "Services and operator",
+    "dif": "DIF (Decentralized Identity Foundation)",
+    "difKorea": "DIF Korea SIG",
+    "gleif": "GLEIF (Global Legal Entity Identifier Foundation)",
+    "gs1": "GS1 Korea",
+    "godiddy": "godiddy",
+    "k4": "K4SECURITY"
+  },
+  "copyright": "Copyright © 2026 K4SECURITY Co., Ltd. All Rights Reserved",
+  "errorState": {
+    "offline": {
+      "title": "You are offline.",
+      "description": "It reloads automatically when you are back online."
+    },
+    "network": {
+      "title": "Could not reach the server.",
+      "description": "Check your internet connection and try again."
+    },
+    "timeout": {
+      "title": "The server took too long to respond.",
+      "description": "Try again in a moment."
+    },
+    "server": {
+      "title": "The server had a problem.",
+      "description": "Try again in a moment. If it continues, contact your administrator."
+    },
+    "response": {
+      "title": "The content could not be shown.",
+      "description": "Try again. If it continues, contact your administrator."
+    },
+    "expired": {
+      "title": "You need to sign in.",
+      "description": "Sign in to see this again."
+    },
+    "forbidden": {
+      "title": "You do not have access.",
+      "description": "Check which account you are signed in with."
+    },
+    "notFound": {
+      "title": "Not found.",
+      "description": "It was deleted or is no longer available. Choose again from the list."
+    },
+    "unknown": {
+      "title": "Could not load.",
+      "description": "Try again. If it continues, contact your administrator."
+    }
+  },
+  "submitError": {
+    "offline": "You are offline, so nothing was sent. Check your connection and try again.",
+    "network": "Could not reach the server. Check your internet connection and try again.",
+    "timeout": "The server took too long, so the result is unknown. Check whether it was processed, then try again.",
+    "server": "The server had a problem. Try again in a moment.",
+    "response": "The result could not be read. Refresh the page to check it.",
+    "expired": "You need to sign in.",
+    "forbidden": "You do not have permission. Check which account you are signed in with.",
+    "notFound": "It could not be found. It may have been deleted, so check the list.",
+    "unknown": "It could not be processed. Check your input and try again."
+  },
+  "error": {
+    "COMPANY_NOT_REGISTERED": "No company is registered.",
+    "RATE_LIMITED": "Too many attempts in a short time. Wait a minute and try again."
+  },
+  "stale": "Could not load the latest content. Showing content from {{time}}.",
+  "offlineBanner": "You are offline. You cannot save or send until you are back online.",
+  "notFound": {
+    "title": "Page not found",
+    "description": "The address is wrong or the page no longer exists. Check the address."
+  },
+  "crash": {
+    "title": "This screen could not be shown.",
+    "description": "Try again. If it continues, refresh the page."
+  },
+  "focusMissing": "The item is not in the list. It was deleted or is no longer available."
+}

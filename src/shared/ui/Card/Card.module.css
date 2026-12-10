@@ -1,0 +1,47 @@
+.card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-5) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-bg);
+}
+
+.light {
+  background: var(--color-bg-subtle);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.title {
+  font-size: var(--font-size-body);
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (--compact-up) {
+  .card {
+    padding: var(--space-6);
+  }
+}
+
+.card:has(> .head + :global(.u-empty):last-child) {
+  grid-template-rows: auto 1fr;
+}
+
+.card:has(> :global(.u-empty):only-child) {
+  grid-template-rows: 1fr;
+}

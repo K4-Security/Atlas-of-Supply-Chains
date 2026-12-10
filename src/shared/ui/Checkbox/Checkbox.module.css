@@ -1,0 +1,21 @@
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  font-size: var(--font-size-small);
+  cursor: pointer;
+}
+
+.strong {
+  font-weight: 700;
+}
+
+.input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}

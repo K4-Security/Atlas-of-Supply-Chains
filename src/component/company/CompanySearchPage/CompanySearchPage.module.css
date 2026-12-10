@@ -1,0 +1,40 @@
+.bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    'field field'
+    'term term'
+    'submit filter';
+  gap: var(--space-3);
+  align-items: end;
+}
+
+.field {
+  grid-area: field;
+  min-width: 0;
+}
+
+.term {
+  grid-area: term;
+  min-width: 0;
+}
+
+.submit {
+  grid-area: submit;
+  min-height: var(--control-h);
+}
+
+.filter {
+  grid-area: filter;
+}
+
+@media (--compact-up) {
+  .bar {
+    grid-template-columns: 160px minmax(0, 1fr) auto auto;
+    grid-template-areas: 'field term submit filter';
+  }
+
+  .submit {
+    min-width: 72px;
+  }
+}

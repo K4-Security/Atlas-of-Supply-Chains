@@ -1,0 +1,200 @@
+.header {
+  display: flex;
+  flex: none;
+  /* Same height with or without the mark-all button. */
+  min-block-size: calc(var(--button-h-small) + 2 * var(--space-2) + 1px);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--font-size-small);
+  font-weight: 700;
+}
+
+.count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--color-primary-subtle);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-caption);
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
+.markAll {
+  flex: none;
+}
+
+.scrollArea {
+  flex: 1 1 auto;
+}
+
+.scroller {
+  min-width: 0;
+  min-height: 0;
+  max-height: calc(var(--popup-visible-rows) * var(--notification-row-h));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.footer {
+  flex: none;
+  padding: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list > li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+
+.row[data-unread] {
+  background: color-mix(in srgb, var(--color-primary-subtle) 55%, var(--color-bg));
+}
+
+.item {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+}
+
+/* Leave room for the read button so it never covers the time. */
+.row[data-unread] .item {
+  padding-inline-end: calc(var(--space-4) + 32px);
+}
+
+a.item,
+button.item {
+  cursor: pointer;
+}
+
+a.item:hover,
+button.item:hover {
+  background: var(--color-bg-subtle);
+}
+
+a.item:focus-visible,
+button.item:focus-visible,
+.readButton:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.readButton {
+  display: grid;
+  grid-column: 2;
+  grid-row: 1;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 6px var(--space-2) 0 0;
+  border: 0;
+  border-radius: var(--radius-medium);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.readButton:hover {
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: var(--radius-medium);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-muted);
+}
+
+.content {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.head {
+  display: flex;
+  min-inline-size: 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px var(--space-2);
+}
+
+.category {
+  display: inline-flex;
+  flex: 1;
+  min-inline-size: 0;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-size-compact);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* Unread is the row background and the dot only, the same two signals as a chat row (background and count badge). */
+
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.time {
+  white-space: nowrap;
+  font-size: var(--font-size-caption);
+  color: var(--color-text-muted);
+}
+
+.message {
+  font-size: var(--font-size-xsmall);
+  line-height: var(--line-height-body);
+  color: var(--color-text-muted);
+}
+
+.todo {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  color: var(--color-danger);
+}

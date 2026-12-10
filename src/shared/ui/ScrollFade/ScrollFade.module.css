@@ -1,0 +1,23 @@
+:where(.root) {
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+
+.root[data-scroll-fade-visible]::after {
+  position: absolute;
+  z-index: 1;
+  inset-block-end: 0;
+  left: var(--scroll-fade-left, 0px);
+  right: var(--scroll-fade-right, 0px);
+  block-size: min(var(--scroll-fade-height), 100%);
+  background: var(--gradient-scroll-fade);
+  pointer-events: none;
+  content: '';
+}
+
+.root[data-scroll-fade-visible][data-scroll-fade-surface='subtle']::after {
+  background: var(--gradient-scroll-fade-subtle);
+}

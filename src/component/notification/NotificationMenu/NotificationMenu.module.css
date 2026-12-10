@@ -1,0 +1,65 @@
+.wrap {
+  flex-shrink: 0;
+}
+
+.trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  border-radius: var(--radius-medium);
+}
+
+.trigger:hover {
+  background: var(--color-bg-subtle);
+}
+
+.badge {
+  position: absolute;
+  top: 6px;
+  right: 4px;
+  min-width: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--color-danger);
+  color: var(--color-bg);
+  font-size: var(--font-size-xsmall);
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+.panel {
+  position: fixed;
+  top: calc(var(--topnav-h) + var(--space-1));
+  inset-inline-end: var(--page-padding-mobile);
+  z-index: var(--z-topnav);
+  display: flex;
+  flex-direction: column;
+  width: min(420px, calc(100vw - 2 * var(--page-padding-mobile)));
+  /* The list sets the height (see --popup-visible-rows); this only keeps the panel inside short screens. */
+  max-height: calc(100dvh - var(--topnav-h) - var(--space-6));
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-overlay);
+}
+
+@media (--laptop-up) {
+  .wrap {
+    position: relative;
+  }
+
+  .panel {
+    position: absolute;
+    top: calc(100% + var(--space-1));
+    inset-inline-end: 0;
+  }
+}
+
+.panel[hidden] {
+  display: none;
+}

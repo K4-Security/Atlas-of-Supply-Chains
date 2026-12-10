@@ -1,0 +1,93 @@
+{
+  "title": "Supply Chain Map",
+  "description": "Explore your suppliers, customers, and connection requests. Select a company to see its details.",
+  "direction": {
+    "label": "Direction",
+    "all": "All",
+    "suppliers": "Suppliers",
+    "customers": "Customers"
+  },
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "column": {
+    "customerTier2": "Tier 2 customers",
+    "customerTier1": "Tier 1 customers",
+    "supplierTier1": "Tier 1 suppliers",
+    "supplierTier2": "Tier 2 suppliers"
+  },
+  "legend": "Legend",
+  "me": "Your company",
+  "detail": {
+    "title": "Company details",
+    "empty": "Select a company in the graph to see its details.",
+    "dataRequest": "Request data",
+    "blocked": {
+      "tier2": "Tier 2 companies are not directly connected to you, so data cannot be requested.",
+      "notConnected": "Data can be requested only from connected companies.",
+      "partnerVerificationRequired": "Data can be requested once this company is verified.",
+      "ownVerificationRequired": "Data can be requested once your company is verified.",
+      "partnerExpired": "The other company's verification has expired, so data cannot be requested.",
+      "ourExpired": "Your verification has expired. Verify it in Identity verification."
+    },
+    "position": "Position",
+    "side": {
+      "DOWN": "Tier {{tier}} supplier",
+      "UP": "Tier {{tier}} customer"
+    },
+    "viaParent": "(relationship with its Tier 1 company)",
+    "type": "Connection type",
+    "connectedAt": "Connected",
+    "onboarding": "Data exchange",
+    "waitingSent": "Waiting for a reply to your connection request.",
+    "waitingReceived": "This company has requested a connection.",
+    "viewRequest": "View request",
+    "viewRejected": "View past request",
+    "directRequest": "Request direct connection",
+    "masked": "The company in between does not disclose its supply chain, so details are not shown.",
+    "close": "Close details"
+  },
+  "empty": "No connected companies yet.",
+  "graphLabel": "Supply chain map graph",
+  "keyList": "Companies in the graph",
+  "table": {
+    "name": "Company",
+    "status": "Connection status",
+    "identifier": "Verification status"
+  },
+  "cluster": {
+    "count": "{{count}}",
+    "open": "Show {{count}} {{status}} {{area}}",
+    "current": "{{name}} · {{count}}",
+    "back": "← All groups",
+    "showSelected": "Show the group of {{name}}",
+    "children": "Tier 2 under {{parent}}",
+    "openOther": "Open {{name}} ({{count}})",
+    "noCountry": "Unknown country"
+  },
+  "mobile": {
+    "search": "Search company name or DID",
+    "more": "Show {{count}} more",
+    "less": "Show less"
+  },
+  "expand": "Enter full screen",
+  "legendPrivate": "Supply chain not disclosed",
+  "emptyHint": "Your supply chain appears here after you request a connection.",
+  "emptySide": {
+    "suppliers": "No connected suppliers.",
+    "customers": "No connected customers."
+  },
+  "emptySideHint": "See companies in the other direction on the All tab.",
+  "emptyAction": "Find Companies",
+  "heading": "Supply chain map for {{company}}",
+  "half": {
+    "upstream": "Upstream",
+    "downstream": "Downstream"
+  },
+  "legendFlow": "Flow of goods",
+  "area": {
+    "DOWN": "Tier {{tier}} suppliers",
+    "UP": "Tier {{tier}} customers"
+  },
+  "meCount_one": "{{count}} Tier 1 partner",
+  "meCount_other": "{{count}} Tier 1 partners"
+}

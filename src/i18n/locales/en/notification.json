@@ -1,0 +1,123 @@
+{
+  "title": "Notifications",
+  "menuLabel": "Notifications ({{count}} unread)",
+  "empty": "No notifications.",
+  "error": {},
+  "unread": "Unread",
+  "read": "Read",
+  "unreadCount": "{{count}} unread",
+  "markAllRead": "Mark all as read",
+  "markRead": "Mark as read: {{title}}",
+  "markReadShort": "Mark as read",
+  "readError": "Could not mark as read, so the change was undone.",
+  "viewAll": "View all",
+  "moreError": "More notifications could not be loaded.",
+  "more": "Show {{count}} more",
+  "type": {
+    "connection": "Company connection",
+    "identity": "Identity verification",
+    "data": "Partner data",
+    "extension": "Deadline extension",
+    "notice": "General notice"
+  },
+  "category": {
+    "CONNECTION_REQUEST": "Connection request",
+    "CONNECTION_ACCEPTED": "Connection accepted",
+    "CONNECTION_NEEDS_INFO": "Needs more info",
+    "CONNECTION_REJECTED": "Connection request",
+    "IDENTIFIER_VERIFIED": "Verification completed",
+    "IDENTIFIER_FAILED": "Verification failed",
+    "DATA_REQUEST": "Data reference request",
+    "DATA_VERIFIED": "Verified",
+    "DATA_MISMATCH": "Mismatch detected",
+    "ONBOARDING_APPROVED": "Reference request approved",
+    "OTHER": "Notice",
+    "IDENTIFIER_REQUEST": "Identity verification",
+    "CONNECTION_ENDED": "Disconnected",
+    "EXTENSION_REQUEST": "Deadline extension requested",
+    "EXTENSION_APPROVED": "Extension approved",
+    "EXTENSION_REJECTED": "Extension rejected",
+    "DATA_SUBMITTED": "Data links submitted",
+    "IDENTITY": "Identity verification",
+    "DATA_RETURNED": "Reference request rejected",
+    "CONNECTION_REQUEST_ENDED": "Request cancelled"
+  },
+  "message": {
+    "IDENTIFIER_RESULT": {
+      "VERIFIED": "Your identifier verification is complete.",
+      "FAILED": "Some of your identifiers failed verification."
+    },
+    "INVITED_SUPPLIER_IDENTIFIER_RESULT": {
+      "VERIFIED": "Invited company {{company}} is verified.",
+      "FAILED": "Verification of invited company {{company}} failed."
+    },
+    "CONNECTION_REQUEST_RECEIVED": {
+      "DEFAULT": "{{company}} has sent you a connection request."
+    },
+    "CONNECTION_RESULT": {
+      "INVITE_CONNECTED": "You are now connected with {{company}} through the invite link.",
+      "CONNECTED": "{{company}} has accepted your connection request.",
+      "NEEDS_INFO": "{{company}} asked for more information about your connection request.",
+      "REJECTED": "{{company}} has rejected your connection request."
+    },
+    "DATA_REQUEST_RECEIVED": {
+      "DEFAULT": "{{company}} has requested permission to reference your data."
+    },
+    "VERIFICATION_RESULT": {
+      "VERIFIED": "Data from {{company}} is verified.",
+      "VERIFIED_ITEM": "{{item}} from {{company}} is verified.",
+      "MISMATCH": "Data from {{company}} has a mismatch.",
+      "MISMATCH_ITEM": "{{item}} from {{company}} was found to be a mismatch.",
+      "APPROVED": "{{company}} has approved your data reference request."
+    },
+    "fallback": "You have a new notification.",
+    "CONNECTION_ENDED": {
+      "DISCONNECTED": "Your connection with {{company}} has ended.",
+      "CANCELLED": "{{company}} cancelled its registration, so the connection ended.",
+      "REQUEST_CANCELLED": "{{company}} cancelled its registration, so the connection request ended.",
+      "REQUEST_WITHDRAWN": "{{company}} cancelled its connection request."
+    },
+    "EXTENSION_REQUESTED": {
+      "DEFAULT": "{{company}} requested a new submission deadline of {{date}}."
+    },
+    "EXTENSION_RESULT": {
+      "APPROVED": "{{company}} approved the due date extension.",
+      "REJECTED": "{{company}} rejected the due date extension."
+    },
+    "DATA_SUBMITTED": {
+      "DEFAULT": "{{company}} submitted the requested data links."
+    },
+    "DATA_ITEMS_ADDED": {
+      "DEFAULT": "{{company}} added items to a data reference request."
+    },
+    "IDENTITY_EXPIRING": {
+      "LEI_SOON": "Your LEI renewal is due soon. Review your LEI status under Identity verification.",
+      "LEI_EXPIRED": "Your LEI has expired. Verify it before referencing data again.",
+      "DID_SOON": "Your DID expires soon. Verify it in Identity verification.",
+      "DID_EXPIRED": "Your DID has expired. Verify it before referencing data again.",
+      "GLN_SOON": "Your GLN expires soon. Verify it in Identity verification.",
+      "GLN_EXPIRED": "Your GLN has expired. Verify it before referencing data again."
+    },
+    "IDENTITY_RENEW_REQUIRED": {
+      "DEFAULT": "Verify your identifiers to accept the request from {{company}}."
+    },
+    "IDENTIFIER_RECHECK_NOTICE": {
+      "EXPIRED": "{{company}} asked you to verify. Do it in Identity verification.",
+      "FAILED": "{{company}} asked you to verify. Correct the failed item in Identity verification."
+    },
+    "DATA_REQUEST_CANCELLED": {
+      "DEFAULT": "{{company}} cancelled a data reference request."
+    },
+    "DATA_REQUEST_UPDATED": {
+      "DEFAULT": "{{company}} changed the due date or message of a data reference request."
+    },
+    "DATA_RETURNED": {
+      "DEFAULT": "{{company}} has rejected your data reference request."
+    }
+  },
+  "todo": "Action required",
+  "emptyBy": {
+    "all": "No notifications."
+  },
+  "emptyHint": "Connection and data request updates appear here."
+}

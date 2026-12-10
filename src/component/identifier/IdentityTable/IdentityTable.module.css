@@ -1,0 +1,26 @@
+.verify {
+  position: relative;
+}
+
+.hiddenLabel {
+  visibility: hidden;
+}
+
+.busy {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.value {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (--compact-up) {
+  .value {
+    display: inline-block;
+    min-width: 24ch;
+  }
+}

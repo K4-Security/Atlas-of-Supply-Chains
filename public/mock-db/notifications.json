@@ -1,0 +1,1448 @@
+[
+  {
+    "id": "noti-1",
+    "recipientCompanyId": "company-buyer",
+    "kind": "CONNECTION_REQUEST_RECEIVED",
+    "subjectCompanyId": "co-2w01",
+    "subjectName": "LG DISPLAY",
+    "target": {
+      "type": "RECEIVED_CONNECTION",
+      "id": "conn-2w01-buyer"
+    },
+    "read": false,
+    "createdAt": "2026-12-06T00:30:00.000Z"
+  },
+  {
+    "id": "noti-2",
+    "recipientCompanyId": "company-buyer",
+    "kind": "CONNECTION_RESULT",
+    "subjectCompanyId": "co-3a01",
+    "subjectName": "FOOSUNG",
+    "result": "CONNECTED",
+    "target": {
+      "type": "SENT_CONNECTION",
+      "id": "conn-buyer-3a01"
+    },
+    "read": true,
+    "createdAt": "2025-12-16T00:40:00.000Z"
+  },
+  {
+    "id": "noti-3",
+    "recipientCompanyId": "company-buyer",
+    "kind": "CONNECTION_RESULT",
+    "subjectCompanyId": "co-3a04",
+    "subjectName": "TOKUYAMA",
+    "result": "CONNECTED",
+    "target": {
+      "type": "SENT_CONNECTION",
+      "id": "conn-buyer-3a04"
+    },
+    "read": true,
+    "createdAt": "2026-02-14T08:10:00.000Z"
+  },
+  {
+    "id": "noti-4",
+    "recipientCompanyId": "company-buyer",
+    "kind": "CONNECTION_RESULT",
+    "subjectCompanyId": "co-3a03",
+    "subjectName": "HANSOL CHEMICAL",
+    "result": "CONNECTED",
+    "target": {
+      "type": "SENT_CONNECTION",
+      "id": "conn-buyer-3a03"
+    },
+    "read": true,
+    "createdAt": "2026-05-04T11:00:00.000Z"
+  },
+  {
+    "id": "noti-5",
+    "recipientCompanyId": "company-buyer",
+    "kind": "CONNECTION_RESULT",
+    "subjectCompanyId": "co-3a02",
+    "subjectName": "STELLA CHEMIFA",
+    "result": "CONNECTED",
+    "target": {
+      "type": "SENT_CONNECTION",
+      "id": "conn-buyer-3a02"
+    },
+    "read": true,
+    "createdAt": "2026-07-24T10:10:00.000Z"
+  },
+  {
+    "id": "noti-6",
+    "recipientCompanyId": "company-buyer",
+    "kind": "CONNECTION_RESULT",
+    "subjectCompanyId": "co-3x01",
+    "subjectName": "KANTO DENKA KOGYO",
+    "result": "NEEDS_INFO",
+    "target": {
+      "type": "SENT_CONNECTION",
+      "id": "conn-buyer-3x01"
+    },
+    "read": true,
+    "createdAt": "2026-09-06T00:00:00.000Z"
+  },
+  {
+    "id": "noti-7",
+    "recipientCompanyId": "company-buyer",
+    "kind": "CONNECTION_ENDED",
+    "subjectCompanyId": "co-3x02",
+    "subjectName": "CHEMTRONICS",
+    "result": "DISCONNECTED",
+    "target": {
+      "type": "SENT_CONNECTION",
+      "id": "conn-buyer-3x02"
+    },
+    "read": true,
+    "createdAt": "2026-10-29T08:20:00.000Z"
+  },
+  {
+    "id": "noti-8",
+    "recipientCompanyId": "company-buyer",
+    "kind": "CONNECTION_RESULT",
+    "subjectCompanyId": "co-3a05",
+    "subjectName": "DONGJIN SEMICHEM",
+    "result": "CONNECTED",
+    "target": {
+      "type": "SENT_CONNECTION",
+      "id": "conn-buyer-3a05"
+    },
+    "read": true,
+    "createdAt": "2026-06-12T10:10:00.000Z"
+  },
+  {
+    "id": "noti-9",
+    "recipientCompanyId": "company-buyer",
+    "kind": "CONNECTION_RESULT",
+    "subjectCompanyId": "co-3x03",
+    "subjectName": "ENF TECHNOLOGY",
+    "result": "REJECTED",
+    "target": {
+      "type": "SENT_CONNECTION",
+      "id": "conn-buyer-3x03"
+    },
+    "read": true,
+    "createdAt": "2026-09-25T00:20:00.000Z"
+  },
+  {
+    "id": "noti-10",
+    "recipientCompanyId": "co-3a01",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "company-buyer",
+    "subjectName": "SOULBRAIN",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-buyer-3a01"
+    },
+    "read": true,
+    "createdAt": "2026-01-22T04:20:00.000Z"
+  },
+  {
+    "id": "noti-11",
+    "recipientCompanyId": "company-buyer",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "co-3a01",
+    "subjectName": "FOOSUNG",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-buyer-3a01"
+    },
+    "read": true,
+    "createdAt": "2026-01-26T10:20:36.000Z"
+  },
+  {
+    "id": "noti-12",
+    "recipientCompanyId": "co-3a01",
+    "kind": "VERIFICATION_RESULT",
+    "subjectCompanyId": "company-buyer",
+    "subjectName": "SOULBRAIN",
+    "result": "APPROVED",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-buyer-3a01"
+    },
+    "read": true,
+    "createdAt": "2026-02-11T02:10:00.000Z"
+  },
+  {
+    "id": "noti-13",
+    "recipientCompanyId": "co-3a04",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "company-buyer",
+    "subjectName": "SOULBRAIN",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-buyer-3a04"
+    },
+    "read": true,
+    "createdAt": "2026-03-13T03:00:00.000Z"
+  },
+  {
+    "id": "noti-14",
+    "recipientCompanyId": "company-buyer",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "co-3a04",
+    "subjectName": "TOKUYAMA",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-buyer-3a04"
+    },
+    "read": true,
+    "createdAt": "2026-03-17T07:00:36.000Z"
+  },
+  {
+    "id": "noti-15",
+    "recipientCompanyId": "co-3a04",
+    "kind": "VERIFICATION_RESULT",
+    "subjectCompanyId": "company-buyer",
+    "subjectName": "SOULBRAIN",
+    "result": "APPROVED",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-buyer-3a04"
+    },
+    "read": true,
+    "createdAt": "2026-04-02T07:50:00.000Z"
+  },
+  {
+    "id": "noti-16",
+    "recipientCompanyId": "co-3a03",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "company-buyer",
+    "subjectName": "SOULBRAIN",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-buyer-3a03"
+    },
+    "read": true,
+    "createdAt": "2026-10-09T04:10:00.000Z"
+  },
+  {
+    "id": "noti-17",
+    "recipientCompanyId": "company-buyer",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "co-3a03",
+    "subjectName": "HANSOL CHEMICAL",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-buyer-3a03"
+    },
+    "read": true,
+    "createdAt": "2026-10-13T08:10:36.000Z"
+  },
+  {
+    "id": "noti-18",
+    "recipientCompanyId": "co-3a03",
+    "kind": "VERIFICATION_RESULT",
+    "subjectCompanyId": "company-buyer",
+    "subjectName": "SOULBRAIN",
+    "result": "APPROVED",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-buyer-3a03"
+    },
+    "read": true,
+    "createdAt": "2026-10-24T01:20:00.000Z"
+  },
+  {
+    "id": "noti-19",
+    "recipientCompanyId": "co-3a02",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "company-buyer",
+    "subjectName": "SOULBRAIN",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-buyer-3a02"
+    },
+    "read": true,
+    "createdAt": "2026-11-03T04:30:00.000Z"
+  },
+  {
+    "id": "noti-20",
+    "recipientCompanyId": "company-buyer",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "co-3a02",
+    "subjectName": "STELLA CHEMIFA",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-buyer-3a02"
+    },
+    "read": true,
+    "createdAt": "2026-11-07T07:30:36.000Z"
+  },
+  {
+    "id": "noti-21",
+    "recipientCompanyId": "co-3a02",
+    "kind": "VERIFICATION_RESULT",
+    "subjectCompanyId": "company-buyer",
+    "subjectName": "SOULBRAIN",
+    "result": "APPROVED",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-buyer-3a02"
+    },
+    "read": true,
+    "createdAt": "2026-11-18T07:00:00.000Z"
+  },
+  {
+    "id": "noti-22",
+    "recipientCompanyId": "co-3a01",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "company-buyer",
+    "subjectName": "SOULBRAIN",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-buyer-3a01-2"
+    },
+    "read": false,
+    "createdAt": "2026-11-26T02:50:00.000Z"
+  },
+  {
+    "id": "noti-23",
+    "recipientCompanyId": "co-3a03",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "company-buyer",
+    "subjectName": "SOULBRAIN",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-buyer-3a03-2"
+    },
+    "read": false,
+    "createdAt": "2026-11-18T00:20:00.000Z"
+  },
+  {
+    "id": "noti-24",
+    "recipientCompanyId": "company-buyer",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "co-3a03",
+    "subjectName": "HANSOL CHEMICAL",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-buyer-3a03-2"
+    },
+    "read": false,
+    "createdAt": "2026-11-20T04:20:36.000Z"
+  },
+  {
+    "id": "noti-25",
+    "recipientCompanyId": "co-3a02",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "company-buyer",
+    "subjectName": "SOULBRAIN",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-buyer-3a02-2"
+    },
+    "read": false,
+    "createdAt": "2026-11-29T08:00:00.000Z"
+  },
+  {
+    "id": "noti-26",
+    "recipientCompanyId": "co-3a02",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "company-buyer",
+    "subjectName": "SOULBRAIN",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-buyer-3a02-3"
+    },
+    "read": true,
+    "createdAt": "2026-08-10T05:50:00.000Z"
+  },
+  {
+    "id": "noti-27",
+    "recipientCompanyId": "co-3x02",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "company-buyer",
+    "subjectName": "SOULBRAIN",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-buyer-3x02"
+    },
+    "read": true,
+    "createdAt": "2026-07-11T01:40:00.000Z"
+  },
+  {
+    "id": "noti-28",
+    "recipientCompanyId": "co-3a04",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "company-buyer",
+    "subjectName": "SOULBRAIN",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-buyer-3a04-2"
+    },
+    "read": true,
+    "createdAt": "2026-11-20T07:30:00.000Z"
+  },
+  {
+    "id": "noti-29",
+    "recipientCompanyId": "company-buyer",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "co-3c01",
+    "subjectName": "SAMSUNG SDS",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-3c01-buyer"
+    },
+    "read": true,
+    "createdAt": "2026-09-29T02:50:00.000Z"
+  },
+  {
+    "id": "noti-30",
+    "recipientCompanyId": "co-3c01",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "company-buyer",
+    "subjectName": "SOULBRAIN",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-3c01-buyer"
+    },
+    "read": true,
+    "createdAt": "2026-10-03T06:50:36.000Z"
+  },
+  {
+    "id": "noti-31",
+    "recipientCompanyId": "company-buyer",
+    "kind": "VERIFICATION_RESULT",
+    "subjectCompanyId": "co-3c01",
+    "subjectName": "SAMSUNG SDS",
+    "result": "APPROVED",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-3c01-buyer"
+    },
+    "read": true,
+    "createdAt": "2026-10-14T03:00:00.000Z"
+  },
+  {
+    "id": "noti-32",
+    "recipientCompanyId": "company-buyer",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "co-3c01",
+    "subjectName": "SAMSUNG SDS",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-3c01-buyer-2"
+    },
+    "read": false,
+    "createdAt": "2026-11-28T04:20:00.000Z"
+  },
+  {
+    "id": "noti-33",
+    "recipientCompanyId": "co-6t01",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "co-3a01",
+    "subjectName": "FOOSUNG",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-3a01-6t01"
+    },
+    "read": true,
+    "createdAt": "2026-11-08T01:10:00.000Z"
+  },
+  {
+    "id": "noti-34",
+    "recipientCompanyId": "co-3a01",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "co-6t01",
+    "subjectName": "ORBIA",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-3a01-6t01"
+    },
+    "read": false,
+    "createdAt": "2026-11-09T07:10:36.000Z"
+  },
+  {
+    "id": "noti-35",
+    "recipientCompanyId": "co-6t02",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "co-3a01",
+    "subjectName": "FOOSUNG",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-3a01-6t02"
+    },
+    "read": true,
+    "createdAt": "2026-08-30T06:40:00.000Z"
+  },
+  {
+    "id": "noti-36",
+    "recipientCompanyId": "co-3a01",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "co-6t02",
+    "subjectName": "MASAN HIGH-TECH MATERIALS",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-3a01-6t02"
+    },
+    "read": true,
+    "createdAt": "2026-09-03T12:40:36.000Z"
+  },
+  {
+    "id": "noti-37",
+    "recipientCompanyId": "co-6t02",
+    "kind": "VERIFICATION_RESULT",
+    "subjectCompanyId": "co-3a01",
+    "subjectName": "FOOSUNG",
+    "result": "APPROVED",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-3a01-6t02"
+    },
+    "read": true,
+    "createdAt": "2026-09-14T00:20:00.000Z"
+  },
+  {
+    "id": "noti-38",
+    "recipientCompanyId": "co-6t03",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "co-3a02",
+    "subjectName": "STELLA CHEMIFA",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-3a02-6t03"
+    },
+    "read": true,
+    "createdAt": "2026-08-30T04:40:00.000Z"
+  },
+  {
+    "id": "noti-39",
+    "recipientCompanyId": "co-3a02",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "co-6t03",
+    "subjectName": "MORITA CHEMICAL INDUSTRIES",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-3a02-6t03"
+    },
+    "read": true,
+    "createdAt": "2026-09-03T07:40:36.000Z"
+  },
+  {
+    "id": "noti-40",
+    "recipientCompanyId": "co-6t03",
+    "kind": "VERIFICATION_RESULT",
+    "subjectCompanyId": "co-3a02",
+    "subjectName": "STELLA CHEMIFA",
+    "result": "APPROVED",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-3a02-6t03"
+    },
+    "read": true,
+    "createdAt": "2026-09-14T06:50:00.000Z"
+  },
+  {
+    "id": "noti-41",
+    "recipientCompanyId": "company-buyer",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "co-3c02",
+    "subjectName": "SK HYNIX",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-3c02-buyer"
+    },
+    "read": true,
+    "createdAt": "2026-02-11T03:30:00.000Z"
+  },
+  {
+    "id": "noti-42",
+    "recipientCompanyId": "co-3c02",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "company-buyer",
+    "subjectName": "SOULBRAIN",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-3c02-buyer"
+    },
+    "read": true,
+    "createdAt": "2026-02-12T07:30:36.000Z"
+  },
+  {
+    "id": "noti-43",
+    "recipientCompanyId": "company-buyer",
+    "kind": "VERIFICATION_RESULT",
+    "subjectCompanyId": "co-3c02",
+    "subjectName": "SK HYNIX",
+    "result": "APPROVED",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-3c02-buyer"
+    },
+    "read": true,
+    "createdAt": "2026-02-26T06:30:00.000Z"
+  },
+  {
+    "id": "noti-44",
+    "recipientCompanyId": "co-3c01",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "co-6u01",
+    "subjectName": "SAMSUNG ELECTRONICS",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-6u01-3c01"
+    },
+    "read": true,
+    "createdAt": "2026-02-11T03:00:00.000Z"
+  },
+  {
+    "id": "noti-45",
+    "recipientCompanyId": "co-6u01",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "co-3c01",
+    "subjectName": "SAMSUNG SDS",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-6u01-3c01"
+    },
+    "read": true,
+    "createdAt": "2026-02-15T07:00:36.000Z"
+  },
+  {
+    "id": "noti-46",
+    "recipientCompanyId": "co-3c01",
+    "kind": "VERIFICATION_RESULT",
+    "subjectCompanyId": "co-6u01",
+    "subjectName": "SAMSUNG ELECTRONICS",
+    "result": "APPROVED",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-6u01-3c01"
+    },
+    "read": true,
+    "createdAt": "2026-03-03T06:10:00.000Z"
+  },
+  {
+    "id": "noti-47",
+    "recipientCompanyId": "co-3c01",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "co-6u02",
+    "subjectName": "SAMSUNG BIOLOGICS",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-6u02-3c01"
+    },
+    "read": true,
+    "createdAt": "2026-07-11T03:40:00.000Z"
+  },
+  {
+    "id": "noti-48",
+    "recipientCompanyId": "co-6u02",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "co-3c01",
+    "subjectName": "SAMSUNG SDS",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-6u02-3c01"
+    },
+    "read": true,
+    "createdAt": "2026-07-15T03:40:36.000Z"
+  },
+  {
+    "id": "noti-49",
+    "recipientCompanyId": "co-3c01",
+    "kind": "VERIFICATION_RESULT",
+    "subjectCompanyId": "co-6u02",
+    "subjectName": "SAMSUNG BIOLOGICS",
+    "result": "APPROVED",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-6u02-3c01"
+    },
+    "read": true,
+    "createdAt": "2026-07-21T07:40:00.000Z"
+  },
+  {
+    "id": "noti-50",
+    "recipientCompanyId": "co-3c02",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "co-6u03",
+    "subjectName": "NVIDIA",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-6u03-3c02"
+    },
+    "read": true,
+    "createdAt": "2026-04-02T00:30:00.000Z"
+  },
+  {
+    "id": "noti-51",
+    "recipientCompanyId": "co-6u03",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "co-3c02",
+    "subjectName": "SK HYNIX",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-6u03-3c02"
+    },
+    "read": true,
+    "createdAt": "2026-04-06T04:30:36.000Z"
+  },
+  {
+    "id": "noti-52",
+    "recipientCompanyId": "co-3c02",
+    "kind": "VERIFICATION_RESULT",
+    "subjectCompanyId": "co-6u03",
+    "subjectName": "NVIDIA",
+    "result": "APPROVED",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-6u03-3c02"
+    },
+    "read": true,
+    "createdAt": "2026-04-17T08:50:00.000Z"
+  },
+  {
+    "id": "noti-53",
+    "recipientCompanyId": "company-buyer",
+    "kind": "EXTENSION_REQUESTED",
+    "subjectCompanyId": "co-3a02",
+    "subjectName": "STELLA CHEMIFA",
+    "result": "2026-12-20",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-buyer-3a02-2"
+    },
+    "read": false,
+    "createdAt": "2026-12-07T02:20:00.000Z"
+  },
+  {
+    "id": "noti-54",
+    "recipientCompanyId": "company-buyer",
+    "kind": "IDENTIFIER_RESULT",
+    "subjectCompanyId": "company-buyer",
+    "subjectName": "SOULBRAIN",
+    "result": "VERIFIED",
+    "target": {
+      "type": "IDENTIFIER_CHECK",
+      "id": "identifier-company-buyer-did"
+    },
+    "read": true,
+    "createdAt": "2025-11-03T06:32:03.600Z"
+  },
+  {
+    "id": "noti-55",
+    "recipientCompanyId": "company-buyer",
+    "kind": "IDENTIFIER_RESULT",
+    "subjectCompanyId": "company-buyer",
+    "subjectName": "SOULBRAIN",
+    "result": "VERIFIED",
+    "target": {
+      "type": "IDENTIFIER_CHECK",
+      "id": "identifier-company-buyer-recheck"
+    },
+    "read": true,
+    "createdAt": "2026-08-11T06:00:03.600Z"
+  },
+  {
+    "id": "noti-56",
+    "recipientCompanyId": "company-guest",
+    "kind": "CONNECTION_RESULT",
+    "subjectCompanyId": "co-7g02",
+    "subjectName": "K5SECURITY",
+    "result": "CONNECTED",
+    "target": {
+      "type": "SENT_CONNECTION",
+      "id": "conn-guest-7g02"
+    },
+    "read": true,
+    "createdAt": "2025-12-14T02:30:00.000Z"
+  },
+  {
+    "id": "noti-57",
+    "recipientCompanyId": "company-guest",
+    "kind": "CONNECTION_RESULT",
+    "subjectCompanyId": "co-7g04",
+    "subjectName": "HANBIT CIRCUITS",
+    "result": "CONNECTED",
+    "target": {
+      "type": "SENT_CONNECTION",
+      "id": "conn-guest-7g04"
+    },
+    "read": true,
+    "createdAt": "2026-02-14T03:50:00.000Z"
+  },
+  {
+    "id": "noti-58",
+    "recipientCompanyId": "company-guest",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "co-7g01",
+    "subjectName": "K3SECURITY",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-7g01-guest"
+    },
+    "read": true,
+    "createdAt": "2026-01-12T02:10:00.000Z"
+  },
+  {
+    "id": "noti-59",
+    "recipientCompanyId": "co-7g01",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "company-guest",
+    "subjectName": "K4SECURITY",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-7g01-guest"
+    },
+    "read": true,
+    "createdAt": "2026-01-16T04:10:36.000Z"
+  },
+  {
+    "id": "noti-60",
+    "recipientCompanyId": "company-guest",
+    "kind": "VERIFICATION_RESULT",
+    "subjectCompanyId": "co-7g01",
+    "subjectName": "K3SECURITY",
+    "result": "APPROVED",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-7g01-guest"
+    },
+    "read": true,
+    "createdAt": "2026-01-27T06:20:00.000Z"
+  },
+  {
+    "id": "noti-61",
+    "recipientCompanyId": "company-guest",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "co-7g01",
+    "subjectName": "K3SECURITY",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-7g01-guest-2"
+    },
+    "read": false,
+    "createdAt": "2026-11-30T01:30:00.000Z"
+  },
+  {
+    "id": "noti-62",
+    "recipientCompanyId": "co-7g02",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "company-guest",
+    "subjectName": "K4SECURITY",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-guest-7g02"
+    },
+    "read": true,
+    "createdAt": "2026-02-11T00:50:00.000Z"
+  },
+  {
+    "id": "noti-63",
+    "recipientCompanyId": "company-guest",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "co-7g02",
+    "subjectName": "K5SECURITY",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-guest-7g02"
+    },
+    "read": true,
+    "createdAt": "2026-02-14T02:50:36.000Z"
+  },
+  {
+    "id": "noti-64",
+    "recipientCompanyId": "co-7g02",
+    "kind": "VERIFICATION_RESULT",
+    "subjectCompanyId": "company-guest",
+    "subjectName": "K4SECURITY",
+    "result": "APPROVED",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-guest-7g02"
+    },
+    "read": true,
+    "createdAt": "2026-02-21T03:40:00.000Z"
+  },
+  {
+    "id": "noti-65",
+    "recipientCompanyId": "co-7g02",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "company-guest",
+    "subjectName": "K4SECURITY",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-guest-7g02-2"
+    },
+    "read": true,
+    "createdAt": "2026-11-23T08:40:00.000Z"
+  },
+  {
+    "id": "noti-66",
+    "recipientCompanyId": "company-guest",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "co-7g02",
+    "subjectName": "K5SECURITY",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-guest-7g02-2"
+    },
+    "read": false,
+    "createdAt": "2026-11-27T14:40:36.000Z"
+  },
+  {
+    "id": "noti-67",
+    "recipientCompanyId": "co-7g04",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "company-guest",
+    "subjectName": "K4SECURITY",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-guest-7g04"
+    },
+    "read": false,
+    "createdAt": "2026-12-02T03:10:00.000Z"
+  },
+  {
+    "id": "noti-68",
+    "recipientCompanyId": "co-7g01",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "co-7g03",
+    "subjectName": "NOVA MOBILITY",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-7g03-7g01"
+    },
+    "read": true,
+    "createdAt": "2026-05-22T07:30:00.000Z"
+  },
+  {
+    "id": "noti-69",
+    "recipientCompanyId": "co-7g03",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "co-7g01",
+    "subjectName": "K3SECURITY",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-7g03-7g01"
+    },
+    "read": true,
+    "createdAt": "2026-05-26T08:30:36.000Z"
+  },
+  {
+    "id": "noti-70",
+    "recipientCompanyId": "co-7g01",
+    "kind": "VERIFICATION_RESULT",
+    "subjectCompanyId": "co-7g03",
+    "subjectName": "NOVA MOBILITY",
+    "result": "APPROVED",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-7g03-7g01"
+    },
+    "read": true,
+    "createdAt": "2026-06-06T01:50:00.000Z"
+  },
+  {
+    "id": "noti-71",
+    "recipientCompanyId": "co-7g06",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "co-7g02",
+    "subjectName": "K5SECURITY",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-7g02-7g06"
+    },
+    "read": true,
+    "createdAt": "2026-03-03T02:00:00.000Z"
+  },
+  {
+    "id": "noti-72",
+    "recipientCompanyId": "co-7g02",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "co-7g06",
+    "subjectName": "SEOHAE MATERIALS",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-7g02-7g06"
+    },
+    "read": true,
+    "createdAt": "2026-03-05T08:00:36.000Z"
+  },
+  {
+    "id": "noti-73",
+    "recipientCompanyId": "co-7g06",
+    "kind": "VERIFICATION_RESULT",
+    "subjectCompanyId": "co-7g02",
+    "subjectName": "K5SECURITY",
+    "result": "APPROVED",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-7g02-7g06"
+    },
+    "read": true,
+    "createdAt": "2026-03-13T05:20:00.000Z"
+  },
+  {
+    "id": "noti-74",
+    "recipientCompanyId": "company-guest",
+    "kind": "CONNECTION_REQUEST_RECEIVED",
+    "subjectCompanyId": "co-7g13",
+    "subjectName": "HYPERION DRONES",
+    "target": {
+      "type": "RECEIVED_CONNECTION",
+      "id": "conn-7g13-guest"
+    },
+    "read": false,
+    "createdAt": "2026-12-06T07:50:00.000Z"
+  },
+  {
+    "id": "noti-75",
+    "recipientCompanyId": "company-guest",
+    "kind": "CONNECTION_RESULT",
+    "subjectCompanyId": "co-7g07",
+    "subjectName": "DAEWON OPTICS",
+    "result": "CONNECTED",
+    "target": {
+      "type": "SENT_CONNECTION",
+      "id": "conn-guest-7g07"
+    },
+    "read": true,
+    "createdAt": "2026-01-24T12:40:00.000Z"
+  },
+  {
+    "id": "noti-76",
+    "recipientCompanyId": "company-guest",
+    "kind": "CONNECTION_RESULT",
+    "subjectCompanyId": "co-7g08",
+    "subjectName": "MIRAE POWER CELLS",
+    "result": "CONNECTED",
+    "target": {
+      "type": "SENT_CONNECTION",
+      "id": "conn-guest-7g08"
+    },
+    "read": true,
+    "createdAt": "2026-03-05T09:30:00.000Z"
+  },
+  {
+    "id": "noti-77",
+    "recipientCompanyId": "company-guest",
+    "kind": "CONNECTION_RESULT",
+    "subjectCompanyId": "co-7g10",
+    "subjectName": "ARIRANG PLASTICS",
+    "result": "CONNECTED",
+    "target": {
+      "type": "SENT_CONNECTION",
+      "id": "conn-guest-7g10"
+    },
+    "read": true,
+    "createdAt": "2026-04-14T05:10:00.000Z"
+  },
+  {
+    "id": "noti-78",
+    "recipientCompanyId": "company-guest",
+    "kind": "CONNECTION_RESULT",
+    "subjectCompanyId": "co-7g14",
+    "subjectName": "TAEYANG ADHESIVES",
+    "result": "NEEDS_INFO",
+    "target": {
+      "type": "SENT_CONNECTION",
+      "id": "conn-guest-7g14"
+    },
+    "read": true,
+    "createdAt": "2026-09-06T10:50:00.000Z"
+  },
+  {
+    "id": "noti-79",
+    "recipientCompanyId": "company-guest",
+    "kind": "CONNECTION_ENDED",
+    "subjectCompanyId": "co-7g15",
+    "subjectName": "KORYO WIRE",
+    "result": "DISCONNECTED",
+    "target": {
+      "type": "SENT_CONNECTION",
+      "id": "conn-guest-7g15"
+    },
+    "read": true,
+    "createdAt": "2026-11-03T06:20:00.000Z"
+  },
+  {
+    "id": "noti-80",
+    "recipientCompanyId": "company-guest",
+    "kind": "CONNECTION_RESULT",
+    "subjectCompanyId": "co-7g16",
+    "subjectName": "SUNRISE GLASS",
+    "result": "REJECTED",
+    "target": {
+      "type": "SENT_CONNECTION",
+      "id": "conn-guest-7g16"
+    },
+    "read": true,
+    "createdAt": "2026-10-02T13:10:00.000Z"
+  },
+  {
+    "id": "noti-81",
+    "recipientCompanyId": "co-7g07",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "company-guest",
+    "subjectName": "K4SECURITY",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-guest-7g07"
+    },
+    "read": true,
+    "createdAt": "2026-02-11T02:10:00.000Z"
+  },
+  {
+    "id": "noti-82",
+    "recipientCompanyId": "company-guest",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "co-7g07",
+    "subjectName": "DAEWON OPTICS",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-guest-7g07"
+    },
+    "read": true,
+    "createdAt": "2026-02-15T06:10:36.000Z"
+  },
+  {
+    "id": "noti-83",
+    "recipientCompanyId": "co-7g07",
+    "kind": "VERIFICATION_RESULT",
+    "subjectCompanyId": "company-guest",
+    "subjectName": "K4SECURITY",
+    "result": "APPROVED",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-guest-7g07"
+    },
+    "read": true,
+    "createdAt": "2026-02-26T02:00:00.000Z"
+  },
+  {
+    "id": "noti-84",
+    "recipientCompanyId": "co-7g08",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "company-guest",
+    "subjectName": "K4SECURITY",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-guest-7g08"
+    },
+    "read": true,
+    "createdAt": "2026-10-09T01:20:00.000Z"
+  },
+  {
+    "id": "noti-85",
+    "recipientCompanyId": "company-guest",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "co-7g08",
+    "subjectName": "MIRAE POWER CELLS",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-guest-7g08"
+    },
+    "read": true,
+    "createdAt": "2026-10-10T06:20:36.000Z"
+  },
+  {
+    "id": "noti-86",
+    "recipientCompanyId": "co-7g08",
+    "kind": "VERIFICATION_RESULT",
+    "subjectCompanyId": "company-guest",
+    "subjectName": "K4SECURITY",
+    "result": "APPROVED",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-guest-7g08"
+    },
+    "read": true,
+    "createdAt": "2026-10-24T01:00:00.000Z"
+  },
+  {
+    "id": "noti-87",
+    "recipientCompanyId": "co-7g10",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "company-guest",
+    "subjectName": "K4SECURITY",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-guest-7g10"
+    },
+    "read": true,
+    "createdAt": "2026-11-03T08:00:00.000Z"
+  },
+  {
+    "id": "noti-88",
+    "recipientCompanyId": "company-guest",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "co-7g10",
+    "subjectName": "ARIRANG PLASTICS",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-guest-7g10"
+    },
+    "read": true,
+    "createdAt": "2026-11-07T14:00:36.000Z"
+  },
+  {
+    "id": "noti-89",
+    "recipientCompanyId": "co-7g10",
+    "kind": "VERIFICATION_RESULT",
+    "subjectCompanyId": "company-guest",
+    "subjectName": "K4SECURITY",
+    "result": "APPROVED",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-guest-7g10"
+    },
+    "read": true,
+    "createdAt": "2026-11-18T03:30:00.000Z"
+  },
+  {
+    "id": "noti-90",
+    "recipientCompanyId": "co-7g07",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "company-guest",
+    "subjectName": "K4SECURITY",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-guest-7g07-2"
+    },
+    "read": false,
+    "createdAt": "2026-11-27T02:00:00.000Z"
+  },
+  {
+    "id": "noti-91",
+    "recipientCompanyId": "co-7g08",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "company-guest",
+    "subjectName": "K4SECURITY",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-guest-7g08-2"
+    },
+    "read": false,
+    "createdAt": "2026-11-29T07:20:00.000Z"
+  },
+  {
+    "id": "noti-92",
+    "recipientCompanyId": "co-7g08",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "company-guest",
+    "subjectName": "K4SECURITY",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-guest-7g08-3"
+    },
+    "read": true,
+    "createdAt": "2026-07-31T01:20:00.000Z"
+  },
+  {
+    "id": "noti-93",
+    "recipientCompanyId": "co-7g15",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "company-guest",
+    "subjectName": "K4SECURITY",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-guest-7g15"
+    },
+    "read": true,
+    "createdAt": "2026-07-01T01:10:00.000Z"
+  },
+  {
+    "id": "noti-94",
+    "recipientCompanyId": "company-guest",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "co-7g09",
+    "subjectName": "SEJONG SMART HOMES",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-7g09-guest"
+    },
+    "read": true,
+    "createdAt": "2026-09-19T00:50:00.000Z"
+  },
+  {
+    "id": "noti-95",
+    "recipientCompanyId": "co-7g09",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "company-guest",
+    "subjectName": "K4SECURITY",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-7g09-guest"
+    },
+    "read": true,
+    "createdAt": "2026-09-23T02:50:36.000Z"
+  },
+  {
+    "id": "noti-96",
+    "recipientCompanyId": "company-guest",
+    "kind": "VERIFICATION_RESULT",
+    "subjectCompanyId": "co-7g09",
+    "subjectName": "SEJONG SMART HOMES",
+    "result": "APPROVED",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-7g09-guest"
+    },
+    "read": true,
+    "createdAt": "2026-10-03T03:30:00.000Z"
+  },
+  {
+    "id": "noti-97",
+    "recipientCompanyId": "co-7g17",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "co-7g07",
+    "subjectName": "DAEWON OPTICS",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-7g07-7g17"
+    },
+    "read": true,
+    "createdAt": "2026-08-30T06:40:00.000Z"
+  },
+  {
+    "id": "noti-98",
+    "recipientCompanyId": "co-7g07",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "co-7g17",
+    "subjectName": "HANA LENS GLASS",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-7g07-7g17"
+    },
+    "read": true,
+    "createdAt": "2026-09-01T09:40:36.000Z"
+  },
+  {
+    "id": "noti-99",
+    "recipientCompanyId": "co-7g17",
+    "kind": "VERIFICATION_RESULT",
+    "subjectCompanyId": "co-7g07",
+    "subjectName": "DAEWON OPTICS",
+    "result": "APPROVED",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-7g07-7g17"
+    },
+    "read": true,
+    "createdAt": "2026-09-14T02:20:00.000Z"
+  },
+  {
+    "id": "noti-100",
+    "recipientCompanyId": "co-7g18",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "co-7g08",
+    "subjectName": "MIRAE POWER CELLS",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-7g08-7g18"
+    },
+    "read": true,
+    "createdAt": "2026-11-08T01:10:00.000Z"
+  },
+  {
+    "id": "noti-101",
+    "recipientCompanyId": "co-7g08",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "co-7g18",
+    "subjectName": "GREEN LITHIUM KOREA",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-7g08-7g18"
+    },
+    "read": true,
+    "createdAt": "2026-11-09T03:10:36.000Z"
+  },
+  {
+    "id": "noti-102",
+    "recipientCompanyId": "co-7g09",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "co-7g19",
+    "subjectName": "METRO SECURITY SYSTEMS",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-7g19-7g09"
+    },
+    "read": true,
+    "createdAt": "2026-07-11T00:20:00.000Z"
+  },
+  {
+    "id": "noti-103",
+    "recipientCompanyId": "co-7g19",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "co-7g09",
+    "subjectName": "SEJONG SMART HOMES",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-7g19-7g09"
+    },
+    "read": true,
+    "createdAt": "2026-07-15T04:20:36.000Z"
+  },
+  {
+    "id": "noti-104",
+    "recipientCompanyId": "co-7g09",
+    "kind": "VERIFICATION_RESULT",
+    "subjectCompanyId": "co-7g19",
+    "subjectName": "METRO SECURITY SYSTEMS",
+    "result": "APPROVED",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-7g19-7g09"
+    },
+    "read": true,
+    "createdAt": "2026-07-21T02:20:00.000Z"
+  },
+  {
+    "id": "noti-105",
+    "recipientCompanyId": "co-7g20",
+    "kind": "DATA_REQUEST_RECEIVED",
+    "subjectCompanyId": "co-7g10",
+    "subjectName": "ARIRANG PLASTICS",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-7g10-7g20"
+    },
+    "read": true,
+    "createdAt": "2026-04-02T04:30:00.000Z"
+  },
+  {
+    "id": "noti-106",
+    "recipientCompanyId": "co-7g10",
+    "kind": "DATA_SUBMITTED",
+    "subjectCompanyId": "co-7g20",
+    "subjectName": "POLYCORE RESINS",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-7g10-7g20"
+    },
+    "read": true,
+    "createdAt": "2026-04-04T07:30:36.000Z"
+  },
+  {
+    "id": "noti-107",
+    "recipientCompanyId": "co-7g20",
+    "kind": "VERIFICATION_RESULT",
+    "subjectCompanyId": "co-7g10",
+    "subjectName": "ARIRANG PLASTICS",
+    "result": "APPROVED",
+    "target": {
+      "type": "RECEIVED_DATA",
+      "id": "dr-7g10-7g20"
+    },
+    "read": true,
+    "createdAt": "2026-04-17T02:50:00.000Z"
+  },
+  {
+    "id": "noti-108",
+    "recipientCompanyId": "company-guest",
+    "kind": "EXTENSION_REQUESTED",
+    "subjectCompanyId": "co-7g08",
+    "subjectName": "MIRAE POWER CELLS",
+    "result": "2026-12-20",
+    "target": {
+      "type": "SENT_DATA",
+      "id": "dr-guest-7g08-2"
+    },
+    "read": false,
+    "createdAt": "2026-12-07T08:10:00.000Z"
+  }
+]

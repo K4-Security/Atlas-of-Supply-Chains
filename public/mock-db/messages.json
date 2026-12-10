@@ -1,0 +1,625 @@
+[
+  {
+    "id": "44",
+    "conversationId": "5",
+    "senderCompanyId": "company-buyer",
+    "body": "Hello, could you confirm the shipment date for the next lot?",
+    "createdAt": "2026-12-06T05:07:07.667Z"
+  },
+  {
+    "id": "46",
+    "conversationId": "5",
+    "senderCompanyId": "co-3a01",
+    "body": "Yes, it leaves our plant on Friday. We will share the packing list tomorrow.",
+    "createdAt": "2026-12-06T06:07:07.667Z"
+  },
+  {
+    "id": "48",
+    "conversationId": "5",
+    "senderCompanyId": "company-buyer",
+    "body": "Thank you. Please attach the material composition sheet as well.",
+    "createdAt": "2026-12-06T07:07:07.667Z"
+  },
+  {
+    "id": "74",
+    "conversationId": "10",
+    "senderCompanyId": "co-3c01",
+    "body": "We received your data reference. Could you check the CO2 figure for line 3?",
+    "createdAt": "2026-12-07T01:07:07.667Z"
+  },
+  {
+    "id": "76",
+    "conversationId": "10",
+    "senderCompanyId": "company-buyer",
+    "body": "Sure, we will review it today.",
+    "createdAt": "2026-12-07T02:07:07.667Z"
+  },
+  {
+    "id": "88",
+    "conversationId": "10",
+    "senderCompanyId": "co-3c01",
+    "body": "Thanks. We also need the updated certificate before the audit next week.",
+    "createdAt": "2026-12-08T04:07:07.667Z"
+  },
+  {
+    "id": "89",
+    "conversationId": "10",
+    "senderCompanyId": "co-3c01",
+    "body": "Please let us know if you need the audit checklist.",
+    "createdAt": "2026-12-08T05:07:07.667Z"
+  },
+  {
+    "id": "1",
+    "conversationId": "1",
+    "senderCompanyId": "company-buyer",
+    "body": "Do you still plan to submit the recycled content data?",
+    "createdAt": "2026-10-24T07:07:07.667Z"
+  },
+  {
+    "id": "2",
+    "conversationId": "1",
+    "senderCompanyId": "co-3x02",
+    "body": "We are pausing this project, so we will end the connection for now.",
+    "createdAt": "2026-10-28T07:07:07.667Z"
+  },
+  {
+    "id": "58",
+    "conversationId": "7",
+    "senderCompanyId": "co-7g01",
+    "body": "We sent a new data request for the Q4 camera module lot.",
+    "createdAt": "2026-12-06T15:07:07.667Z"
+  },
+  {
+    "id": "61",
+    "conversationId": "7",
+    "senderCompanyId": "company-guest",
+    "body": "Received. The carbon footprint is uploaded; composition data follows this week.",
+    "createdAt": "2026-12-06T17:07:07.667Z"
+  },
+  {
+    "id": "63",
+    "conversationId": "7",
+    "senderCompanyId": "co-7g01",
+    "body": "Great, thank you.",
+    "createdAt": "2026-12-06T18:07:07.667Z"
+  },
+  {
+    "id": "7",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "Can we start the recycled content review for the enclosure batch?",
+    "createdAt": "2026-12-04T16:37:07.667Z"
+  },
+  {
+    "id": "8",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "Yes. I will gather the material records from production and purchasing.",
+    "createdAt": "2026-12-04T17:37:07.667Z"
+  },
+  {
+    "id": "9",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "Which production lots should we include?",
+    "createdAt": "2026-12-04T18:37:07.667Z"
+  },
+  {
+    "id": "10",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "Use the three lots shipped in November. The December lots will be in the next review.",
+    "createdAt": "2026-12-04T19:37:07.667Z"
+  },
+  {
+    "id": "11",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "Could you list the lot numbers in shipment order?",
+    "createdAt": "2026-12-04T20:37:07.667Z"
+  },
+  {
+    "id": "12",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "The packing list shows EN-1142, EN-1149, and EN-1153.",
+    "createdAt": "2026-12-04T21:37:07.667Z"
+  },
+  {
+    "id": "13",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "Do all three lots use the same enclosure resin?",
+    "createdAt": "2026-12-04T22:37:07.667Z"
+  },
+  {
+    "id": "14",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "Yes, the resin grade is the same. The supplier batch numbers differ.",
+    "createdAt": "2026-12-04T23:37:07.667Z"
+  },
+  {
+    "id": "15",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "Does the recycled content figure use mass or volume?",
+    "createdAt": "2026-12-05T00:37:07.667Z"
+  },
+  {
+    "id": "16",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "It is calculated by mass and reported as a percentage.",
+    "createdAt": "2026-12-05T01:37:07.667Z"
+  },
+  {
+    "id": "17",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "Is packaging included in the result?",
+    "createdAt": "2026-12-05T02:37:07.667Z"
+  },
+  {
+    "id": "18",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "No. We will add a separate packaging line for reference.",
+    "createdAt": "2026-12-05T03:37:07.667Z"
+  },
+  {
+    "id": "19",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "Please send the source for the resin input weight.",
+    "createdAt": "2026-12-05T04:37:07.667Z"
+  },
+  {
+    "id": "20",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "The source is the resin issue record from the molding line.",
+    "createdAt": "2026-12-05T05:37:07.667Z"
+  },
+  {
+    "id": "21",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "Can you include the purchased resin lot numbers?",
+    "createdAt": "2026-12-05T06:37:07.667Z"
+  },
+  {
+    "id": "22",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "I will add them next to the production lot numbers on the same sheet.",
+    "createdAt": "2026-12-05T07:37:07.667Z"
+  },
+  {
+    "id": "23",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "Did you receive the November certificate?",
+    "createdAt": "2026-12-05T08:37:07.667Z"
+  },
+  {
+    "id": "24",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "Yes, it covers the resin batches used for the first two lots.",
+    "createdAt": "2026-12-05T09:37:07.667Z"
+  },
+  {
+    "id": "25",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "What about the third lot?",
+    "createdAt": "2026-12-05T10:37:07.667Z"
+  },
+  {
+    "id": "26",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "Its resin batch is covered by a separate certificate from the same supplier.",
+    "createdAt": "2026-12-05T11:37:07.667Z"
+  },
+  {
+    "id": "27",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "Please share the two certificate numbers.",
+    "createdAt": "2026-12-05T12:37:07.667Z"
+  },
+  {
+    "id": "28",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "They are RC-2026-1108 and RC-2026-1116.",
+    "createdAt": "2026-12-05T13:37:07.667Z"
+  },
+  {
+    "id": "29",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "What should the receiving team check on the packing list?",
+    "createdAt": "2026-12-05T14:37:07.667Z"
+  },
+  {
+    "id": "30",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "Match the enclosure lot, shipment date, and quantity. The resin lot is on the material sheet.",
+    "createdAt": "2026-12-05T15:37:07.667Z"
+  },
+  {
+    "id": "31",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "Could you verify the weight unit for each lot?",
+    "createdAt": "2026-12-05T16:37:07.667Z"
+  },
+  {
+    "id": "32",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "All source weights are in kilograms. The summary percentages use two decimal places.",
+    "createdAt": "2026-12-05T17:37:07.667Z"
+  },
+  {
+    "id": "33",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "Do rejected parts contribute to the total?",
+    "createdAt": "2026-12-05T18:37:07.667Z"
+  },
+  {
+    "id": "34",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "We excluded rejected parts and recorded their weight in a separate column.",
+    "createdAt": "2026-12-05T19:37:07.667Z"
+  },
+  {
+    "id": "35",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "How did you treat in-process regrind?",
+    "createdAt": "2026-12-05T20:37:07.667Z"
+  },
+  {
+    "id": "36",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "It is listed separately so a reviewer can check the inputs without double-counting.",
+    "createdAt": "2026-12-05T21:37:07.667Z"
+  },
+  {
+    "id": "37",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "Can the signed statement use the same reporting period?",
+    "createdAt": "2026-12-05T22:37:07.667Z"
+  },
+  {
+    "id": "38",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "Yes. The statement will show the November coverage dates.",
+    "createdAt": "2026-12-05T23:37:07.667Z"
+  },
+  {
+    "id": "39",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "Please check the origin field on the declaration.",
+    "createdAt": "2026-12-06T00:37:07.667Z"
+  },
+  {
+    "id": "40",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "The molding plant location is confirmed. I will include the resin origin in its own column.",
+    "createdAt": "2026-12-06T01:37:07.667Z"
+  },
+  {
+    "id": "41",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "Should the test report be attached to the first request?",
+    "createdAt": "2026-12-06T02:37:07.667Z"
+  },
+  {
+    "id": "42",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "The certificate and material sheet are ready for the request. The report can follow if needed.",
+    "createdAt": "2026-12-06T03:37:07.667Z"
+  },
+  {
+    "id": "43",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "Please use the same lot reference across the files.",
+    "createdAt": "2026-12-06T04:37:07.667Z"
+  },
+  {
+    "id": "45",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "Agreed. The lot IDs will appear in the filenames and inside both documents.",
+    "createdAt": "2026-12-06T05:37:07.667Z"
+  },
+  {
+    "id": "47",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "When can we review the draft?",
+    "createdAt": "2026-12-06T06:37:07.667Z"
+  },
+  {
+    "id": "49",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "I will post it after the production team verifies the quantities this afternoon.",
+    "createdAt": "2026-12-06T07:37:07.667Z"
+  },
+  {
+    "id": "50",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "Will the worksheet contain the calculation method?",
+    "createdAt": "2026-12-06T08:37:07.667Z"
+  },
+  {
+    "id": "51",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "Yes. The first tab documents the calculation, and the second tab lists the input weights.",
+    "createdAt": "2026-12-06T09:37:07.667Z"
+  },
+  {
+    "id": "53",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "Could you mark any value that still needs confirmation?",
+    "createdAt": "2026-12-06T10:37:07.667Z"
+  },
+  {
+    "id": "54",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "I will leave those cells blank and add a note for the person responsible for each one.",
+    "createdAt": "2026-12-06T11:37:07.667Z"
+  },
+  {
+    "id": "55",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "I see two quantities that differ from the packing list.",
+    "createdAt": "2026-12-06T12:37:07.667Z"
+  },
+  {
+    "id": "56",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "Those were draft values. The revision will use the final shipment quantities.",
+    "createdAt": "2026-12-06T13:37:07.667Z"
+  },
+  {
+    "id": "57",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "Can you include the reason for the revision?",
+    "createdAt": "2026-12-06T14:37:07.667Z"
+  },
+  {
+    "id": "59",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "I will note that delivery quantities were corrected after the final warehouse count.",
+    "createdAt": "2026-12-06T15:37:07.667Z"
+  },
+  {
+    "id": "60",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "Please summarize the checks for our receiving team.",
+    "createdAt": "2026-12-06T16:37:07.667Z"
+  },
+  {
+    "id": "62",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "Receiving review checklist:\\n\\n1. Match the three enclosure lot IDs to the packing list and confirm the shipment quantities.\\n2. Compare each resin batch with the certificate that covers it and confirm the reported values are by mass.\\n3. Flag a missing certificate or a mismatched date in the data request so our production team can respond.",
+    "createdAt": "2026-12-06T17:37:07.667Z"
+  },
+  {
+    "id": "64",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "Which reference should we use when we follow up?",
+    "createdAt": "2026-12-06T18:37:07.667Z"
+  },
+  {
+    "id": "65",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "Please use ASC-K5-ENCLOSURE-NOVEMBER-2026-RECYCLED-CONTENT-REVIEW-LOT-EN1142-EN1149-EN1153-DOCUMENT-PACKAGE-R2 for the complete package.",
+    "createdAt": "2026-12-06T19:37:07.667Z"
+  },
+  {
+    "id": "66",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "Thanks. Could you also describe the boundary in the final statement?",
+    "createdAt": "2026-12-06T20:37:07.667Z"
+  },
+  {
+    "id": "68",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "The declaration covers enclosure resin used at the molding site for the November shipments. It includes the documented resin inputs for the three lots and lists the purchased material separately from in-process regrind. Packaging is reported in a separate section. We kept the rejected-part weights in the worksheet so your team can reconcile the production totals.",
+    "createdAt": "2026-12-06T21:37:07.667Z"
+  },
+  {
+    "id": "70",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "We will check the lot IDs and the calculation against the declaration.",
+    "createdAt": "2026-12-06T22:37:07.667Z"
+  },
+  {
+    "id": "72",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "Thanks. If a value needs correction, send us the lot ID, the row number, and the value you expected so we can verify it against the original record.",
+    "createdAt": "2026-12-06T23:37:07.667Z"
+  },
+  {
+    "id": "78",
+    "conversationId": "4",
+    "senderCompanyId": "company-guest",
+    "body": "Could you submit the recycled content figure with the next batch?",
+    "createdAt": "2026-12-07T05:07:07.667Z"
+  },
+  {
+    "id": "86",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "Submitted all three items. Please review when you can.",
+    "createdAt": "2026-12-08T02:07:07.667Z"
+  },
+  {
+    "id": "87",
+    "conversationId": "4",
+    "senderCompanyId": "co-7g02",
+    "body": "We can also share the test report if needed.",
+    "createdAt": "2026-12-08T03:07:07.667Z"
+  },
+  {
+    "id": "80",
+    "conversationId": "11",
+    "senderCompanyId": "company-guest",
+    "body": "The origin certificate lists a different lot number from the lens packing list. Could you confirm which one is correct?",
+    "createdAt": "2026-12-07T09:07:07.667Z"
+  },
+  {
+    "id": "81",
+    "conversationId": "11",
+    "senderCompanyId": "co-7g07",
+    "body": "The packing list has the correct lot. We asked our quality team to update the certificate.",
+    "createdAt": "2026-12-07T11:07:07.667Z"
+  },
+  {
+    "id": "82",
+    "conversationId": "11",
+    "senderCompanyId": "company-guest",
+    "body": "Thanks. Please submit the revision against the existing data request.",
+    "createdAt": "2026-12-07T12:07:07.667Z"
+  },
+  {
+    "id": "85",
+    "conversationId": "11",
+    "senderCompanyId": "co-7g07",
+    "body": "The revision is ready. We will submit it after the final signature.",
+    "createdAt": "2026-12-08T00:07:07.667Z"
+  },
+  {
+    "id": "73",
+    "conversationId": "9",
+    "senderCompanyId": "company-guest",
+    "body": "We received the safety data sheet. When can you submit the cell composition sheet?",
+    "createdAt": "2026-12-07T00:07:07.667Z"
+  },
+  {
+    "id": "77",
+    "conversationId": "9",
+    "senderCompanyId": "co-7g08",
+    "body": "Our cell supplier needs more time, so we requested a seven-day extension in ASC.",
+    "createdAt": "2026-12-07T03:07:07.667Z"
+  },
+  {
+    "id": "79",
+    "conversationId": "9",
+    "senderCompanyId": "company-guest",
+    "body": "Thanks for putting the extension in the request. We will review it this afternoon.",
+    "createdAt": "2026-12-07T06:07:07.667Z"
+  },
+  {
+    "id": "84",
+    "conversationId": "9",
+    "senderCompanyId": "co-7g08",
+    "body": "We can submit the composition sheet on Thursday if the source data arrives on schedule.",
+    "createdAt": "2026-12-07T19:07:07.667Z"
+  },
+  {
+    "id": "67",
+    "conversationId": "8",
+    "senderCompanyId": "co-7g09",
+    "body": "We approved the origin certificate and safety data sheet for the smart-home camera lot.",
+    "createdAt": "2026-12-06T21:07:07.667Z"
+  },
+  {
+    "id": "71",
+    "conversationId": "8",
+    "senderCompanyId": "company-guest",
+    "body": "Thank you. We will use those document references for the next shipment.",
+    "createdAt": "2026-12-06T23:07:07.667Z"
+  },
+  {
+    "id": "83",
+    "conversationId": "8",
+    "senderCompanyId": "co-7g09",
+    "body": "That works. Please flag any change to the assembly site before dispatch.",
+    "createdAt": "2026-12-07T13:07:07.667Z"
+  },
+  {
+    "id": "52",
+    "conversationId": "6",
+    "senderCompanyId": "co-7g10",
+    "body": "Could you confirm that the material declaration for the enclosure resin is complete?",
+    "createdAt": "2026-12-06T10:07:07.667Z"
+  },
+  {
+    "id": "69",
+    "conversationId": "6",
+    "senderCompanyId": "company-guest",
+    "body": "Yes, we approved it in the data request. The lot number matches the shipment record.",
+    "createdAt": "2026-12-06T22:07:07.667Z"
+  },
+  {
+    "id": "75",
+    "conversationId": "6",
+    "senderCompanyId": "co-7g10",
+    "body": "Thank you. We will use that lot reference for the next document package.",
+    "createdAt": "2026-12-07T01:07:07.667Z"
+  },
+  {
+    "id": "5",
+    "conversationId": "3",
+    "senderCompanyId": "company-guest",
+    "body": "Could you send the origin certificate for the PCB lot?",
+    "createdAt": "2026-12-03T07:07:07.667Z"
+  },
+  {
+    "id": "6",
+    "conversationId": "3",
+    "senderCompanyId": "co-7g04",
+    "body": "Uploaded it to the data request. We will close this thread now.",
+    "createdAt": "2026-12-04T03:07:07.667Z"
+  },
+  {
+    "id": "3",
+    "conversationId": "2",
+    "senderCompanyId": "company-guest",
+    "body": "Will the wire harness test results be ready for the next request?",
+    "createdAt": "2026-10-29T07:07:07.667Z"
+  },
+  {
+    "id": "4",
+    "conversationId": "2",
+    "senderCompanyId": "co-7g15",
+    "body": "We are leaving this program, so we will end the connection for now.",
+    "createdAt": "2026-11-02T07:07:07.667Z"
+  }
+]

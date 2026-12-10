@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Atlas of Supply Chains"><defs><radialGradient id="pl" cx="34%" cy="26%" r="85%"><stop offset="0" stop-color="#5b93f8"/><stop offset="1" stop-color="#0b50d0"/></radialGradient><radialGradient id="gl"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><clipPath id="f"><rect x="-20" y="0" width="40" height="20"/></clipPath><clipPath id="p"><circle r="10.5"/></clipPath></defs>
+  <rect width="32" height="32" rx="7" fill="#06215e"/>
+  <g transform="translate(16 16) rotate(-20)"><ellipse rx="14.2" ry="4.3" fill="none" stroke="#86aff9" stroke-width="1.9"/></g>
+  <circle cx="16" cy="16" r="10.5" fill="url(#pl)"/>
+  <g transform="translate(16 16) rotate(-20)" clip-path="url(#f)"><g clip-path="url(#p)"><ellipse rx="14.2" ry="4.3" fill="none" stroke="#0a3aa6" stroke-width="4.2"/></g><ellipse rx="14.2" ry="4.3" fill="none" stroke="#86aff9" stroke-width="1.9"/></g>
+  <g fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M12.5 8.5Q13 13 15.5 15.5" stroke="#a996ff"/><path d="M24.5 14.5Q20 13.5 15.5 15.5" stroke="#5cc8ff"/><path d="M12.5 24Q12.5 19 15.5 15.5" stroke="#5fd68e"/></g>
+  <circle cx="15.5" cy="15.5" r="4.8" fill="url(#gl)"/><circle cx="15.5" cy="15.5" r="2" fill="#fff"/>
+  <g fill="#0b3a9e" stroke-width="1.4"><circle cx="12.5" cy="8.5" r="1.9" stroke="#a996ff"/><circle cx="24.5" cy="14.5" r="1.9" stroke="#5cc8ff"/><circle cx="12.5" cy="24" r="1.9" stroke="#5fd68e"/></g>
+</svg>

@@ -1,0 +1,103 @@
+{
+  "title": "Dashboard",
+  "description": "See your supply chain at a glance.",
+  "updatedAt": "As of {{time}}",
+  "period": {
+    "label": "Period",
+    "6m": "Past 6 months",
+    "3m": "Past 3 months",
+    "1m": "Past month"
+  },
+  "kpi": {
+    "connected": "Connected companies",
+    "verified": "Verified companies",
+    "onboardingDone": "Approved data submissions",
+    "change": "vs. previous month:",
+    "changeLine": "{{delta}} vs. previous month",
+    "up": "up",
+    "down": "down",
+    "same": "No change",
+    "failed": "Could not load."
+  },
+  "status": {
+    "title": "Supply chain connections",
+    "total": "Total",
+    "empty": "No other companies yet.",
+    "indirect": "Indirect connections",
+    "legend": {
+      "CONNECTED": "Direct connections",
+      "REQUESTED": "Pending requests",
+      "REJECTED": "Declined requests"
+    }
+  },
+  "network": {
+    "title": "Supply Chain Map",
+    "open": "View supply chain map"
+  },
+  "progress": {
+    "title": "Data request status",
+    "tab": {
+      "sent": "Outgoing",
+      "received": "Incoming"
+    },
+    "empty": {
+      "sent": "No outgoing reference requests yet.",
+      "received": "No incoming reference requests yet."
+    },
+    "status": {
+      "DONE": "Completed",
+      "VERIFYING": "Under verification",
+      "MISMATCH": "Mismatch detected",
+      "MISSING": "Not submitted",
+      "APPROVED": "Approved",
+      "PENDING": "Pending",
+      "REJECTED": "Rejected"
+    },
+    "count": "{{count}}",
+    "link": {
+      "sent": "View all outgoing data requests",
+      "received": "View all incoming data requests"
+    },
+    "bar": "{{done}} of {{total}} items done",
+    "action": {
+      "sent": "Request data"
+    },
+    "hintEmpty": {
+      "sent": "Request data from a connected partner.",
+      "received": "Reference requests from partners appear here."
+    }
+  },
+  "partnerData": {
+    "title": "Data requests",
+    "requestedByMe": "Outgoing requests",
+    "requestedFromMe": "Incoming requests",
+    "progress": "{{done}} of {{total}} onboarded",
+    "state": {
+      "IN_PROGRESS": "In progress",
+      "ALL_DONE": "Pending approval",
+      "APPROVED": "Approved"
+    },
+    "more": "Show {{count}} more",
+    "open": "Open request",
+    "hint": {
+      "requestedByMe": "Manage requests to reference partner data.",
+      "requestedFromMe": "Manage requests to reference partner data."
+    },
+    "detail": "View details",
+    "approve": "Approve request",
+    "viewAll": "View all",
+    "emptySent": "No open data requests sent.",
+    "emptyReceived": "No open data requests received.",
+    "moreItems_one": "+{{count}} more",
+    "moreItems_other": "+{{count}} more",
+    "role": {
+      "owner": "Data owner",
+      "requester": "Requesting company"
+    },
+    "doneCount_one": "{{done}} of {{count}} link added",
+    "doneCount_other": "{{done}} of {{count}} links added",
+    "doneCountSent_one": "{{done}} of {{count}} link submitted",
+    "doneCountSent_other": "{{done}} of {{count}} links submitted"
+  },
+  "viewAll": "View all"
+}

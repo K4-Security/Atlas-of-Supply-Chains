@@ -1,0 +1,19 @@
+{
+  "label": "Main menu",
+  "dashboard": "Dashboard",
+  "identify": "Find Companies",
+  "connect": "Connect with companies",
+  "network": "Supply Chain Map",
+  "onboarding": "Connect data",
+  "profile": "Profile",
+  "issuance": "Identifier Issuance",
+  "support": "Support",
+  "faq": "FAQ",
+  "action": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "collapse": "Collapse menu",
+    "expand": "Expand menu"
+  },
+  "home": "Atlas of Supply Chains home"
+}
