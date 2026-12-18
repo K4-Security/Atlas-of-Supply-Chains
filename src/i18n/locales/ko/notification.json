@@ -1,0 +1,124 @@
+{
+  "title": "알림",
+  "menuLabel": "알림 (읽지 않은 알림 {count}개)",
+  "empty": "알림이 없습니다.",
+  "error": {},
+  "unread": "읽지 않음",
+  "read": "읽음",
+  "unreadCount": "읽지 않은 알림 {count}개",
+  "markAllRead": "모두 읽음으로 표시",
+  "markRead": "읽음으로 표시: {title}",
+  "markReadShort": "읽음으로 표시",
+  "readError": "읽음으로 표시하지 못했습니다.",
+  "viewAll": "전체 보기",
+  "moreError": "알림을 더 불러오지 못했습니다.",
+  "more": "{count}개 더 보기",
+  "type": {
+    "connection": "기업 연결",
+    "identity": "식별자 검증",
+    "data": "파트너 데이터",
+    "extension": "기한 연장",
+    "notice": "안내"
+  },
+  "category": {
+    "CONNECTION_REQUEST": "연결 요청",
+    "CONNECTION_ACCEPTED": "연결 수락",
+    "CONNECTION_NEEDS_INFO": "추가 정보 필요",
+    "CONNECTION_REJECTED": "연결 거절",
+    "IDENTIFIER_VERIFIED": "검증 완료",
+    "IDENTIFIER_FAILED": "검증 실패",
+    "DATA_REQUEST": "데이터 요청",
+    "DATA_VERIFIED": "검증됨",
+    "DATA_MISMATCH": "불일치 발견",
+    "ONBOARDING_APPROVED": "데이터 요청 승인",
+    "OTHER": "공지",
+    "IDENTIFIER_REQUEST": "식별자 검증 요청",
+    "CONNECTION_ENDED": "연결 해제",
+    "EXTENSION_REQUEST": "기한 연장 요청",
+    "EXTENSION_APPROVED": "기한 연장 승인",
+    "EXTENSION_REJECTED": "기한 연장 거절",
+    "DATA_SUBMITTED": "데이터 링크 제출",
+    "IDENTITY": "식별자 검증 안내",
+    "DATA_RETURNED": "제출 데이터 수정 요청",
+    "CONNECTION_REQUEST_ENDED": "요청 취소"
+  },
+  "message": {
+    "IDENTIFIER_RESULT": {
+      "VERIFIED": "식별자 검증이 완료되었습니다.",
+      "FAILED": "일부 식별자의 검증에 실패했습니다."
+    },
+    "INVITED_SUPPLIER_IDENTIFIER_RESULT": {
+      "VERIFIED": "초대한 기업 {company}의 식별자 검증을 마쳤습니다.",
+      "FAILED": "초대한 기업 {company}의 검증에 실패했습니다."
+    },
+    "CONNECTION_REQUEST_RECEIVED": {
+      "DEFAULT": "{company}에서 연결을 요청했습니다."
+    },
+    "CONNECTION_RESULT": {
+      "INVITE_CONNECTED": "초대 링크를 통해 연결을 완료했습니다. 연결된 기업: {company}",
+      "CONNECTED": "{company}에서 연결 요청을 수락했습니다.",
+      "NEEDS_INFO": "{company}에서 연결 요청과 관련해 추가 정보를 요청했습니다.",
+      "REJECTED": "{company}에서 연결 요청을 거절했습니다."
+    },
+    "DATA_REQUEST_RECEIVED": {
+      "DEFAULT": "{company}에서 데이터 참조 권한을 요청했습니다."
+    },
+    "VERIFICATION_RESULT": {
+      "VERIFIED": "{company}의 데이터 검증을 마쳤습니다.",
+      "VERIFIED_ITEM": "{company}의 ‘{item}’ 항목 검증을 마쳤습니다.",
+      "MISMATCH": "{company}의 데이터가 검증 기준과 일치하지 않습니다.",
+      "MISMATCH_ITEM": "{company}의 제출 항목 ‘{item}’에 일치하지 않는 정보가 있습니다.",
+      "APPROVED": "{company}에서 데이터 참조 요청을 승인했습니다."
+    },
+    "fallback": "새 알림이 있습니다.",
+    "CONNECTION_ENDED": {
+      "DISCONNECTED": "연결이 해제되었습니다. 대상 기업: {company}",
+      "CANCELLED": "{company}의 탈퇴로 연결이 해제되었습니다.",
+      "REQUEST_CANCELLED": "{company}의 탈퇴로 연결 요청이 취소되었습니다.",
+      "REQUEST_WITHDRAWN": "{company}에서 연결 요청을 취소했습니다."
+    },
+    "EXTENSION_REQUESTED": {
+      "DEFAULT": "{company}에서 제출 기한을 {date}까지 연장해 달라고 요청했습니다."
+    },
+    "EXTENSION_RESULT": {
+      "APPROVED": "{company}에서 기한 연장을 승인했습니다.",
+      "REJECTED": "{company}에서 기한 연장을 거절했습니다."
+    },
+    "DATA_SUBMITTED": {
+      "DEFAULT": "{company}에서 요청한 데이터의 링크를 제출했습니다."
+    },
+    "DATA_ITEMS_ADDED": {
+      "DEFAULT": "{company}에서 데이터 요청에 항목을 추가했습니다."
+    },
+    "IDENTITY_EXPIRING": {
+      "LEI_SOON": "LEI 갱신 기한이 다가오고 있습니다. ‘식별자 검증’에서 LEI 상태를 확인하세요.",
+      "LEI_EXPIRED": "LEI가 만료되었습니다. 데이터를 다시 참조하려면 검증하세요.",
+      "DID_SOON": "DID가 곧 만료됩니다. ‘식별자 검증’에서 다시 검증하세요.",
+      "DID_EXPIRED": "DID가 만료되었습니다. 데이터를 다시 참조하려면 검증하세요.",
+      "GLN_SOON": "GLN이 곧 만료됩니다. ‘식별자 검증’에서 다시 검증하세요.",
+      "GLN_EXPIRED": "GLN이 만료되었습니다. 데이터를 다시 참조하려면 검증하세요."
+    },
+    "IDENTITY_RENEW_REQUIRED": {
+      "DEFAULT": "{company}의 요청을 수락하려면 식별자를 검증하세요."
+    },
+    "IDENTIFIER_RECHECK_NOTICE": {
+      "EXPIRED": "{company}에서 재검증을 요청했습니다. ‘식별자 검증’에서 만료된 식별자를 다시 검증하세요.",
+      "FAILED": "{company}에서 재검증을 요청했습니다. ‘식별자 검증’에서 검증에 실패한 항목을 수정하세요."
+    },
+    "DATA_REQUEST_CANCELLED": {
+      "DEFAULT": "{company}에서 데이터 요청을 취소했습니다."
+    },
+    "DATA_REQUEST_UPDATED": {
+      "DEFAULT": "{company}에서 데이터 요청의 기한이나 메시지를 변경했습니다."
+    },
+    "DATA_RETURNED": {
+      "DEFAULT": "{company}에서 제출한 데이터의 수정을 요청했습니다."
+    }
+  },
+  "todo": "조치 필요",
+  "emptyBy": {
+    "all": "알림이 없습니다."
+  },
+  "emptyHint": "새로운 연결 요청과 데이터 요청 소식을 여기에서 확인할 수 있습니다.",
+  "menuLabelFailed": "알림을 불러오지 못했습니다"
+}

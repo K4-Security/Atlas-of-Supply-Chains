@@ -35,5 +35,7 @@ export type NetworkNode = z.infer<typeof networkNodeSchema>;
 export const supplyNetworkSchema = z.object({
   me: z.object({ id: z.string(), name: z.string() }),
   nodes: z.array(networkNodeSchema),
+  /** Present only for a text search. `nodes` then also holds the Tier 1 parents that matches hang from. */
+  matchedIds: z.array(z.string()).optional(),
 });
 export type SupplyNetwork = z.infer<typeof supplyNetworkSchema>;

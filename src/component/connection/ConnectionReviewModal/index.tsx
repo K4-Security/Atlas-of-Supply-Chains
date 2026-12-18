@@ -1,12 +1,13 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
 import { Fragment, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
+import { useDemoMessage } from '@/hooks/demoMessage';
+import { runtimeKey } from '@/i18n/runtimeKey';
 
 import { CompanyName } from '@/component/company/CompanyName';
 import { IdentifierStatusChip } from '@/component/identifier/IdentifierStatusChip';
-import { useIdentityValid, useIdentifierVerified } from '@/component/identifier/IdentifierBanner';
+import { useIdentityValid, useIdentifierVerified } from '@/hooks/identifier';
 import { useCompanyDetailQuery } from '@/query/company';
 import { useConnectionQuery } from '@/query/connection';
 import { useFormatDate } from '@/shared/hooks/useFormatDate';
@@ -24,6 +25,7 @@ import { ReviseConnectionModal } from '../ConnectionRequestsPage/ReviseConnectio
 import { DisconnectButton } from '../DisconnectButton';
 import { WithdrawButton } from '../WithdrawButton';
 import { ConnectionDecisionModal } from './ConnectionDecisionModal';
+import { usePathname } from '@/i18n/navigation';
 
 export function ConnectionReviewHost() {
   const { connectionId, close } = useConnectionReviewStore();
@@ -56,9 +58,21 @@ export function ConnectionReviewHost() {
           }}
         />
       )}
-      {followUp?.mode === 'revise' && <ReviseConnectionModal key={followUp.row.id} revision={followUp.row} onClose={() => setFollowUp(null)} />}
-      <ConnectionRequestModal company={followUp?.mode === 'again' ? followUp.row.company : null} onClose={() => setFollowUp(null)} />
-      {decision && <ConnectionDecisionModal key={`${decision.row.id}-${decision.mode}`} row={decision.row} mode={decision.mode} onClose={() => setDecision(null)} />}
+      {followUp?.mode === 'revise' && (
+        <ReviseConnectionModal key={followUp.row.id} revision={followUp.row} onClose={() => setFollowUp(null)} />
+      )}
+      <ConnectionRequestModal
+        company={followUp?.mode === 'again' ? followUp.row.company : null}
+        onClose={() => setFollowUp(null)}
+      />
+      {decision && (
+        <ConnectionDecisionModal
+          key={`${decision.row.id}-${decision.mode}`}
+          row={decision.row}
+          mode={decision.mode}
+          onClose={() => setDecision(null)}
+        />
+      )}
     </>
   );
 }
@@ -71,7 +85,10 @@ type ReviewModalProps = {
 };
 
 function ConnectionReviewModal({ connectionId, onClose, onDecide, onFollowUp }: ReviewModalProps) {
-  const { t } = useTranslation(['connection', 'company', 'identifier', 'common']);
+  const demoMessage = useDemoMessage();
+  const t = useTranslations('connection');
+  const tCompany = useTranslations('company');
+  const tCommon = useTranslations('common');
   const formatDate = useFormatDate();
   const identifierVerified = useIdentifierVerified();
   const query = useConnectionQuery(connectionId);
@@ -90,7 +107,9 @@ function ConnectionReviewModal({ connectionId, onClose, onDecide, onFollowUp }: 
         : row.company.validity !== 'VALID'
           ? t('error.PARTNER_IDENTITY_EXPIRED')
           : null);
-  const type = row?.type ? `${t(`type.${row.type}`)}${row.type === 'OTHER' && row.otherType ? ` · ${row.otherType}` : ''}` : null;
+  const type = row?.type
+    ? `${t(`type.${row.type}`)}${row.type === 'OTHER' && row.otherType ? ` · ${row.otherType}` : ''}`
+    : null;
   const withdrawable = row?.direction === 'SENT' && row.status === 'REQUESTED';
   const sentFollowUp = row?.direction === 'SENT' && (row.canRevise || row.canRequestAgain);
 
@@ -99,13 +118,22 @@ function ConnectionReviewModal({ connectionId, onClose, onDecide, onFollowUp }: 
       open
       onClose={onClose}
       size="wide"
-      title={row ? t(row.direction === 'RECEIVED' ? 'review.titleReceived' : 'review.titleSent', { company: row.company.name }) : t('review.title')}
-      closeLabel={t('action.close', { ns: 'common' })}
+      title={
+        row
+          ? t(row.direction === 'RECEIVED' ? 'review.titleReceived' : 'review.titleSent', { company: row.company.name })
+          : t('review.title')
+      }
+      closeLabel={tCommon('action.close')}
       footer={
         row &&
         (pending ? (
           <>
-            <Button variant="tertiary" className="u-danger" disabledReason={identifierReason} onClick={() => onDecide(row, 'reject')}>
+            <Button
+              variant="tertiary"
+              className="u-danger"
+              disabledReason={identifierReason}
+              onClick={() => onDecide(row, 'reject')}
+            >
               {t('action.reject')}
             </Button>
             <Button disabledReason={acceptReason} onClick={() => onDecide(row, 'accept')}>
@@ -135,53 +163,57 @@ function ConnectionReviewModal({ connectionId, onClose, onDecide, onFollowUp }: 
         ns="connection"
         errorActions={
           <Button variant="secondary" onClick={onClose}>
-            {t('action.close', { ns: 'common' })}
+            {tCommon('action.close')}
           </Button>
         }
       >
         {(row) => (
-        <div className="u-stack u-text">
-          <section className="u-stack-sm" aria-labelledby="review-company">
-            <h3 id="review-company" className="u-heading">
-              {t(row.direction === 'RECEIVED' ? 'review.company' : 'review.companySent')}
-            </h3>
-            <dl className="u-fields u-fields-wide">
-              <dt>{t('registration.field.name', { ns: 'company' })}</dt>
-              <dd>
-                <CompanyName name={row.company.name} identifierStatus={row.company.identifierStatus} validity={row.company.validity} />
-              </dd>
-              {(['did', 'lei', 'gln'] as const).map((k) => (
-                <Fragment key={k}>
-                  <dt>{t(`search.identifier.${k}`, { ns: 'company' })}</dt>
-                  <dd className="u-break">{(k === 'did' ? row.company.did : company?.[k]) ?? '—'}</dd>
-                </Fragment>
-              ))}
-              <dt>{t('review.identifier')}</dt>
-              <dd>
-                <IdentifierStatusChip status={row.company.identifierStatus} validity={row.company.validity} />
-              </dd>
-            </dl>
-          </section>
+          <div className="u-stack u-text">
+            <section className="u-stack-sm" aria-labelledby="review-company">
+              <h3 id="review-company" className="u-heading">
+                {t(row.direction === 'RECEIVED' ? 'review.company' : 'review.companySent')}
+              </h3>
+              <dl className="u-fields u-fields-wide">
+                <dt>{tCompany('registration.field.name')}</dt>
+                <dd>
+                  <CompanyName
+                    name={row.company.name}
+                    identifierStatus={row.company.identifierStatus}
+                    validity={row.company.validity}
+                  />
+                </dd>
+                {(['did', 'lei', 'gln'] as const).map((k) => (
+                  <Fragment key={k}>
+                    <dt>{tCompany(`search.identifier.${k}`)}</dt>
+                    <dd className="u-break">{(k === 'did' ? row.company.did : company?.[k]) ?? '—'}</dd>
+                  </Fragment>
+                ))}
+                <dt>{t('review.identifier')}</dt>
+                <dd>
+                  <IdentifierStatusChip status={row.company.identifierStatus} validity={row.company.validity} />
+                </dd>
+              </dl>
+            </section>
 
-          <section className="u-stack-sm" aria-labelledby="review-request">
-            <h3 id="review-request" className="u-heading">
-              {t('detail.title')}
-            </h3>
-            <dl className="u-fields u-fields-wide">
-              <dt>{t('detail.type')}</dt>
-              <dd>{type ?? '—'}</dd>
-              <dt>{t('detail.date')}</dt>
-              <dd>{formatDate(row.createdAt, true)}</dd>
-              <dt>{t('detail.message')}</dt>
-              <dd className="u-pre">{row.message ?? t('detail.noMessage')}</dd>
-              <dt>{t('review.status')}</dt>
-              <dd>
-                <StatusCell row={row} />
-              </dd>
-              <ResultFields row={row} />
-            </dl>
-          </section>
-        </div>
+            <section className="u-stack-sm" aria-labelledby="review-request">
+              <h3 id="review-request" className="u-heading">
+                {t('detail.title')}
+              </h3>
+              <dl className="u-fields u-fields-wide">
+                <dt>{t('detail.type')}</dt>
+                <dd>{type ?? '—'}</dd>
+                <dt>{t('detail.date')}</dt>
+                <dd>{formatDate(row.createdAt, true)}</dd>
+                <dt>{t('detail.message')}</dt>
+                <dd className="u-pre">{demoMessage(row.message) ?? t('detail.noMessage')}</dd>
+                <dt>{t('review.status')}</dt>
+                <dd>
+                  <StatusCell row={row} />
+                </dd>
+                <ResultFields row={row} />
+              </dl>
+            </section>
+          </div>
         )}
       </QueryState>
     </Modal>
@@ -189,13 +221,19 @@ function ConnectionReviewModal({ connectionId, onClose, onDecide, onFollowUp }: 
 }
 
 function ResultFields({ row }: { row: ConnectionRow }) {
-  const { t } = useTranslation('connection');
+  const demoMessage = useDemoMessage();
+  const t = useTranslations('connection');
+  const tCommon = useTranslations('common');
   const formatDate = useFormatDate();
   if (row.disconnected) {
     return (
       <>
         <dt>{t('review.disconnectedAt')}</dt>
-        <dd>{t(row.disconnected.byUs ? 'disconnect.byUs' : 'disconnect.byThem', { date: formatDate(row.disconnected.at, true) })}</dd>
+        <dd>
+          {t(row.disconnected.byUs ? 'disconnect.byUs' : 'disconnect.byThem', {
+            date: formatDate(row.disconnected.at, true),
+          })}
+        </dd>
       </>
     );
   }
@@ -216,13 +254,17 @@ function ResultFields({ row }: { row: ConnectionRow }) {
         <>
           <dt>{t('result.reasonTitle')}</dt>
           <dd>
-            <StatusChip tone={row.decision.kind === 'NEEDS_INFO' ? 'caution' : 'danger'}>{t(`result.kind.${row.decision.kind}`)}</StatusChip>{' '}
-            {t(`rejectReason.${row.decision.reason}`, { defaultValue: t('common:action.reasonUnavailable') })}
+            <StatusChip tone={row.decision.kind === 'NEEDS_INFO' ? 'caution' : 'danger'}>
+              {t(`result.kind.${row.decision.kind}`)}
+            </StatusChip>{' '}
+            {t.has(runtimeKey(`rejectReason.${row.decision.reason}`))
+              ? t(runtimeKey(`rejectReason.${row.decision.reason}`))
+              : tCommon('action.reasonUnavailable')}
           </dd>
           {row.decision.message && (
             <>
               <dt>{t('review.rejectMessage')}</dt>
-              <dd className="u-pre">{row.decision.message}</dd>
+              <dd className="u-pre">{demoMessage(row.decision.message)}</dd>
             </>
           )}
         </>

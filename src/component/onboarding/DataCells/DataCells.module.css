@@ -17,9 +17,15 @@
   height: 100%;
 }
 
-.fill[data-status='DONE'] { background: var(--color-success); }
-.fill[data-status='VERIFYING'] { background: var(--color-primary); }
-.fill[data-status='MISMATCH'] { background: var(--color-danger); }
+.fill[data-status='DONE'] {
+  background: var(--color-success);
+}
+.fill[data-status='VERIFYING'] {
+  background: var(--color-primary);
+}
+.fill[data-status='MISMATCH'] {
+  background: var(--color-danger);
+}
 
 .caption {
   display: flex;

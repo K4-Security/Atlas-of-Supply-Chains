@@ -10,4 +10,5 @@ export const markNotificationRead = (id: string) =>
   apiRequest(`/notifications/${encodeURIComponent(id)}/read`, { method: 'POST', schema: z.null() });
 
 /** Marks all notifications read and returns the number updated. */
-export const markAllNotificationsRead = () => apiRequest('/notifications/read-all', { method: 'POST', schema: z.object({ updated: z.number() }) });
+export const markAllNotificationsRead = () =>
+  apiRequest('/notifications/read-all', { method: 'POST', schema: z.object({ updated: z.number() }) });

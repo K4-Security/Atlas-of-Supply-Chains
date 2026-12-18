@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { useWithdrawConnectionMutation } from '@/query/connection';
 import { Button } from '@/shared/ui/Button';
@@ -10,8 +10,17 @@ import { ConfirmModal } from '@/shared/ui/Modal/ConfirmModal';
 import { blocksSubmit } from '@/shared/lib/errorCause';
 import { useToastStore } from '@/shared/ui/Toast';
 
-export function WithdrawButton({ connectionId, companyName, onDone }: { connectionId: string; companyName: string; onDone: () => void }) {
-  const { t } = useTranslation(['connection', 'common']);
+export function WithdrawButton({
+  connectionId,
+  companyName,
+  onDone,
+}: {
+  connectionId: string;
+  companyName: string;
+  onDone: () => void;
+}) {
+  const t = useTranslations('connection');
+  const tCommon = useTranslations('common');
   const [open, setOpen] = useState(false);
   const withdraw = useWithdrawConnectionMutation();
   const showToast = useToastStore((s) => s.show);
@@ -39,9 +48,9 @@ export function WithdrawButton({ connectionId, companyName, onDone }: { connecti
         tone="danger"
         title={t('withdraw.title', { company: companyName })}
         confirmLabel={t('withdraw.action')}
-        cancelLabel={t('action.close', { ns: 'common' })}
+        cancelLabel={tCommon('action.close')}
         busy={withdraw.isPending}
-        busyLabel={t('state.submitting', { ns: 'common' })}
+        busyLabel={tCommon('state.submitting')}
         confirmDisabled={blocksSubmit(withdraw.error)}
       >
         <p>{t('withdraw.body')}</p>

@@ -1,7 +1,6 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { ROUTES } from '@/shared/config';
 import { linkTargetPath } from '@/shared/config/linkTarget';
@@ -17,19 +16,24 @@ import { Skeleton } from '@/shared/ui/Skeleton';
 import { StateView } from '@/shared/ui/StateView';
 import { Table } from '@/shared/ui/Table';
 import { CompanyName } from '@/component/company/CompanyName';
-import { IdentifierCell, RelationCell, useRequestReason } from '@/component/company/CompanySearchPage/CompanyCells';
+import { IdentifierCell, RelationCell } from '@/component/company/CompanySearchPage/CompanyCells';
+import { useRequestReason } from '@/hooks/company';
 import { useCompanyDetailStore } from '@/store/companyStore';
 import { useDataRequestModalStore } from '@/store/onboardingStore';
 
 import { SEARCH_IDENTIFIER_FILTERS } from '@/constants/company';
 import type { SearchCompany } from '@/schema/company';
+import { guideTarget } from '@/lib/guide/target';
+import { useRouter } from '@/i18n/navigation';
 
 // The same verification and supply filters as Find Companies; the partner scope already fixes the connection status.
 const FILTER_KEYS = ['identifier', 'supply'] as const;
 
 /** Companies connected with yours. Uses the company search API with scope=partners, the list Find Companies used for its partner view. */
 export function ConnectedPanel() {
-  const { t } = useTranslation(['connection', 'company', 'onboarding', 'common']);
+  const t = useTranslations('connection');
+  const tCompany = useTranslations('company');
+  const tOnboarding = useTranslations('onboarding');
   const list = useListState({ filterKeys: FILTER_KEYS });
   const query = useCompanySearchPageQuery(`${list.query}&field=ALL&scope=partners`);
   const showDetail = useCompanyDetailStore((s) => s.show);
@@ -40,13 +44,16 @@ export function ConnectedPanel() {
     [
       {
         key: 'identifier',
-        label: t('search.filter.identifier', { ns: 'company' }),
-        options: SEARCH_IDENTIFIER_FILTERS.map((k) => ({ value: k, label: t(`identifyStatus.${k}`, { ns: 'company' }) })),
+        label: tCompany('search.filter.identifier'),
+        options: SEARCH_IDENTIFIER_FILTERS.map((k) => ({ value: k, label: tCompany(`identifyStatus.${k}`) })),
       },
       {
         key: 'supply',
-        label: t('search.filter.supply', { ns: 'company' }),
-        options: (['SUPPLIER', 'CUSTOMER', 'INVITE'] as const).map((d) => ({ value: d, label: t(`search.filter.supplyOption.${d}`, { ns: 'company' }) })),
+        label: tCompany('search.filter.supply'),
+        options: (['SUPPLIER', 'CUSTOMER', 'INVITE'] as const).map((d) => ({
+          value: d,
+          label: tCompany(`search.filter.supplyOption.${d}`),
+        })),
       },
     ],
     {},
@@ -84,11 +91,22 @@ export function ConnectedPanel() {
                 {
                   key: 'company',
                   truncate: true,
-                  header: t('search.col.company', { ns: 'company' }),
-                  cell: (r) => <CompanyName name={r.name} identifierStatus={r.identifierStatus} validity={r.validity} />,
+                  header: tCompany('search.col.company'),
+                  cell: (r) => (
+                    <CompanyName name={r.name} identifierStatus={r.identifierStatus} validity={r.validity} />
+                  ),
                 },
-                { key: 'identifier', header: t('search.col.identifier', { ns: 'company' }), cell: (r) => <IdentifierCell row={r} /> },
-                { key: 'relation', header: t('search.col.relation', { ns: 'company' }), cell: (r) => <RelationCell row={r} />, priority: 'low' },
+                {
+                  key: 'identifier',
+                  header: tCompany('search.col.identifier'),
+                  cell: (r) => <IdentifierCell row={r} />,
+                },
+                {
+                  key: 'relation',
+                  header: tCompany('search.col.relation'),
+                  cell: (r) => <RelationCell row={r} />,
+                  priority: 'low',
+                },
                 {
                   key: 'action',
                   header: t('sent.col.action'),
@@ -98,13 +116,19 @@ export function ConnectedPanel() {
                       <Button
                         size="small"
                         disabledReason={requestReason(r)}
-                        aria-label={`${r.name} ${t('verification.newRequest', { ns: 'onboarding' })}`}
+                        {...guideTarget('request-data')}
+                        aria-label={`${r.name} ${tOnboarding('verification.newRequest')}`}
                         onClick={() => openRequest({ partnerId: r.id, onSent: showSent })}
                       >
-                        {t('verification.newRequest', { ns: 'onboarding' })}
+                        {tOnboarding('verification.newRequest')}
                       </Button>
-                      <Button size="small" variant="secondary" aria-label={t('search.viewDetailOf', { ns: 'company', name: r.name })} onClick={() => showDetail(r.id, { dataRequest: false })}>
-                        {t('search.viewDetail', { ns: 'company' })}
+                      <Button
+                        size="small"
+                        variant="secondary"
+                        aria-label={tCompany('search.viewDetailOf', { name: r.name })}
+                        onClick={() => showDetail(r.id, { dataRequest: false })}
+                      >
+                        {tCompany('search.viewDetail')}
                       </Button>
                     </span>
                   ),

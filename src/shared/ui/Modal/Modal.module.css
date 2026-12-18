@@ -66,6 +66,12 @@
   margin-inline-end: auto;
 }
 
+/* A short note about the action sits before the buttons, on its own line when it does not fit. */
+.footer > p {
+  align-self: center;
+  margin-inline-end: auto;
+}
+
 .head {
   display: flex;
   flex: none;
@@ -114,5 +120,21 @@
 
   .panel {
     padding: var(--space-8);
+  }
+
+  /* A side panel on the right, full height, for help that sits beside the page. */
+  .dialog[data-size='drawer'] {
+    width: min(420px, 100%);
+    max-width: 420px;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0 0 0 auto;
+    border-radius: 0;
+  }
+
+  .dialog[data-size='drawer'] .panel {
+    height: 100%;
+    max-block-size: 100dvh;
+    padding: var(--space-6);
   }
 }

@@ -1,7 +1,8 @@
 import type { ButtonHTMLAttributes } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
-import { FilterIcon } from '../icons';
+import { Button } from '.';
+import { Icon } from '../Icon';
 import styles from './Button.module.css';
 
 type FilterButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'type'> & {
@@ -10,29 +11,31 @@ type FilterButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children
 };
 
 export function FilterButton({ count = 0, disabled = true, showLabel = false, className, ...rest }: FilterButtonProps) {
-  const { t } = useTranslation('common');
+  const t = useTranslations('common');
   const label = count > 0 ? t('filter.labelWithCount', { count }) : t('action.filter');
   if (showLabel) {
     return (
-      <button
+      <Button
+        variant="tertiary"
         type="button"
-        className={[styles.button, styles.tertiary, styles.filterLabel, className].filter(Boolean).join(' ')}
+        className={[styles.filterLabel, className].filter(Boolean).join(' ')}
         aria-label={label}
         disabled={disabled}
         {...rest}
       >
-        <FilterIcon aria-hidden="true" />
+        <Icon name="filter" />
         <span>{t('action.filter')}</span>
         {count > 0 && (
           <span className={styles.badgeInline} aria-hidden="true">
             {count}
           </span>
         )}
-      </button>
+      </Button>
     );
   }
   return (
-    <button
+    <Button
+      variant="unstyled"
       type="button"
       className={[styles.iconButton, className].filter(Boolean).join(' ')}
       aria-label={label}
@@ -40,12 +43,12 @@ export function FilterButton({ count = 0, disabled = true, showLabel = false, cl
       disabled={disabled}
       {...rest}
     >
-      <FilterIcon aria-hidden="true" />
+      <Icon name="filter" />
       {count > 0 && (
         <span className={styles.badge} aria-hidden="true">
           {count}
         </span>
       )}
-    </button>
+    </Button>
   );
 }

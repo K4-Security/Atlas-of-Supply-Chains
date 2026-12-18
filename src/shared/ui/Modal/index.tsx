@@ -2,9 +2,10 @@
 
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
-import { CloseIcon } from '../icons';
+import { Button } from '../Button';
+import { Icon } from '../Icon';
 import { ScrollFade } from '../ScrollFade';
 import styles from './Modal.module.css';
 
@@ -18,22 +19,23 @@ type ModalProps = {
   dismissible?: boolean;
   busy?: boolean;
   onAsk?: () => void;
-  size?: 'default' | 'wide' | 'large';
+  size?: 'default' | 'wide' | 'large' | 'drawer';
 };
 
-/**
- * Renders a controlled dialog with optional confirmation on close.
- *
- * @example Open a dialog from a parent component
- *
- * ```tsx
- * <Modal open={open} onClose={() => setOpen(false)} title="Details">
- *   <p>Company details</p>
- * </Modal>
- * ```
- */
-export function Modal({ open, onClose, title, children, footer, closeLabel, dismissible = true, busy = false, onAsk, size = 'default' }: ModalProps) {
-  const { t } = useTranslation('common');
+/** A busy dialog can block dismissal while an action is pending. */
+export function Modal({
+  open,
+  onClose,
+  title,
+  children,
+  footer,
+  closeLabel,
+  dismissible = true,
+  busy = false,
+  onAsk,
+  size = 'default',
+}: ModalProps) {
+  const t = useTranslations('common');
   const ref = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const dismissLabel = closeLabel ?? t('action.close');
@@ -89,13 +91,23 @@ export function Modal({ open, onClose, title, children, footer, closeLabel, dism
           <h2 ref={heading} id={titleId} tabIndex={-1} className={styles.title}>
             {title}
           </h2>
-          <button type="button" className={styles.x} aria-label={dismissLabel} title={dismissLabel} disabled={!canDismiss} onClick={askToClose}>
-            <CloseIcon aria-hidden="true" />
-          </button>
+          <Button
+            variant="unstyled"
+            type="button"
+            className={styles.x}
+            aria-label={dismissLabel}
+            title={dismissLabel}
+            disabled={!canDismiss}
+            onClick={askToClose}
+          >
+            <Icon name="close" />
+          </Button>
         </div>
         <ScrollFade>
           <div className={styles.scroll}>
-            <fieldset className={styles.body} disabled={busy} aria-busy={busy || undefined}>{children}</fieldset>
+            <fieldset className={styles.body} disabled={busy} aria-busy={busy || undefined}>
+              {children}
+            </fieldset>
           </div>
         </ScrollFade>
         {footer && <div className={styles.footer}>{footer}</div>}

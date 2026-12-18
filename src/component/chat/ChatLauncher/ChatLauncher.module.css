@@ -1,10 +1,8 @@
 /* Fixed at the bottom right, clear of the safe area. White on --color-primary is 4.6:1. */
 .launcher {
   position: fixed;
-  inset: auto
-    max(var(--chat-launcher-offset), env(safe-area-inset-right))
-    max(var(--chat-launcher-offset), env(safe-area-inset-bottom))
-    auto;
+  inset: auto max(var(--chat-launcher-offset), env(safe-area-inset-right))
+    max(var(--chat-launcher-offset), env(safe-area-inset-bottom)) auto;
   z-index: var(--z-launcher);
   display: inline-grid;
   place-items: center;
@@ -14,7 +12,9 @@
   background: var(--color-primary);
   color: var(--color-bg);
   box-shadow: var(--shadow-launcher);
-  transition: transform 160ms ease-out, background-color 160ms ease-out;
+  transition:
+    transform 160ms ease-out,
+    background-color 160ms ease-out;
 }
 
 .launcher:hover {
@@ -26,7 +26,9 @@
 .launcher:focus-visible {
   outline: 2px solid var(--color-focus-inner);
   outline-offset: 0;
-  box-shadow: 0 0 0 4px var(--color-focus), var(--shadow-launcher);
+  box-shadow:
+    0 0 0 4px var(--color-focus),
+    var(--shadow-launcher);
 }
 
 /* Below laptop width the open dock is a full sheet with its own close button, so the launcher steps aside. */

@@ -1,3 +1,4 @@
+import { adminHandlers } from './admin';
 import { authHandlers } from './auth';
 import { businessNumberHandlers } from './businessNumber';
 import { chatHandlers } from './chat';
@@ -11,4 +12,17 @@ import { networkHandlers } from './network';
 import { notificationHandlers } from './notification';
 
 /** Server-side MSW routes registered by the Next.js catch-all API handler. */
-export const handlers = [...healthHandlers, ...authHandlers, ...inviteHandlers, ...businessNumberHandlers, ...companyHandlers, ...identifierHandlers, ...notificationHandlers, ...networkHandlers, ...connectionHandlers, ...dataRequestHandlers, ...chatHandlers];
+export const handlers = [
+  ...healthHandlers,
+  ...authHandlers,
+  ...adminHandlers,
+  ...inviteHandlers,
+  ...businessNumberHandlers,
+  ...companyHandlers,
+  ...identifierHandlers,
+  ...notificationHandlers,
+  ...networkHandlers,
+  ...connectionHandlers,
+  ...dataRequestHandlers,
+  ...chatHandlers,
+];

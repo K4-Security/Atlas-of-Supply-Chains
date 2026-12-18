@@ -24,7 +24,10 @@ export function ScrollFade({ children, className, surface = 'default' }: ScrollF
       root.toggleAttribute('data-scroll-fade-visible', viewport.clientHeight > 0 && remaining > 1);
       // Keep the fade off native scrollbars, including left-side scrollbars.
       root.style.setProperty('--scroll-fade-left', `${viewport.clientLeft}px`);
-      root.style.setProperty('--scroll-fade-right', `${viewport.offsetWidth - viewport.clientWidth - viewport.clientLeft}px`);
+      root.style.setProperty(
+        '--scroll-fade-right',
+        `${viewport.offsetWidth - viewport.clientWidth - viewport.clientLeft}px`,
+      );
     };
 
     const resize = new ResizeObserver(update);

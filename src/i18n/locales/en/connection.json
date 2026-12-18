@@ -36,9 +36,9 @@
       "status": "Connection status",
       "decision": "Actions"
     },
-    "acceptTitle": "Accept {{company}}'s connection request?",
+    "acceptTitle": "Accept {company}'s connection request?",
     "acceptBody": "The companies will be connected and the requester will receive a notification.",
-    "rejectTitle": "Reject {{company}}'s connection request?",
+    "rejectTitle": "Reject {company}'s connection request?",
     "rejectKind": "Rejection type",
     "rejectOther": "Other reason",
     "rejectReason": "Reason",
@@ -48,8 +48,8 @@
       "done": "Reviewed"
     },
     "emptyPending": "No connection requests to handle.",
-    "accepted": "Accepted the request from {{company}}.",
-    "rejected": "Rejected the request from {{company}}."
+    "accepted": "Accepted the request from {company}.",
+    "rejected": "Rejected the request from {company}."
   },
   "type": {
     "SUPPLY_PARTNER": "Supply chain partnership",
@@ -65,9 +65,9 @@
     "noMessage": "No message"
   },
   "result": {
-    "changesRequested": "Changes requested · {{date}}",
-    "byUs": "By you · {{date}}",
-    "byThem": "By the other company · {{date}}",
+    "changesRequested": "Changes requested · {date}",
+    "byUs": "By you · {date}",
+    "byThem": "By the other company · {date}",
     "reasonTitle": "Reason",
     "kind": {
       "NEEDS_INFO": "Needs more info",
@@ -85,17 +85,18 @@
     "OTHER": "Other"
   },
   "request": {
-    "title": "Request a connection with {{company}}",
-    "sent": "Connection request sent to {{company}}."
+    "title": "Request a connection with {company}",
+    "hint": "You are connected once the company accepts your request.",
+    "sent": "Connection request sent to {company}."
   },
   "disconnect": {
     "action": "Disconnect",
-    "title": "Disconnect from {{company}}?",
+    "title": "Disconnect from {company}?",
     "body": "Open data requests are cancelled. Approved data is kept. The other company is notified.",
-    "done": "Disconnected from {{company}}.",
+    "done": "Disconnected from {company}.",
     "status": "Disconnected",
-    "byUs": "Disconnected by you · {{date}}",
-    "byThem": "Disconnected by the other company · {{date}}"
+    "byUs": "Disconnected by you · {date}",
+    "byThem": "Disconnected by the other company · {date}"
   },
   "verificationRequired": "Your company must complete identifier verification first.",
   "error": {
@@ -133,8 +134,8 @@
   "review": {
     "open": "View details",
     "title": "Connection request",
-    "titleReceived": "Connection request from {{company}}",
-    "titleSent": "Connection request to {{company}}",
+    "titleReceived": "Connection request from {company}",
+    "titleSent": "Connection request to {company}",
     "company": "Company",
     "identifier": "Verification status",
     "status": "Connection status",
@@ -165,9 +166,9 @@
   },
   "withdraw": {
     "action": "Cancel request",
-    "title": "Cancel the connection request to {{company}}?",
+    "title": "Cancel the connection request to {company}?",
     "body": "The other company is notified. You can request again later.",
-    "done": "Cancelled the connection request to {{company}}."
+    "done": "Cancelled the connection request to {company}."
   },
   "disclosure": {
     "label": "Supply chain disclosure",

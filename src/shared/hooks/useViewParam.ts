@@ -1,7 +1,8 @@
 'use client';
 
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useCallback } from 'react';
+import { usePathname, useRouter } from '@/i18n/navigation';
 
 /** Validates the URL's view against the allowed values. Updates replace the URL and retain only explicitly supplied parameters. */
 export function useViewParam<T extends string>(values: readonly T[], fallback: T) {

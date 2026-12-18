@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { useToastStore } from '@/shared/ui/Toast';
 
@@ -21,7 +21,7 @@ const fallbackCopy = (text: string) => {
 
 /** Returns an async copy action that reports success and shows a toast for either outcome. */
 export function useCopyText() {
-  const { t } = useTranslation('common');
+  const t = useTranslations('common');
   const show = useToastStore((s) => s.show);
 
   return useCallback(

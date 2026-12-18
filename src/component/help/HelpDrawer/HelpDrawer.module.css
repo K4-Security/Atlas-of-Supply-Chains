@@ -1,0 +1,33 @@
+/* The modal body is muted and keeps line breaks; help text reads as normal prose. */
+.body {
+  display: grid;
+  gap: var(--space-6);
+  color: var(--color-text);
+  white-space: normal;
+}
+
+.section {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.heading {
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.question {
+  padding-block: var(--space-2);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.answer {
+  padding-bottom: var(--space-3);
+  color: var(--color-text-muted);
+}

@@ -2,6 +2,7 @@
 
 import { useId, useRef, type KeyboardEvent, type ReactNode } from 'react';
 
+import { Button } from '../Button';
 import styles from './Tabs.module.css';
 
 export type TabItem<T extends string> = {
@@ -21,7 +22,16 @@ type TabsProps<T extends string> = {
   lead?: ReactNode;
 };
 
-export function Tabs<T extends string>({ label, items, value, onChange, actions, children, variant = 'line', lead }: TabsProps<T>) {
+export function Tabs<T extends string>({
+  label,
+  items,
+  value,
+  onChange,
+  actions,
+  children,
+  variant = 'line',
+  lead,
+}: TabsProps<T>) {
   const baseId = useId();
   const listRef = useRef<HTMLDivElement>(null);
   const tabId = (v: T) => `${baseId}-tab-${v}`;
@@ -30,11 +40,15 @@ export function Tabs<T extends string>({ label, items, value, onChange, actions,
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const index = items.findIndex((i) => i.value === value);
     const next =
-      e.key === 'ArrowRight' ? (index + 1) % items.length
-      : e.key === 'ArrowLeft' ? (index - 1 + items.length) % items.length
-      : e.key === 'Home' ? 0
-      : e.key === 'End' ? items.length - 1
-      : null;
+      e.key === 'ArrowRight'
+        ? (index + 1) % items.length
+        : e.key === 'ArrowLeft'
+          ? (index - 1 + items.length) % items.length
+          : e.key === 'Home'
+            ? 0
+            : e.key === 'End'
+              ? items.length - 1
+              : null;
     if (next === null) return;
     e.preventDefault();
     onChange(items[next].value);
@@ -49,7 +63,8 @@ export function Tabs<T extends string>({ label, items, value, onChange, actions,
           {items.map((item) => {
             const selected = item.value === value;
             return (
-              <button
+              <Button
+                variant="unstyled"
                 key={item.value}
                 id={tabId(item.value)}
                 type="button"
@@ -62,7 +77,7 @@ export function Tabs<T extends string>({ label, items, value, onChange, actions,
               >
                 {item.label}
                 {item.count !== undefined && <span className={styles.count}>{item.count}</span>}
-              </button>
+              </Button>
             );
           })}
         </div>

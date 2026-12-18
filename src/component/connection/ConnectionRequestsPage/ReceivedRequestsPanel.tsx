@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { useReceivedConnectionsPageQuery } from '@/query/connection';
 import { useCompanyDetailQuery } from '@/query/company';
@@ -26,7 +26,7 @@ type Tab = (typeof TABS)[number];
 const FILTER_KEYS = ['type', 'period', 'company'] as const;
 
 export function ReceivedRequestsPanel() {
-  const { t } = useTranslation(['connection', 'company', 'common']);
+  const t = useTranslations('connection');
   const formatDate = useFormatDate();
   const list = useListState({ filterKeys: FILTER_KEYS, defaultTab: 'done' });
   const query = useReceivedConnectionsPageQuery(list.query);
@@ -37,7 +37,11 @@ export function ReceivedRequestsPanel() {
   const periodGroup = usePeriodGroup(t('filter.requestedAt'));
   const filters = useFilters<ConnectionRow>(
     [
-      { key: 'type', label: t('detail.type'), options: CONNECTION_TYPE.map((v) => ({ value: v, label: t(`type.${v}`) })) },
+      {
+        key: 'type',
+        label: t('detail.type'),
+        options: CONNECTION_TYPE.map((v) => ({ value: v, label: t(`type.${v}`) })),
+      },
       periodGroup,
     ],
     {},
@@ -49,7 +53,12 @@ export function ReceivedRequestsPanel() {
       <div className="u-stack">
         <p className="u-small u-muted">{t('requests.hint.received')}</p>
         <ListSearch label={t('received.tableTitle')} value={list.q} onSearch={list.setQ} filters={filters} />
-        {companyId && <CompanyFilterChip name={only.data?.name ?? t('filter.company')} onClear={() => list.set({ company: null })} />}
+        {companyId && (
+          <CompanyFilterChip
+            name={only.data?.name ?? t('filter.company')}
+            onClear={() => list.set({ company: null })}
+          />
+        )}
         <Tabs
           label={t('received.tableTitle')}
           items={TABS.map((key) => ({ value: key, label: t(`received.tab.${key}`), count: data?.counts[key] }))}
@@ -59,32 +68,50 @@ export function ReceivedRequestsPanel() {
           <FocusMissing id={list.focusAsked} rows={query.isPlaceholderData ? undefined : data?.items} />
           <QueryState query={query} ns="connection" skeleton={<Skeleton variant="table" columns={5} />}>
             {(data) => (
-            <Table<ConnectionRow>
-              caption={t('received.tableTitle')}
-              rows={data.items}
-              getRowKey={(r) => r.id}
-              highlightKey={list.focus}
-              server={{ total: data.total, page: data.page, pageSize: data.pageSize, onPage: list.setPage }}
-              onClear={list.narrowed ? list.clear : null}
-              empty={
-                tab === 'done' ? (
-                  <StateView title={t('emptyState.done')} description={t('emptyState.doneHint')} />
-                ) : (
-                  <StateView title={t(data.counts.done ? 'received.emptyPending' : 'emptyState.received')} description={t('emptyState.receivedHint')} />
-                )
-              }
-              columns={[
-                { key: 'company', truncate: true, header: t('received.col.company'), cell: (r) => <CompanyCell company={r.company} /> },
-                { key: 'content', header: t('received.col.content'), cell: (r) => <ContentCell row={r} />, priority: 'low' },
-                { key: 'requestedAt', header: t('received.col.requestedAt'), cell: (r) => formatDate(r.createdAt) },
-                {
-                  key: 'status',
-                  header: t('received.col.status'),
-                  cell: (r) => <StatusCell row={r} />,
-                },
-                { key: 'decision', header: t('received.col.decision'), actions: true, cell: (r) => <ReviewButton row={r} /> },
-              ]}
-            />
+              <Table<ConnectionRow>
+                caption={t('received.tableTitle')}
+                rows={data.items}
+                getRowKey={(r) => r.id}
+                highlightKey={list.focus}
+                server={{ total: data.total, page: data.page, pageSize: data.pageSize, onPage: list.setPage }}
+                onClear={list.narrowed ? list.clear : null}
+                empty={
+                  tab === 'done' ? (
+                    <StateView title={t('emptyState.done')} description={t('emptyState.doneHint')} />
+                  ) : (
+                    <StateView
+                      title={t(data.counts.done ? 'received.emptyPending' : 'emptyState.received')}
+                      description={t('emptyState.receivedHint')}
+                    />
+                  )
+                }
+                columns={[
+                  {
+                    key: 'company',
+                    truncate: true,
+                    header: t('received.col.company'),
+                    cell: (r) => <CompanyCell company={r.company} />,
+                  },
+                  {
+                    key: 'content',
+                    header: t('received.col.content'),
+                    cell: (r) => <ContentCell row={r} />,
+                    priority: 'low',
+                  },
+                  { key: 'requestedAt', header: t('received.col.requestedAt'), cell: (r) => formatDate(r.createdAt) },
+                  {
+                    key: 'status',
+                    header: t('received.col.status'),
+                    cell: (r) => <StatusCell row={r} />,
+                  },
+                  {
+                    key: 'decision',
+                    header: t('received.col.decision'),
+                    actions: true,
+                    cell: (r) => <ReviewButton row={r} />,
+                  },
+                ]}
+              />
             )}
           </QueryState>
         </Tabs>

@@ -1,0 +1,20 @@
+{
+  "label": "메인 메뉴",
+  "dashboard": "대시보드",
+  "identify": "기업 찾기",
+  "connect": "기업 연결",
+  "network": "공급망 지도",
+  "onboarding": "데이터 온보딩",
+  "profile": "프로필",
+  "issuance": "식별자 발급",
+  "support": "고객 지원",
+  "faq": "자주 묻는 질문",
+  "help": "도움말",
+  "action": {
+    "openMenu": "메뉴 열기",
+    "closeMenu": "메뉴 닫기",
+    "collapse": "메뉴 접기",
+    "expand": "메뉴 펼치기"
+  },
+  "home": "Atlas of Supply Chains 홈"
+}

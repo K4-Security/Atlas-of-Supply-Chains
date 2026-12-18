@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useMemo, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { FILTER_PERIODS } from '@/shared/lib/inPeriod';
 
@@ -10,6 +10,7 @@ import { FilterButton } from '../Button/FilterButton';
 import { Checkbox } from '../Checkbox';
 import { Combobox } from '../Combobox';
 import { DateInput } from '../DateInput';
+import { FilterChip } from '../FilterChip';
 import { Flag } from '../Flag';
 import fieldStyles from '../FormField/FormField.module.css';
 import styles from './FilterPanel.module.css';
@@ -41,7 +42,7 @@ export function FilterToggle<T>({
 }
 
 export function FilterPanel<T>({ filters, id }: { filters: FiltersState<T>; id: string }) {
-  const { t } = useTranslation('common');
+  const t = useTranslations('common');
   const { groups, values, setValues, count, reset } = filters;
   const multi = groups.filter((g) => !g.kind || g.kind === 'multi');
   const search = groups.filter((g) => g.kind === 'search');
@@ -61,7 +62,12 @@ export function FilterPanel<T>({ filters, id }: { filters: FiltersState<T>; id: 
           </span>
           <div className="u-cluster">
             {g.options.map((o) => (
-              <Checkbox key={o.value} label={o.label} checked={(values[g.key] ?? []).includes(o.value)} onChange={() => toggle(g.key, o.value)} />
+              <Checkbox
+                key={o.value}
+                label={o.label}
+                checked={(values[g.key] ?? []).includes(o.value)}
+                onChange={() => toggle(g.key, o.value)}
+              />
             ))}
           </div>
         </div>
@@ -87,9 +93,13 @@ export function FilterPanel<T>({ filters, id }: { filters: FiltersState<T>; id: 
                 const option = g.options.find((o) => o.value === value);
                 const label = option?.label ?? value;
                 return (
-                  <button key={value} type="button" className={styles.chip} aria-label={t('filter.remove', { label })} onClick={() => toggle(g.key, value)}>
-                    <Flag code={option?.flag} /> {label} <span aria-hidden="true">×</span>
-                  </button>
+                  <FilterChip
+                    key={value}
+                    removeLabel={t('filter.remove', { label })}
+                    onRemove={() => toggle(g.key, value)}
+                  >
+                    <Flag code={option?.flag} /> {label}
+                  </FilterChip>
                 );
               })}
             </div>
@@ -119,7 +129,13 @@ export function FilterPanel<T>({ filters, id }: { filters: FiltersState<T>; id: 
       {groups
         .filter((g) => g.kind === 'period')
         .map((g) => (
-          <PeriodField key={g.key} id={`${id}-${g.key}`} group={g} value={values[g.key]?.[0] ?? ''} onChange={(value) => setValues((prev) => ({ ...prev, [g.key]: value ? [value] : [] }))} />
+          <PeriodField
+            key={g.key}
+            id={`${id}-${g.key}`}
+            group={g}
+            value={values[g.key]?.[0] ?? ''}
+            onChange={(value) => setValues((prev) => ({ ...prev, [g.key]: value ? [value] : [] }))}
+          />
         ))}
       {count > 0 && (
         <div className={styles.footer}>
@@ -132,8 +148,18 @@ export function FilterPanel<T>({ filters, id }: { filters: FiltersState<T>; id: 
   );
 }
 
-function PeriodField({ id, group, value, onChange }: { id: string; group: FilterGroup; value: string; onChange: (value: string) => void }) {
-  const { t } = useTranslation('common');
+function PeriodField({
+  id,
+  group,
+  value,
+  onChange,
+}: {
+  id: string;
+  group: FilterGroup;
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  const t = useTranslations('common');
   const custom = value.includes(CUSTOM_MARK);
   const [draft, setDraft] = useState(value);
   const [synced, setSynced] = useState(value);
@@ -171,9 +197,21 @@ function PeriodField({ id, group, value, onChange }: { id: string; group: Filter
           </select>
           {custom && (
             <>
-              <DateInput className={styles.select} aria-label={t('filter.period.from', { label: group.label })} aria-invalid={reversed || undefined} value={from} onChange={(e) => change(e.target.value, to)} />
+              <DateInput
+                className={styles.select}
+                aria-label={t('filter.period.from', { label: group.label })}
+                aria-invalid={reversed || undefined}
+                value={from}
+                onChange={(e) => change(e.target.value, to)}
+              />
               <span aria-hidden="true">~</span>
-              <DateInput className={styles.select} aria-label={t('filter.period.to', { label: group.label })} aria-invalid={reversed || undefined} value={to} onChange={(e) => change(from, e.target.value)} />
+              <DateInput
+                className={styles.select}
+                aria-label={t('filter.period.to', { label: group.label })}
+                aria-invalid={reversed || undefined}
+                value={to}
+                onChange={(e) => change(from, e.target.value)}
+              />
             </>
           )}
         </div>
@@ -188,9 +226,14 @@ function PeriodField({ id, group, value, onChange }: { id: string; group: Filter
 }
 
 export function usePeriodGroup(label: string): FilterGroup {
-  const { t } = useTranslation('common');
+  const t = useTranslations('common');
   return useMemo(
-    () => ({ key: 'period', label, kind: 'period', options: FILTER_PERIODS.map((p) => ({ value: p, label: t(`filter.period.${p}`) })) }),
+    () => ({
+      key: 'period',
+      label,
+      kind: 'period',
+      options: FILTER_PERIODS.map((p) => ({ value: p, label: t(`filter.period.${p}`) })),
+    }),
     [label, t],
   );
 }

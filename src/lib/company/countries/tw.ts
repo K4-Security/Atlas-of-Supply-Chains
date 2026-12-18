@@ -14,4 +14,9 @@ const check = (v: string) => {
   return total % 5 === 0 || (v[6] === '7' && (total - sums[6] + 1) % 5 === 0);
 };
 
-export const tw: BusinessNumberRule = { example: '12345678', normalize: onlyDigits, issue: shape(/^\d{8}$/, check), source: null };
+export const tw: BusinessNumberRule = {
+  example: '12345678',
+  normalize: onlyDigits,
+  issue: shape(/^\d{8}$/, check),
+  source: null,
+};

@@ -1,3 +1,4 @@
+import { searchFold, searchTerm } from '@/shared/lib/searchText';
 
 export const DEFAULT_PAGE_SIZE = 10;
 
@@ -15,11 +16,12 @@ export type ListParams = {
 export const readListParams = (request: Request, defaultPageSize = DEFAULT_PAGE_SIZE): ListParams => {
   const params = new URL(request.url).searchParams;
   const page = params.get('page');
+  const pageNumber = Number(page);
   const size = Number(params.get('pageSize'));
   return {
-    q: params.get('q')?.trim().toLocaleLowerCase() ?? '',
+    q: searchTerm(params.get('q') ?? ''),
     tab: params.get('tab'),
-    page: page === null ? null : Math.max(0, Math.trunc(Number(page) || 0)),
+    page: page === null ? null : Number.isFinite(pageNumber) ? Math.max(0, Math.trunc(pageNumber)) : 0,
     pageSize: Number.isFinite(size) && size >= 1 ? Math.min(Math.trunc(size), 100) : defaultPageSize,
     focus: params.get('focus'),
     list: (key) => params.get(key)?.split(',').filter(Boolean) ?? [],
@@ -27,11 +29,15 @@ export const readListParams = (request: Request, defaultPageSize = DEFAULT_PAGE_
 };
 
 /** Matches rows against any selected option, or all rows when no values are selected. */
-export const anyOf = (selected: string[], test: (value: string) => boolean) => selected.length === 0 || selected.some(test);
+export const anyOf = (selected: string[], test: (value: string) => boolean) =>
+  selected.length === 0 || selected.some(test);
 
 /** Matches a normalized query against any supplied field, ignoring missing fields. */
 export const matchesText = (q: string, ...texts: (string | null | undefined)[]) =>
-  !q || texts.some((t) => t?.toLocaleLowerCase().includes(q));
+  !q || texts.some((t) => t && searchFold(t).includes(q));
+
+/** Orders IDs by code unit like the Go API; localeCompare would depend on the server's locale. */
+export const compareIds = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
 /** Slices the selected tab and reports counts for every tab. A focus ID can select a page when none was requested. */
 export function paginate<T>(
@@ -42,7 +48,8 @@ export function paginate<T>(
   const tabs = opts.tabs ?? {};
   const counts = Object.fromEntries(Object.entries(tabs).map(([key, test]) => [key, rows.filter(test).length]));
   const focused = params.focus ? rows.find((r) => opts.getId(r) === params.focus) : undefined;
-  const focusTab = focused && !params.tab ? (Object.entries(tabs).find(([, test]) => test(focused))?.[0] ?? null) : null;
+  const focusTab =
+    focused && !params.tab ? (Object.entries(tabs).find(([, test]) => test(focused))?.[0] ?? null) : null;
   const asked = params.tab && tabs[params.tab] ? params.tab : null;
   const tab = asked ?? focusTab ?? opts.defaultTab ?? null;
   const inTab = tab && tabs[tab] ? rows.filter(tabs[tab]) : rows;
@@ -50,5 +57,13 @@ export function paginate<T>(
   const lastPage = Math.max(0, Math.ceil(inTab.length / params.pageSize) - 1);
   const page = focusIndex >= 0 ? Math.floor(focusIndex / params.pageSize) : Math.min(params.page ?? 0, lastPage);
   const start = page * params.pageSize;
-  return { items: inTab.slice(start, start + params.pageSize), total: inTab.length, page, pageSize: params.pageSize, counts, tab, focusTab };
+  return {
+    items: inTab.slice(start, start + params.pageSize),
+    total: inTab.length,
+    page,
+    pageSize: params.pageSize,
+    counts,
+    tab,
+    focusTab,
+  };
 }

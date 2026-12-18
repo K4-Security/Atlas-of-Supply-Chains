@@ -2,12 +2,31 @@
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 
+import { isComposingKey } from '@/shared/lib/ime';
+
 import { Flag } from '../Flag';
 import { ScrollFade } from '../ScrollFade';
 import { FormField } from '../FormField';
 import fieldStyles from '../FormField/FormField.module.css';
 import type { SelectOption } from '../Select';
 import styles from './Combobox.module.css';
+
+const SEARCH_DELAY = 300;
+const LOAD_AHEAD_PX = 48;
+
+/** Options that a server searches and pages. `term` is the term the current options answer. */
+export type ComboboxSearch = {
+  term: string;
+  /** Must keep its identity between renders, because a new function restarts the typing delay. */
+  onSearch: (term: string) => void;
+  pending: boolean;
+  pendingLabel: string;
+  error?: string;
+  /** The chosen option, kept here because it may not be on the loaded pages. */
+  selected?: SelectOption | null;
+  hasMore: boolean;
+  onMore: () => void;
+};
 
 type ComboboxProps = {
   label: string;
@@ -26,6 +45,7 @@ type ComboboxProps = {
   disabled?: boolean;
   hideLabel?: boolean;
   renderOptionLabel?: (option: SelectOption) => ReactNode;
+  search?: ComboboxSearch;
 };
 
 /** Presents searchable options with keyboard navigation and reports the selected value to the caller. */
@@ -46,21 +66,42 @@ export function Combobox({
   disabled,
   hideLabel,
   renderOptionLabel,
+  search,
 }: ComboboxProps) {
   const listId = useId();
   const listRef = useRef<HTMLUListElement>(null);
-  const selected = options.find((o) => o.value === value);
+  const selected =
+    options.find((o) => o.value === value) ?? (search?.selected?.value === value ? search.selected : undefined);
   const selectedLabel = selected?.label ?? '';
   const [query, setQuery] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
+  const [composing, setComposing] = useState(false);
   const hasDescriptions = options.some((option) => Boolean(option.description));
   const flag = query === null ? selected?.flag : undefined;
 
   const keyword = (query ?? '').trim().toLowerCase();
-  const filtered = keyword
-    ? options.filter((o) => [o.label, o.value, o.description ?? '', o.keywords ?? ''].some((text) => text.toLowerCase().includes(keyword)))
-    : options;
+  const term = (query ?? '').trim();
+  // Options for an earlier term are hidden, so Enter cannot choose a company the typed term does not match.
+  const waiting = Boolean(search && (search.pending || search.term !== term));
+  const filtered = search
+    ? waiting || search.error
+      ? []
+      : options
+    : keyword
+      ? options.filter((o) =>
+          [o.label, o.value, o.description ?? '', o.keywords ?? ''].some((text) =>
+            text.toLowerCase().includes(keyword),
+          ),
+        )
+      : options;
+
+  const onSearch = search?.onSearch;
+  useEffect(() => {
+    if (!onSearch || composing) return;
+    const id = setTimeout(() => onSearch(term), term ? SEARCH_DELAY : 0);
+    return () => clearTimeout(id);
+  }, [term, composing, onSearch]);
 
   const close = () => {
     setOpen(false);
@@ -72,7 +113,7 @@ export function Combobox({
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
+    if (isComposingKey(event)) return;
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
       if (!open) {
@@ -80,6 +121,10 @@ export function Combobox({
         return;
       }
       const step = event.key === 'ArrowDown' ? 1 : -1;
+      if (step === 1 && search?.hasMore && active >= filtered.length - 1) {
+        search.onMore();
+        return;
+      }
       setActive((i) => (filtered.length ? (i + step + filtered.length) % filtered.length : 0));
     } else if (event.key === 'Enter' && open) {
       event.preventDefault();
@@ -104,7 +149,14 @@ export function Combobox({
   }, [active, listId, open]);
 
   return (
-    <FormField label={label} hint={hint} error={error} required={required} requiredLabel={requiredLabel} hideLabel={hideLabel}>
+    <FormField
+      label={label}
+      hint={hint}
+      error={error}
+      required={required}
+      requiredLabel={requiredLabel}
+      hideLabel={hideLabel}
+    >
       {(control) => (
         <div className={styles.wrap}>
           {flag && (
@@ -134,7 +186,10 @@ export function Combobox({
             onFocus={(e) => e.target.select()}
             onClick={() => setOpen(true)}
             onKeyDown={handleKeyDown}
+            onCompositionStart={() => setComposing(true)}
+            onCompositionEnd={() => setComposing(false)}
             onBlur={() => {
+              setComposing(false);
               close();
               onBlur?.();
             }}
@@ -142,9 +197,22 @@ export function Combobox({
           <span className={styles.chevron} aria-hidden="true" />
           {open && (
             <ScrollFade className={styles.dropdown}>
-              <ul ref={listRef} id={listId} role="listbox" aria-label={label} className={styles.list}>
+              <ul
+                ref={listRef}
+                id={listId}
+                role="listbox"
+                aria-label={label}
+                aria-busy={waiting || undefined}
+                className={styles.list}
+                onScroll={(e) => {
+                  const { scrollHeight, scrollTop, clientHeight } = e.currentTarget;
+                  if (search?.hasMore && scrollHeight - scrollTop - clientHeight < LOAD_AHEAD_PX) search.onMore();
+                }}
+              >
                 {filtered.length === 0 ? (
-                  <li className={styles.empty}>{noResultLabel}</li>
+                  <li className={styles.empty} role="status">
+                    {waiting ? search?.pendingLabel : (search?.error ?? noResultLabel)}
+                  </li>
                 ) : (
                   filtered.map((option, index) => (
                     <li
@@ -160,7 +228,9 @@ export function Combobox({
                       <span className={styles.optionText}>
                         <span className={styles.optionTitle}>
                           <Flag code={option.flag} />
-                          <span className="u-preview-title" title={option.label}>{renderOptionLabel?.(option) ?? option.label}</span>
+                          <span className="u-preview-title" title={option.label}>
+                            {renderOptionLabel?.(option) ?? option.label}
+                          </span>
                         </span>
                         {hasDescriptions && (
                           <span className={styles.optionDescription + ' u-preview-body'} title={option.description}>

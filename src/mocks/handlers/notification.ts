@@ -5,7 +5,15 @@ import { EXPIRY_SOON_DAYS, IDENTIFIER_ITEM } from '@/constants/identifier';
 import { getDb, newId, saveDb } from '../db';
 import type { MockCompany, MockDb, MockNotification } from '../types';
 import { paginate, readListParams } from './list';
-import { api, companyName, currentConnection, errorResponse, getSessionCompany, identityValidity, itemResult } from './utils';
+import {
+  api,
+  companyName,
+  currentConnection,
+  errorResponse,
+  getSessionCompany,
+  identityValidity,
+  itemResult,
+} from './utils';
 
 const SOON_MS = EXPIRY_SOON_DAYS * 86_400_000;
 export const NOTIFICATION_PAGE_SIZE = 20;
@@ -15,12 +23,35 @@ const addExpiryNotices = (db: MockDb, company: MockCompany) => {
     const expiresAt = company.identifierItems[item].expiresAt;
     if (!expiresAt) continue;
     const result = itemResult(company, item);
-    const stage = result === 'EXPIRED' ? 'EXPIRED' : result === 'PASSED' && Date.parse(expiresAt) - Date.now() < SOON_MS ? 'SOON' : null;
+    const stage =
+      result === 'EXPIRED'
+        ? 'EXPIRED'
+        : result === 'PASSED' && Date.parse(expiresAt) - Date.now() < SOON_MS
+          ? 'SOON'
+          : null;
     if (!stage) continue;
     const code = `${item}_${stage}`;
     const since = Date.parse(expiresAt) - (stage === 'SOON' ? SOON_MS : 0);
-    if (db.notifications.some((n) => n.recipientCompanyId === company.id && n.kind === 'IDENTITY_EXPIRING' && n.result === code && Date.parse(n.createdAt) >= since)) continue;
-    db.notifications.push({ id: newId('noti'), recipientCompanyId: company.id, kind: 'IDENTITY_EXPIRING', subjectCompanyId: company.id, result: code, target: { type: 'IDENTIFIER_CHECK', id: '' }, read: false, createdAt: new Date().toISOString() });
+    if (
+      db.notifications.some(
+        (n) =>
+          n.recipientCompanyId === company.id &&
+          n.kind === 'IDENTITY_EXPIRING' &&
+          n.result === code &&
+          Date.parse(n.createdAt) >= since,
+      )
+    )
+      continue;
+    db.notifications.push({
+      id: newId('noti'),
+      recipientCompanyId: company.id,
+      kind: 'IDENTITY_EXPIRING',
+      subjectCompanyId: company.id,
+      result: code,
+      target: { type: 'IDENTIFIER_CHECK', id: '' },
+      read: false,
+      createdAt: new Date().toISOString(),
+    });
     saveDb();
   }
 };
@@ -28,16 +59,42 @@ const addExpiryNotices = (db: MockDb, company: MockCompany) => {
 const addRenewNotices = (db: MockDb, company: MockCompany) => {
   if (company.identifierStatus !== 'VERIFIED' || identityValidity(company) === 'VALID') return;
   for (const conn of db.connections.filter((c) => c.receiverId === company.id && c.status === 'REQUESTED')) {
-    const told = db.notifications.some((n) => n.recipientCompanyId === company.id && n.kind === 'IDENTITY_RENEW_REQUIRED' && n.subjectCompanyId === conn.requesterId && n.createdAt >= conn.createdAt);
+    const told = db.notifications.some(
+      (n) =>
+        n.recipientCompanyId === company.id &&
+        n.kind === 'IDENTITY_RENEW_REQUIRED' &&
+        n.subjectCompanyId === conn.requesterId &&
+        n.createdAt >= conn.createdAt,
+    );
     if (told) continue;
-    db.notifications.push({ id: newId('noti'), recipientCompanyId: company.id, kind: 'IDENTITY_RENEW_REQUIRED', subjectCompanyId: conn.requesterId, subjectName: companyName(db, conn.requesterId) ?? undefined, target: { type: 'IDENTIFIER_CHECK', id: '' }, read: false, createdAt: new Date().toISOString() });
+    db.notifications.push({
+      id: newId('noti'),
+      recipientCompanyId: company.id,
+      kind: 'IDENTITY_RENEW_REQUIRED',
+      subjectCompanyId: conn.requesterId,
+      subjectName: companyName(db, conn.requesterId) ?? undefined,
+      target: { type: 'IDENTIFIER_CHECK', id: '' },
+      read: false,
+      createdAt: new Date().toISOString(),
+    });
     saveDb();
   }
 };
 
 const todoKey = (n: MockNotification) => {
-  const group: Partial<Record<MockNotification['kind'], string>> = { DATA_REQUEST_RECEIVED: 'SUBMIT', DATA_ITEMS_ADDED: 'SUBMIT', DATA_RETURNED: 'SUBMIT' };
-  const id = n.kind === 'IDENTITY_EXPIRING' ? n.result?.split('_')[0] : n.kind === 'IDENTITY_RENEW_REQUIRED' || n.kind === 'IDENTIFIER_RECHECK_NOTICE' ? n.subjectCompanyId : n.kind === 'IDENTIFIER_RESULT' ? '' : n.target?.id;
+  const group: Partial<Record<MockNotification['kind'], string>> = {
+    DATA_REQUEST_RECEIVED: 'SUBMIT',
+    DATA_ITEMS_ADDED: 'SUBMIT',
+    DATA_RETURNED: 'SUBMIT',
+  };
+  const id =
+    n.kind === 'IDENTITY_EXPIRING'
+      ? n.result?.split('_')[0]
+      : n.kind === 'IDENTITY_RENEW_REQUIRED' || n.kind === 'IDENTIFIER_RECHECK_NOTICE'
+        ? n.subjectCompanyId
+        : n.kind === 'IDENTIFIER_RESULT'
+          ? ''
+          : n.target?.id;
   return `${group[n.kind] ?? n.kind}:${id ?? ''}`;
 };
 
@@ -60,7 +117,9 @@ const actionRequired = (db: MockDb, n: MockNotification) => {
       );
     }
     case 'IDENTIFIER_RESULT':
-      return n.result === 'FAILED' && db.companies.find((c) => c.id === n.recipientCompanyId)?.identifierStatus === 'FAILED';
+      return (
+        n.result === 'FAILED' && db.companies.find((c) => c.id === n.recipientCompanyId)?.identifierStatus === 'FAILED'
+      );
     case 'DATA_REQUEST_RECEIVED':
     case 'DATA_ITEMS_ADDED':
     case 'DATA_RETURNED':
@@ -84,14 +143,20 @@ const actionRequired = (db: MockDb, n: MockNotification) => {
   }
 };
 
+/** Stores the due expiry notices of every company, as the Go API's background worker does. */
+export const settleDueNotices = (db: MockDb) => {
+  for (const company of db.companies) {
+    addExpiryNotices(db, company);
+    addRenewNotices(db, company);
+  }
+};
+
 /** Mock notification routes. Badge totals cover all matching notifications across pages. */
 export const notificationHandlers = [
   http.get(api('/notifications'), ({ request }) => {
     const db = getDb();
     const company = getSessionCompany(request, db);
     if (!company) return errorResponse(401, 'UNAUTHENTICATED');
-    addExpiryNotices(db, company);
-    addRenewNotices(db, company);
     const todos = new Set<string>();
     const firstTodo = (n: MockNotification) => {
       if (!actionRequired(db, n) || todos.has(todoKey(n))) return false;
@@ -100,10 +165,13 @@ export const notificationHandlers = [
     };
     const items = db.notifications
       .filter((n) => n.recipientCompanyId === company.id)
+      .reverse() // The later of two notices with the same time comes first.
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
       .map((n) => {
         const itemId = n.target?.itemId;
-        const item = itemId ? db.dataRequests.find((r) => r.id === n.target?.id)?.items.find((i) => i.id === itemId) : undefined;
+        const item = itemId
+          ? db.dataRequests.find((r) => r.id === n.target?.id)?.items.find((i) => i.id === itemId)
+          : undefined;
         return {
           id: n.id,
           kind: n.kind,

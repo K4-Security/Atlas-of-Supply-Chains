@@ -1,13 +1,14 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
+import { firstKey } from '@/i18n/runtimeKey';
 
 import { ApiError } from '@/shared/api/client';
 import { errorCause, isTransient } from '@/shared/lib/errorCause';
 
 import { Button } from '../Button';
-import { AlertIcon } from '../icons';
+import { Icon } from '../Icon';
 import { StateView } from '../StateView';
 
 type ErrorStateProps = {
@@ -19,7 +20,8 @@ type ErrorStateProps = {
 };
 
 export function ErrorState({ error, ns, onRetry, actions, layout = 'block' }: ErrorStateProps) {
-  const { t } = useTranslation('common');
+  const t = useTranslations('common');
+  const tAll = useTranslations();
   const cause = errorCause(error);
   const code = error instanceof ApiError ? error.code : null;
   const retryable = onRetry && (isTransient(error) || cause === 'response' || cause === 'unknown' || !actions);
@@ -27,8 +29,8 @@ export function ErrorState({ error, ns, onRetry, actions, layout = 'block' }: Er
     <StateView
       tone="danger"
       layout={layout}
-      icon={<AlertIcon />}
-      title={t([`${ns}:error.${code}`, `common:error.${code}`, `common:errorState.${cause}.title`])}
+      icon={<Icon name="alert" />}
+      title={tAll(firstKey(tAll, [`${ns}.error.${code}`, `common.error.${code}`, `common.errorState.${cause}.title`]))}
       description={t(`errorState.${cause}.description`)}
       actions={
         (retryable || actions) && (

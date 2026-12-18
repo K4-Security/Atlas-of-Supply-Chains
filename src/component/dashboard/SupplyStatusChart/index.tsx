@@ -1,12 +1,14 @@
 'use client';
 
-import { Cell, Pie, PieChart } from 'recharts';
-import { useTranslation } from 'react-i18next';
+import dynamic from 'next/dynamic';
+import { useTranslations } from 'next-intl';
 
 import { StateView } from '@/shared/ui/StateView';
 
 import { SUPPLY_OVERVIEW, type SupplyOverview } from '@/constants/dashboard';
 import styles from './SupplyStatusChart.module.css';
+
+const StatusDonut = dynamic(() => import('./StatusDonut').then((mod) => mod.StatusDonut).catch(() => () => null));
 
 const STATUS_COLOR: Record<SupplyOverview, string> = {
   CONNECTED: 'var(--color-status-connected)',
@@ -16,7 +18,7 @@ const STATUS_COLOR: Record<SupplyOverview, string> = {
 };
 
 export function SupplyStatusChart({ counts }: { counts: Record<SupplyOverview, number> }) {
-  const { t } = useTranslation(['dashboard', 'connection']);
+  const t = useTranslations('dashboard');
   const total = SUPPLY_OVERVIEW.reduce((sum, s) => sum + counts[s], 0);
   const data = SUPPLY_OVERVIEW.filter((s) => counts[s] > 0).map((s) => ({ status: s, value: counts[s] }));
 
@@ -25,22 +27,7 @@ export function SupplyStatusChart({ counts }: { counts: Record<SupplyOverview, n
   return (
     <div className={styles.wrap}>
       <div className={styles.chart} aria-hidden="true">
-        <PieChart width={144} height={144}>
-          <Pie
-            data={data}
-            dataKey="value"
-            nameKey="status"
-            innerRadius={44}
-            outerRadius={68}
-            paddingAngle={data.length > 1 ? 2 : 0}
-            stroke="none"
-            isAnimationActive={false}
-          >
-            {data.map((d) => (
-              <Cell key={d.status} fill={STATUS_COLOR[d.status]} stroke={d.status === 'REQUESTED' ? 'var(--color-pending-outline)' : undefined} />
-            ))}
-          </Pie>
-        </PieChart>
+        <StatusDonut data={data} colors={STATUS_COLOR} />
         <span className={styles.total}>{total}</span>
       </div>
       <ul className={styles.legend}>
@@ -50,7 +37,12 @@ export function SupplyStatusChart({ counts }: { counts: Record<SupplyOverview, n
         {SUPPLY_OVERVIEW.map((s) => (
           <li key={s}>
             <span className={styles.label}>
-              <span className={styles.swatch} data-status={s} aria-hidden="true" style={{ background: STATUS_COLOR[s] }} />
+              <span
+                className={styles.swatch}
+                data-status={s}
+                aria-hidden="true"
+                style={{ background: STATUS_COLOR[s] }}
+              />
               {s === 'INDIRECT' ? t('status.indirect') : t(`status.legend.${s}`)}
             </span>
             <strong>{counts[s]}</strong>

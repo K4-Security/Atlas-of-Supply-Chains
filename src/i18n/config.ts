@@ -1,47 +1,21 @@
-import { createInstance, type i18n as I18nInstance, type Resource, type ThirdPartyModule } from 'i18next';
+/**
+ * Every supported language, in menu order. Add a language here and a matching locales/<key> folder.
+ * code is the short label shown, name is the language named in itself, flag is an ISO 3166 country code.
+ */
+export const LANGUAGES = {
+  en: { code: 'EN', name: 'English', flag: 'US' },
+  ko: { code: 'KR', name: '한국어', flag: 'KR' },
+} as const satisfies Record<string, { code: string; name: string; flag: string }>;
+export type Locale = keyof typeof LANGUAGES;
+export const locales = Object.keys(LANGUAGES) as Locale[];
+export const defaultLocale: Locale = 'en';
 
-import common from './locales/en/common.json';
-import intro from './locales/en/intro.json';
-import auth from './locales/en/auth.json';
-import nav from './locales/en/nav.json';
-import company from './locales/en/company.json';
-import identifier from './locales/en/identifier.json';
-import onboarding from './locales/en/onboarding.json';
-import network from './locales/en/network.json';
-import connection from './locales/en/connection.json';
-import dashboard from './locales/en/dashboard.json';
-import notification from './locales/en/notification.json';
-import chat from './locales/en/chat.json';
+/** Cookie that keeps the user's choice so the server can render in that language. */
+export const LOCALE_COOKIE = 'asc-locale';
 
-/** The UI is English only; the JSON files are its text catalog. Intl formatting uses this tag. */
-export const LANG = 'en';
+export const isLocale = (value: unknown): value is Locale => locales.includes(value as Locale);
 
-export const NAMESPACES = ['common', 'intro', 'auth', 'nav', 'company', 'identifier', 'dashboard', 'connection', 'network', 'onboarding', 'notification', 'chat'] as const;
-export type Namespace = (typeof NAMESPACES)[number];
-export const DEFAULT_NAMESPACE: Namespace = 'common';
-
-const catalog = { common, intro, auth, nav, company, identifier, onboarding, network, connection, dashboard, notification, chat };
-const resources: Resource = { [LANG]: catalog };
-
-/** Values of one key group, for matching user-typed labels to codes. */
-export const labelsOf = (ns: Namespace, group: string): Record<string, string> =>
-  ((catalog[ns] as Record<string, unknown>)[group] ?? {}) as Record<string, string>;
-
-/** Creates an isolated translator and optionally installs the React adapter before initialization. */
-export const createI18n = (plugin?: ThirdPartyModule): I18nInstance => {
-  const instance = createInstance();
-  if (plugin) instance.use(plugin);
-  void instance.init({
-    resources,
-    lng: LANG,
-    fallbackLng: LANG,
-    ns: [...NAMESPACES],
-    defaultNS: DEFAULT_NAMESPACE,
-    interpolation: { escapeValue: false },
-    initAsync: false,
-  });
-  return instance;
-};
-
-/** Translator for server components, which render outside the React i18n provider. */
-export const fixedT = (ns: Namespace) => createI18n().getFixedT(LANG, ns);
+/** Admin pages start in Korean whatever the company pages use; they never read or write asc-locale. */
+export const ADMIN_DEFAULT_LOCALE: Locale = 'ko';
+/** Optional cookie that lets an operator see the admin pages in another supported language. */
+export const ADMIN_LOCALE_COOKIE = 'asc-admin-locale';

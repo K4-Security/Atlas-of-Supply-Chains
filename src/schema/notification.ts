@@ -20,7 +20,10 @@ export const notificationSchema = z.object({
 export type Notification = z.infer<typeof notificationSchema>;
 
 /** A page of notifications, newest first; `unreadCount` and `actionCount` cover every notification, not just the page. */
-export const notificationListSchema = pageSchema(notificationSchema).extend({ unreadCount: z.number(), actionCount: z.number() });
+export const notificationListSchema = pageSchema(notificationSchema).extend({
+  unreadCount: z.number(),
+  actionCount: z.number(),
+});
 /** Notification page with the same aggregate counts used by the badge. */
 export type NotificationPage = z.infer<typeof notificationListSchema>;
 

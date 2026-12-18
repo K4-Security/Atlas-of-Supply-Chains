@@ -12,8 +12,3 @@
 .basicFields dt {
   color: var(--color-text-muted);
 }
-
-.verifiedIcon {
-  flex: none;
-  margin-inline-end: var(--space-1);
-}

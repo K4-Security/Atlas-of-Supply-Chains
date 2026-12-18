@@ -2,7 +2,7 @@
 
 import { useCallback } from 'react';
 
-import { LANG } from '@/i18n/config';
+import { useLocale } from 'next-intl';
 
 const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
   ['year', 365 * 24 * 3600],
@@ -15,15 +15,16 @@ const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
 
 /** Returns a formatter that rounds the offset from now to the largest supported time unit. */
 export function useRelativeTime() {
+  const locale = useLocale();
   return useCallback(
     (iso: string) => {
-      const rtf = new Intl.RelativeTimeFormat(LANG, { numeric: 'auto' });
+      const rtf = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
       const seconds = Math.round((new Date(iso).getTime() - Date.now()) / 1000);
       for (const [unit, size] of UNITS) {
         if (Math.abs(seconds) >= size) return rtf.format(Math.round(seconds / size), unit);
       }
       return rtf.format(0, 'second');
     },
-    [],
+    [locale],
   );
 }

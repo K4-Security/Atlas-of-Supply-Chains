@@ -1,11 +1,25 @@
 import { hashKey, useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 
+import { resetGuide } from '@/lib/guide/storage';
 import { createAccount, getInvite, getMe, login, logout } from '@/api/auth';
+import type { AdminSession } from '@/schema/admin';
 import type { LoginInput, Me } from '@/schema/auth';
 import { ApiError } from '@/shared/api/client';
 import { useUserStore } from '@/store/authStore';
 
 export const meQueryKey = ['auth', 'me'] as const;
+
+/** Every admin query starts with this key, so a company session never reads operator data from the cache. */
+export const adminQueryKey = ['admin'] as const;
+export const adminSessionQueryKey = [...adminQueryKey, 'session'] as const;
+
+/** Drops every cached query and stores the operator session; company data must not survive the switch. */
+export const setAdminSession = (queryClient: QueryClient, session: AdminSession | null) => {
+  queryClient.removeQueries();
+  useUserStore.setState({ user: null, signedOutByUser: session === null });
+  queryClient.setQueryData(meQueryKey, null);
+  queryClient.setQueryData(adminSessionQueryKey, session);
+};
 
 /** Updates the cached session and drops other cached queries so another account cannot inherit their data. */
 export const setSessionUser = (queryClient: QueryClient, me: Me | null) => {
@@ -62,7 +76,10 @@ export const useCreateAccountMutation = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: createAccount,
-    onSuccess: ({ me }) => setSessionUser(queryClient, me),
+    onSuccess: ({ me }) => {
+      resetGuide(me.user.id);
+      setSessionUser(queryClient, me);
+    },
   });
 };
 
@@ -70,7 +87,14 @@ export const useLoginMutation = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (input: LoginInput) => login(input),
-    onSuccess: (me) => setSessionUser(queryClient, me),
+    onSuccess: (session) => {
+      if (session.kind === 'admin') {
+        setAdminSession(queryClient, session);
+        return;
+      }
+      resetGuide(session.user.id);
+      setSessionUser(queryClient, session);
+    },
   });
 };
 

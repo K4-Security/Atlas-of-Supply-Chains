@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { requiredLongText } from '@/shared/lib/schema';
+
 export const CHAT_MESSAGE_MAX = 2000;
 /** Messages per thread page; the server fixes it (IF-ASC-050). */
 export const CHAT_PAGE_SIZE = 50;
@@ -53,10 +55,12 @@ export type ChatList = z.infer<typeof chatListSchema>;
 export const chatThreadSchema = z.object({
   conversationId: z.string().nullable(),
   company: chatPartySchema,
-  contact: z.object({
-    representativeName: z.string().nullable(),
-    loginEmail: z.string().nullable(),
-  }).nullish(),
+  contact: z
+    .object({
+      representativeName: z.string().nullable(),
+      loginEmail: z.string().nullable(),
+    })
+    .nullish(),
   canSend: z.boolean(),
   blockedReason: z.enum(CHAT_BLOCK).nullable(),
   status: z.enum(CHAT_STATUS),
@@ -69,8 +73,8 @@ export const chatThreadSchema = z.object({
 /** Paginated thread with partner details and the actions allowed for the caller. */
 export type ChatThread = z.infer<typeof chatThreadSchema>;
 
-export const chatMessageBody = z.object({ body: z.string().trim().min(1).max(CHAT_MESSAGE_MAX) });
+export const chatMessageBody = z.strictObject({ body: requiredLongText(CHAT_MESSAGE_MAX) });
 export type ChatMessageBody = z.infer<typeof chatMessageBody>;
 
-export const chatReadBody = z.object({ lastReadMessageId: z.string().regex(MESSAGE_ID) });
+export const chatReadBody = z.strictObject({ lastReadMessageId: z.string().regex(MESSAGE_ID) });
 export type ChatReadBody = z.infer<typeof chatReadBody>;

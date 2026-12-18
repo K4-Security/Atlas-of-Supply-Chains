@@ -2,7 +2,6 @@ import type { StatusTone } from '@/shared/ui/StatusChip';
 
 import type { DataStatus, RequestStage } from '@/constants/onboarding';
 
-
 export const DATA_STATUS_TONE = {
   MISSING: 'neutral',
   VERIFYING: 'info',

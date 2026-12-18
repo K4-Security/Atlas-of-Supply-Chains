@@ -1,14 +1,14 @@
 'use client';
 
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
-import styles from '@/shared/ui/FilterPanel/FilterPanel.module.css';
+import { FilterChip } from '@/shared/ui/FilterChip';
 
 export function CompanyFilterChip({ name, onClear }: { name: string; onClear: () => void }) {
-  const { t } = useTranslation('common');
+  const t = useTranslations('common');
   return (
-    <button type="button" className={`${styles.chip} u-self-start`} aria-label={t('filter.company', { company: name })} onClick={onClear}>
-      {name} <span aria-hidden="true">×</span>
-    </button>
+    <FilterChip className="u-self-start" removeLabel={t('filter.company', { company: name })} onRemove={onClear}>
+      {name}
+    </FilterChip>
   );
 }

@@ -2,12 +2,15 @@ import type { Metadata } from 'next';
 
 import { Suspense } from 'react';
 
-import { fixedT } from '@/i18n/config';
+import { getTranslations } from 'next-intl/server';
 
 import { InviteSignup } from '@/component/auth/InviteSignup';
 import { PageSpinner } from '@/shared/ui/Spinner/PageSpinner';
 
-export const metadata: Metadata = { title: fixedT('auth')('invite.pageTitle') };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('auth');
+  return { title: t('invite.pageTitle') };
+}
 
 export default function InviteSignupPage() {
   return (

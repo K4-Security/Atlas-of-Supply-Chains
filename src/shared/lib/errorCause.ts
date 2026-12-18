@@ -1,7 +1,16 @@
 import { ApiError } from '@/shared/api/client';
 
 /** Presentation categories for request failures used by shared error UI. */
-export type ErrorCause = 'offline' | 'network' | 'timeout' | 'server' | 'response' | 'expired' | 'forbidden' | 'notFound' | 'unknown';
+export type ErrorCause =
+  | 'offline'
+  | 'network'
+  | 'timeout'
+  | 'server'
+  | 'response'
+  | 'expired'
+  | 'forbidden'
+  | 'notFound'
+  | 'unknown';
 
 /** Maps an API or browser failure to a category used by error views. */
 export const errorCause = (error: unknown): ErrorCause => {

@@ -1,11 +1,13 @@
 'use client';
 
-import { useCallback, useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type MouseEvent } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type ComponentPropsWithRef, type MouseEvent } from 'react';
 
 import styles from './Button.module.css';
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: ButtonVariant;
+type NativeButtonProps = ComponentPropsWithRef<'button'>;
+
+type ButtonProps = NativeButtonProps & {
+  variant?: ButtonVariant | 'unstyled';
   fullWidth?: boolean;
   size?: 'small' | 'medium' | 'large';
   wrap?: boolean;
@@ -25,10 +27,30 @@ export function Button({
   disabled,
   ...rest
 }: ButtonProps) {
-  const classes = [styles.button, styles[variant], fullWidth && styles.full, size !== 'medium' && styles[size], wrap && styles.wrap, className]
-    .filter(Boolean)
-    .join(' ');
-  if (disabledReason && !disabled) return <ReasonButton className={classes} reason={disabledReason} fullWidth={fullWidth} {...rest} type={type} />;
+  const classes =
+    variant === 'unstyled'
+      ? className
+      : [
+          styles.button,
+          styles[variant],
+          fullWidth && styles.full,
+          size !== 'medium' && styles[size],
+          wrap && styles.wrap,
+          className,
+        ]
+          .filter(Boolean)
+          .join(' ');
+  if (disabledReason && !disabled) {
+    return (
+      <ReasonButton
+        {...rest}
+        type={type}
+        className={classes}
+        reason={disabledReason}
+        fullWidth={variant !== 'unstyled' && fullWidth}
+      />
+    );
+  }
   return <button type={type} className={classes} disabled={disabled} {...rest} />;
 }
 
@@ -39,7 +61,7 @@ function ReasonButton({
   fullWidth,
   onClick,
   ...rest
-}: ButtonHTMLAttributes<HTMLButtonElement> & { reason: string; fullWidth: boolean }) {
+}: NativeButtonProps & { reason: string; fullWidth: boolean }) {
   void onClick;
   const tipId = useId();
   const tipRef = useRef<HTMLSpanElement>(null);
@@ -81,7 +103,7 @@ function ReasonButton({
       <button
         {...rest}
         aria-disabled="true"
-        aria-describedby={[rest["aria-describedby"], tipId].filter(Boolean).join(" ")}
+        aria-describedby={[rest['aria-describedby'], tipId].filter(Boolean).join(' ')}
         data-disabled=""
         onClick={(e: MouseEvent<HTMLButtonElement>) => {
           e.preventDefault();

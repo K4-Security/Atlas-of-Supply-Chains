@@ -1,4 +1,11 @@
-import { getIdentifierResult, validateVleiCredential, updateIdentifierItem, removeIdentifierItem, requestIdentifierRecheck, saveVleiCredential } from '@/api/identifier';
+import {
+  getIdentifierResult,
+  validateVleiCredential,
+  updateIdentifierItem,
+  removeIdentifierItem,
+  requestIdentifierRecheck,
+  saveVleiCredential,
+} from '@/api/identifier';
 import type { IdentifierResult, UpdateIdentifierItemInput, IdentifierRecheckInput } from '@/schema/identifier';
 import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
 import { refreshIdentifierViews } from '@/query/invalidation';
@@ -25,7 +32,6 @@ export const useIdentifierResultQuery = () => {
     refetchIntervalInBackground: true,
   });
 };
-
 
 /** Checks a credential before saving it. The validation request does not replace the stored credential. */
 export const useValidateVleiMutation = () => useMutation({ mutationFn: validateVleiCredential });

@@ -1,6 +1,7 @@
 # ASC
 
-Atlas of Supply Chains (ASC) is a supply chain collaboration demo where companies verify their identifiers (LEI, DID, GLN, vLEI), connect with suppliers and customers, and request, submit, and review data from their partners.
+Atlas of Supply Chains (ASC) is a supply chain collaboration demo where companies verify business identifiers (LEI, DID, GLN, vLEI), connect with partners, and request, submit, and review supply chain data.
+a from their partners.
 
 ## Requirements
 
@@ -16,7 +17,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. If demo auto-fill or sample accounts are enabled in the demo configuration, follow the on-screen sign-in or sign-up defaults to explore.
+Open `http://localhost:3000` and use the provided demo options or sample credentials to explore.
 
 ## Build and Run
 
@@ -26,7 +27,7 @@ npm run build
 npm run start
 ```
 
-By default, `npm run start` listens on port `3000` (for example, `npm run start -- --port 8080` to use another port). Because API routes run on the server, a static export (`output: 'export'`) is not supported.
+`npm run start` needs `ASC_ALLOW_MOCK=1` to run the standalone demo; otherwise `/api/*` returns `502`. It listens on port `3000` by default (pass `-- --port <port>` to change it). Static export (`output: 'export'`) is not supported because API routes run on the server.
 
 ## Verification
 
@@ -40,11 +41,10 @@ npm run build
 
 ## Configuration & Data Behavior
 
-- **Environment variables:** None required for standalone demo mode.
-- **Mock API & sample data:** Route handlers serve mock responses backed by JSON sample files (`public/mock-db/` or equivalent). Timestamps may advance relative to dataset metadata so sample records stay realistic.
-- **In-memory state:** Mutations (such as sessions, accounts, messages, invites, or records) are kept in server memory rather than written back to disk. Restarting the server resets state to the sample dataset.
-- **Public & multi-instance notes:** Files under `public/` are publicly accessible—do not place secrets or sensitive data there. In multi-instance or scale-to-zero deployments, each instance maintains its own in-memory state.
-- **Refreshing sample data:** Update the sample JSON files and bump the seed version constant (e.g., `SEED_VERSION`) if a running dev server needs to reload updated fixtures.
+- **Environment variables:** None required for standalone demo
+  - `ASC_ALLOW_MOCK`: Set to `1` to let a production build (`npm run start`) answer from the built-in mock. Demo servers only: it also enables the demo sign-ins.
+- **Data & state:** Standalone mode uses local sample fixtures and keeps runtime changes in memory; restarting the server resets state. Do not place secrets in `public/`, as those files are publicly served.
+- **Refreshing sample data:** Edit the sample JSON fixtures and bump the seed version constant (`SEED_VERSION`) to reload changes in a running dev server.
 
 ### Exercise mock scenarios
 
@@ -60,23 +60,10 @@ The Next.js `/api/*` route runs MSW handlers on the server. The demo needs no br
 
 To build a different scenario, edit the relevant JSON tables in `public/mock-db/` and restart the server or increment `SEED_VERSION`. Keep referenced IDs in sync when changing fixture rows across tables. Reloading fixtures resets in-memory edits and sessions.
 
-## Project Structure
+## Source Comments
 
-- `src/app/` — Routes, layouts, and server route handlers (`/api/*`)
-- `src/component/<domain>/` — Feature-specific UI components and styles
-- `src/api/`, `src/query/`, `src/schema/` — API clients, data-fetching hooks, and validation schemas
-- `src/constants/`, `src/store/`, `src/hooks/`, `src/lib/` — Constants, client state, hooks, and shared utilities
-- `src/layout/` & `src/shared/` — App shell and cross-feature reusable components/utilities
-- `src/mocks/` — Mock API handlers and in-memory state store
-
-## Source comments
-
-- Use English [TSDoc](https://tsdoc.org/) for public contracts that need explanation. Document constraints, defaults, and side effects that callers cannot learn from the signature.
-- Use `@param name - description`, `@returns`, and `@throws` when those details matter. Put mock limitations and framework rationale under `@remarks`. Use fenced `ts` or `tsx` examples under `@example` when they show a useful calling pattern.
-- Omit comments on self-explanatory re-exports, constants, types, and UI wrappers. Keep inline comments short and explain the reason for non-obvious code. Remove commented-out code and keep `TODO:` entries actionable.
+- Write English [TSDoc](https://tsdoc.org/) for public contracts, documenting non-obvious constraints, defaults, and side effects (`@param`, `@returns`, `@throws`, `@remarks`, and `@example` as needed).
 
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
-
-

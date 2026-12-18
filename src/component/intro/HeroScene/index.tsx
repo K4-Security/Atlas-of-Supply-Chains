@@ -1,6 +1,7 @@
-import type { TFunction } from 'i18next';
+import { useTranslations } from 'next-intl';
+import { runtimeKey } from '@/i18n/runtimeKey';
 
-import { CompanyIcon } from '@/shared/ui/icons';
+import { Icon } from '@/shared/ui/Icon';
 
 import { HERO_CHAINS, HERO_VIEWBOX, heroNetwork, heroTiers } from './config';
 import { HeroBranches } from './HeroBranches';
@@ -13,31 +14,37 @@ function NodeMark({ mark }: { mark: string }) {
       <text className={`${styles.mark} ${styles.upright}`} textAnchor="middle" dominantBaseline="central">
         {mark}
       </text>
-      <text className={`${styles.mark} ${styles.flipped}`} textAnchor="middle" dominantBaseline="central" transform="scale(-1 1)">
+      <text
+        className={`${styles.mark} ${styles.flipped}`}
+        textAnchor="middle"
+        dominantBaseline="central"
+        transform="scale(-1 1)"
+      >
         {mark}
       </text>
     </>
   );
 }
 
-export function HeroScene({ t }: { t: TFunction<'intro'> }) {
+export function HeroScene() {
+  const t = useTranslations('intro');
   return (
     <div className={styles.scene}>
       <HeroBranches />
       <div className={styles.hub} data-hub>
         <span className={styles.hubMark} aria-hidden="true">
-          <CompanyIcon width={36} height={36} />
+          <Icon name="company" size="xl" />
         </span>
         <span className="visually-hidden">{t('scene.hub.name')}</span>
       </div>
       <ul className={styles.chains} aria-label={t('scene.label')}>
         {HERO_CHAINS.map(({ id, accent, shape }, i) => {
           const { tier1, tier2, tier3, links } = heroNetwork(shape);
-          const mark = t(`scene.chains.${id}.mark`);
-          const tiers = t(`scene.chains.${id}.tiers`, { returnObjects: true }) as string[];
+          const mark = t(runtimeKey(`scene.chains.${id}.mark`));
+          const tiers = t.raw(runtimeKey(`scene.chains.${id}.tiers`)) as string[];
           return (
             <li key={id} className={styles.chain} data-chain={accent} style={{ animationDelay: `${0.2 + i * 0.12}s` }}>
-              <span className={styles.title}>{t(`scene.chains.${id}.title`)}</span>
+              <span className={styles.title}>{t(runtimeKey(`scene.chains.${id}.title`))}</span>
               <div className={styles.orbit}>
                 <svg className={styles.network} viewBox={HERO_VIEWBOX} aria-hidden="true" focusable="false">
                   {links.map((d) => (

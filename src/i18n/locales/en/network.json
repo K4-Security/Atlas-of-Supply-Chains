@@ -7,6 +7,11 @@
     "suppliers": "Suppliers",
     "customers": "Customers"
   },
+  "view": {
+    "label": "View",
+    "map": "Map",
+    "list": "List"
+  },
   "zoomIn": "Zoom in",
   "zoomOut": "Zoom out",
   "column": {
@@ -31,8 +36,8 @@
     },
     "position": "Position",
     "side": {
-      "DOWN": "Tier {{tier}} supplier",
-      "UP": "Tier {{tier}} customer"
+      "DOWN": "Tier {tier} supplier",
+      "UP": "Tier {tier} customer"
     },
     "viaParent": "(relationship with its Tier 1 company)",
     "type": "Connection type",
@@ -55,18 +60,18 @@
     "identifier": "Verification status"
   },
   "cluster": {
-    "count": "{{count}}",
-    "open": "Show {{count}} {{status}} {{area}}",
-    "current": "{{name}} · {{count}}",
+    "count": "{count}",
+    "open": "Show {count} {status} {area}",
+    "current": "{name} · {count}",
     "back": "← All groups",
-    "showSelected": "Show the group of {{name}}",
-    "children": "Tier 2 under {{parent}}",
-    "openOther": "Open {{name}} ({{count}})",
+    "showSelected": "Show the group of {name}",
+    "children": "Tier 2 under {parent}",
+    "openOther": "Open {name} ({count})",
     "noCountry": "Unknown country"
   },
   "mobile": {
     "search": "Search company name or DID",
-    "more": "Show {{count}} more",
+    "more": "Show {count} more",
     "less": "Show less"
   },
   "expand": "Enter full screen",
@@ -78,16 +83,15 @@
   },
   "emptySideHint": "See companies in the other direction on the All tab.",
   "emptyAction": "Find Companies",
-  "heading": "Supply chain map for {{company}}",
+  "heading": "Supply chain map for {company}",
   "half": {
     "upstream": "Upstream",
     "downstream": "Downstream"
   },
   "legendFlow": "Flow of goods",
   "area": {
-    "DOWN": "Tier {{tier}} suppliers",
-    "UP": "Tier {{tier}} customers"
+    "DOWN": "Tier {tier} suppliers",
+    "UP": "Tier {tier} customers"
   },
-  "meCount_one": "{{count}} Tier 1 partner",
-  "meCount_other": "{{count}} Tier 1 partners"
+  "meCount": "{count, plural, one {# Tier 1 partner} other {# Tier 1 partners}}"
 }

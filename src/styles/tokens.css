@@ -1,4 +1,3 @@
-
 :root {
   --content-max: 1200px;
 
@@ -23,8 +22,9 @@
   --space-10: 40px;
   --space-14: 56px;
 
-  --font-family: var(--font-pretendard), Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
-    'Malgun Gothic', sans-serif;
+  --font-family:
+    var(--font-pretendard), Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic',
+    sans-serif;
   --font-size-body: 17px;
   --font-size-small: 15px;
   --font-size-xsmall: 13px;
@@ -180,4 +180,6 @@
   /* Above the top bar, below the mobile drawer backdrop (--z-drawer - 1) and the chat dock. */
   --z-launcher: 35;
   --z-drawer: 40;
+  /* Getting-started hint: above the top bar, below the mobile drawer and its backdrop. */
+  --z-guide: 35;
 }

@@ -34,8 +34,11 @@ const TARGET_PATH: Record<LinkTargetType, string> = {
 };
 
 /** Builds a list URL filtered to a company and tab. */
-export const companyListPath = (type: 'SENT_CONNECTION' | 'RECEIVED_CONNECTION' | 'SENT_DATA' | 'RECEIVED_DATA', companyId: string, tab: string) =>
-  withQuery(TARGET_PATH[type], { tab, company: companyId });
+export const companyListPath = (
+  type: 'SENT_CONNECTION' | 'RECEIVED_CONNECTION' | 'SENT_DATA' | 'RECEIVED_DATA',
+  companyId: string,
+  tab: string,
+) => withQuery(TARGET_PATH[type], { tab, company: companyId });
 
 /** Resolves a notification target into a route and the appropriate focus parameters. */
 export const linkTargetPath = (target: LinkTarget) => {

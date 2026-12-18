@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { useDisconnectConnectionMutation } from '@/query/connection';
 import { blocksSubmit } from '@/shared/lib/errorCause';
@@ -18,7 +18,8 @@ type DisconnectButtonProps = {
 };
 
 export function DisconnectButton({ connectionId, companyName, fullWidth, size }: DisconnectButtonProps) {
-  const { t } = useTranslation(['connection', 'common']);
+  const t = useTranslations('connection');
+  const tCommon = useTranslations('common');
   const [open, setOpen] = useState(false);
   const disconnect = useDisconnectConnectionMutation();
   const showToast = useToastStore((s) => s.show);
@@ -45,9 +46,9 @@ export function DisconnectButton({ connectionId, companyName, fullWidth, size }:
         tone="danger"
         title={t('disconnect.title', { company: companyName })}
         confirmLabel={t('disconnect.action')}
-        cancelLabel={t('action.cancel', { ns: 'common' })}
+        cancelLabel={tCommon('action.cancel')}
         busy={disconnect.isPending}
-        busyLabel={t('state.submitting', { ns: 'common' })}
+        busyLabel={tCommon('state.submitting')}
         confirmDisabled={blocksSubmit(disconnect.error)}
       >
         <p>{t('disconnect.body')}</p>

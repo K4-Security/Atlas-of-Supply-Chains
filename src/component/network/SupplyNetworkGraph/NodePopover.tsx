@@ -2,9 +2,10 @@
 
 import { ScrollFade } from '@/shared/ui/ScrollFade';
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
-import { CloseIcon } from '@/shared/ui/icons';
+import { Button } from '@/shared/ui/Button';
+import { Icon } from '@/shared/ui/Icon';
 
 import styles from './SupplyNetworkGraph.module.css';
 
@@ -19,7 +20,7 @@ type NodePopoverProps = {
 };
 
 export function NodePopover({ position, onClose, children }: NodePopoverProps) {
-  const { t } = useTranslation('network');
+  const t = useTranslations('network');
   const ref = useRef<HTMLElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const [size, setSize] = useState({ canvasW: 0, canvasH: 0, height: 0 });
@@ -77,9 +78,15 @@ export function NodePopover({ position, onClose, children }: NodePopoverProps) {
       }}
       onKeyDown={handleKeyDown}
     >
-      <button type="button" className={styles.popoverClose} aria-label={t('detail.close')} onClick={dismiss}>
-        <CloseIcon aria-hidden="true" width={20} height={20} />
-      </button>
+      <Button
+        variant="unstyled"
+        type="button"
+        className={styles.popoverClose}
+        aria-label={t('detail.close')}
+        onClick={dismiss}
+      >
+        <Icon name="close" size="md" />
+      </Button>
       <ScrollFade>
         <div className={styles.popoverBody}>{children}</div>
       </ScrollFade>

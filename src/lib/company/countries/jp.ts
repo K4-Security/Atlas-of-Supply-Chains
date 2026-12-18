@@ -10,4 +10,9 @@ const check = (v: string) => {
   return 9 - (sum % 9) === Number(v[0]);
 };
 
-export const jp: BusinessNumberRule = { example: '1234567890123', normalize: onlyDigits, issue: shape(/^\d{13}$/, check), source: null };
+export const jp: BusinessNumberRule = {
+  example: '1234567890123',
+  normalize: onlyDigits,
+  issue: shape(/^\d{13}$/, check),
+  source: null,
+};

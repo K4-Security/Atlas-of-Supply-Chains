@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type ComponentProps } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { Button } from '@/shared/ui/Button';
 import { TextField } from '@/shared/ui/TextField';
@@ -20,7 +20,7 @@ type AddressFieldsProps = {
 };
 
 export function AddressFields({ country, address, addressDetail, onAddress }: AddressFieldsProps) {
-  const { t } = useTranslation('company');
+  const t = useTranslations('company');
   const [searching, setSearching] = useState(false);
   const roadAddress = country === ROAD_ADDRESS_COUNTRY;
 
@@ -46,7 +46,12 @@ export function AddressFields({ country, address, addressDetail, onAddress }: Ad
         </div>
       </div>
       <div className="u-span-all">
-        <TextField label={t('registration.field.addressDetailOptional')} autoComplete="address-line2" maxLength={COMPANY_MAX.addressDetail} {...addressDetail} />
+        <TextField
+          label={t('registration.field.addressDetailOptional')}
+          autoComplete="address-line2"
+          maxLength={COMPANY_MAX.addressDetail}
+          {...addressDetail}
+        />
       </div>
       <AddressSearchModal open={searching} onClose={() => setSearching(false)} onSelect={onAddress} />
     </>

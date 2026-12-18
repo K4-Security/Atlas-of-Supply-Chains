@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { loadKakaoPostcode, type PostcodeResult } from '@/shared/lib/kakaoPostcode';
 import { Alert } from '@/shared/ui/Alert';
@@ -18,7 +18,8 @@ type AddressSearchModalProps = {
 };
 
 export function AddressSearchModal({ open, onClose, onSelect }: AddressSearchModalProps) {
-  const { t } = useTranslation(['company', 'common']);
+  const t = useTranslations('company');
+  const tCommon = useTranslations('common');
   const containerRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [attempt, setAttempt] = useState(0);
@@ -57,17 +58,17 @@ export function AddressSearchModal({ open, onClose, onSelect }: AddressSearchMod
       open={open}
       onClose={onClose}
       title={t('registration.address.searchTitle')}
-      closeLabel={t('action.close', { ns: 'common' })}
+      closeLabel={tCommon('action.close')}
     >
       {status === 'error' && (
         <div className="u-stack-sm">
           <Alert tone="danger">{t('registration.address.searchError')}</Alert>
           <Button variant="secondary" className="u-self-start" onClick={retry}>
-            {t('action.retry', { ns: 'common' })}
+            {tCommon('action.retry')}
           </Button>
         </div>
       )}
-      {status === 'loading' && <Spinner label={t('state.loading', { ns: 'common' })} />}
+      {status === 'loading' && <Spinner label={tCommon('state.loading')} />}
       <div ref={containerRef} className={styles.postcode} hidden={status !== 'ready'} />
     </Modal>
   );

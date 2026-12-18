@@ -1,14 +1,15 @@
 'use client';
 
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { Spinner } from '@/shared/ui/Spinner';
+import { useRouter } from '@/i18n/navigation';
 
 /** Redirects legacy links while preserving incoming query values and destination-specific defaults. */
 export function LegacyRedirect({ to, params = {} }: { to: string; params?: Record<string, string> }) {
-  const { t } = useTranslation('common');
+  const t = useTranslations('common');
   const search = useSearchParams();
   const router = useRouter();
   useEffect(() => {

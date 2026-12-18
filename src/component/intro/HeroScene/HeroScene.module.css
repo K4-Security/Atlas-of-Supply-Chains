@@ -88,7 +88,6 @@
   isolation: isolate;
 }
 
-
 .orbit::before,
 .orbit::after {
   content: '';
@@ -178,7 +177,6 @@
   stroke-width: 2.5;
   filter: drop-shadow(0 0 10px var(--chain));
 }
-
 
 .mark {
   fill: var(--chain);
@@ -285,7 +283,6 @@
   .chain:nth-child(even) .tier[data-level='1'] {
     text-align: left;
   }
-
 
   .branches {
     position: absolute;

@@ -8,5 +8,9 @@ export function RelativeDateTime({ value, className }: { value: string; classNam
   const relative = useRelativeTime();
   const exact = formatDate(value, true);
   const text = relative(value);
-  return <time className={className} dateTime={value} title={exact} aria-label={text + ' · ' + exact}>{text}</time>;
+  return (
+    <time className={className} dateTime={value} title={exact} aria-label={text + ' · ' + exact}>
+      {text}
+    </time>
+  );
 }

@@ -1,6 +1,6 @@
 import { ScrollFade } from '@/shared/ui/ScrollFade';
 import { useCallback, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import type { SupplyStatus } from '@/constants/connection';
 import { useCountryName } from '@/shared/hooks/useCountryName';
@@ -8,7 +8,7 @@ import { CompanyName } from '@/component/company/CompanyName';
 import { supplyStatusPresentation } from '@/lib/connection/tones';
 import { Button } from '@/shared/ui/Button';
 
-import { buildTopology, describeGroup, EDGE_STYLE, groupKey, inGroup, visibleNodes, type GraphView, type TopoNode } from './layout';
+import { buildTopology, describeGroup, EDGE_STYLE, groupKey, inGroup, type GraphView, type TopoNode } from './layout';
 import { NodePopover } from './NodePopover';
 import styles from './SupplyNetworkGraph.module.css';
 import { VisCanvas, type VisCanvasHandle } from './VisCanvas';
@@ -58,19 +58,35 @@ type CircleDraw = {
   fill: string;
   textColor: string;
   border?: number;
+  dashed?: boolean;
 };
 
 const wrapText = (ctx: CanvasRenderingContext2D, text: string) =>
   text.split('\n').flatMap((part) =>
     part.split(' ').reduce<string[]>((lines, word) => {
       const last = lines.at(-1);
-      if (last !== undefined && ctx.measureText(`${last} ${word}`).width <= LABEL_WIDTH) return [...lines.slice(0, -1), `${last} ${word}`];
+      if (last !== undefined && ctx.measureText(`${last} ${word}`).width <= LABEL_WIDTH)
+        return [...lines.slice(0, -1), `${last} ${word}`];
       return [...lines, word];
     }, []),
   );
 
 const circleRenderer =
-  ({ radius, stroke, palette, count, caption, fontSize, bold = false, sub, above = false, fill, textColor, border = 4 }: CircleDraw) =>
+  ({
+    radius,
+    stroke,
+    palette,
+    count,
+    caption,
+    fontSize,
+    bold = false,
+    sub,
+    above = false,
+    fill,
+    textColor,
+    border = 4,
+    dashed = false,
+  }: CircleDraw) =>
   ({ ctx, x, y, state }: { ctx: CanvasRenderingContext2D; x: number; y: number; state: { hover: boolean } }) => ({
     drawNode() {
       ctx.beginPath();
@@ -79,7 +95,9 @@ const circleRenderer =
       ctx.fill();
       ctx.lineWidth = state.hover ? border + 2 : border;
       ctx.strokeStyle = state.hover ? palette.primary : stroke;
+      if (dashed) ctx.setLineDash([8, 6]);
       ctx.stroke();
+      ctx.setLineDash([]);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       if (count !== undefined) {
@@ -89,9 +107,14 @@ const circleRenderer =
       }
       const font = `${bold ? 700 : 500} ${fontSize}px ${palette.font}`;
       ctx.font = font;
-      const lines = [...wrapText(ctx, caption).map((text) => ({ text, font })), ...(sub ? [{ text: sub, font: `500 ${FONT.tier2}px ${palette.font}` }] : [])];
+      const lines = [
+        ...wrapText(ctx, caption).map((text) => ({ text, font })),
+        ...(sub ? [{ text: sub, font: `500 ${FONT.tier2}px ${palette.font}` }] : []),
+      ];
       const lineHeight = fontSize * 1.2;
-      const first = above ? y - radius - border - lineHeight * (lines.length - 0.5) : y + radius + border + lineHeight * 0.7;
+      const first = above
+        ? y - radius - border - lineHeight * (lines.length - 0.5)
+        : y + radius + border + lineHeight * 0.7;
       ctx.lineJoin = 'round';
       ctx.lineWidth = 6;
       ctx.strokeStyle = palette.canvas;
@@ -105,8 +128,19 @@ const circleRenderer =
     nodeDimensions: { width: radius * 2, height: radius * 2 },
   });
 
-export function GraphCanvas({ network, size, direction = 'all', selectedId = null, onSelect, detail, onDeselect, onExpand }: SupplyNetworkGraphProps & { onExpand?: () => void }) {
-  const { t } = useTranslation(['network', 'connection']);
+export function GraphCanvas({
+  network,
+  nodes: shown = network.nodes,
+  size,
+  direction = 'all',
+  selectedId = null,
+  onSelect,
+  detail,
+  onDeselect,
+  onExpand,
+}: SupplyNetworkGraphProps & { onExpand?: () => void }) {
+  const t = useTranslations('network');
+  const tConnection = useTranslations('connection');
   const palette = usePalette();
   const canvas = useRef<VisCanvasHandle>(null);
   const [anchor, setAnchor] = useState<{ x: number; y: number } | null>(null);
@@ -116,17 +150,17 @@ export function GraphCanvas({ network, size, direction = 'all', selectedId = nul
     setViewFor(direction);
     setView({ mode: 'overview' });
   }
-  if (view.mode === 'group' && !visibleNodes(network.nodes, direction).some((n) => inGroup(n, view.key))) setView({ mode: 'overview' });
+  if (view.mode === 'group' && !shown.some((n) => inGroup(n, view.key))) setView({ mode: 'overview' });
   const selectedNode = network.nodes.find((n) => n.id === selectedId);
   const openGroup = useCallback((key: string) => setView({ mode: 'group', key }), []);
-  const topo = useMemo(() => buildTopology(network, direction, view), [network, direction, view]);
+  const topo = useMemo(() => buildTopology(network, shown, view), [network, shown, view]);
   const layoutKey = topo.nodes.map((n) => `${n.id}@${n.kind === 'company' ? n.node.side : ''}`).join('|');
   const holder = useMemo(() => {
     const node = network.nodes.find((n) => n.id === selectedId);
     if (!node || topo.nodes.some((n) => n.id === node.id)) return null;
     return topo.nodes.find((n) => n.kind === 'cluster' && inGroup(node, n.key))?.id ?? null;
   }, [network, selectedId, topo]);
-  const areaLabel = useCallback((s: string, tr: number | string) => t(`area.${s}`, { tier: tr }), [t]);
+  const areaLabel = useCallback((s: 'DOWN' | 'UP', tr: number | string) => t(`area.${s}`, { tier: tr }), [t]);
   const countryName = useCountryName();
   type Cluster = Extract<TopoNode, { kind: 'cluster' }>;
   const clusterCaption = useCallback(
@@ -135,24 +169,30 @@ export function GraphCanvas({ network, size, direction = 'all', selectedId = nul
         ? t('cluster.children', { parent: c.parentName ?? '***' })
         : c.country
           ? `${areaLabel(c.side, c.tier)} · ${countryName(c.country === '-' ? null : c.country) ?? t('cluster.noCountry')}`
-          : `${areaLabel(c.side, c.tier)} · ${t(`connection:status.supply.${c.status}`)}`,
-    [t, areaLabel, countryName],
+          : `${areaLabel(c.side, c.tier)} · ${tConnection(`status.supply.${c.status}`)}`,
+    [t, tConnection, areaLabel, countryName],
   );
   const clusterLabel = useCallback(
     (c: Cluster) =>
       c.tier === 1 && !c.country
-        ? t('cluster.open', { area: areaLabel(c.side, c.tier).toLowerCase(), status: t(`connection:status.supply.${c.status}`).toLowerCase(), count: c.count })
+        ? t('cluster.open', {
+            area: areaLabel(c.side, c.tier).toLowerCase(),
+            status: tConnection(`status.supply.${c.status}`).toLowerCase(),
+            count: c.count,
+          })
         : t('cluster.openOther', { name: clusterCaption(c), count: c.count }),
-    [t, areaLabel, clusterCaption],
+    [t, tConnection, areaLabel, clusterCaption],
   );
   const currentGroup = useMemo(() => {
     if (view.mode !== 'group') return null;
     const info = describeGroup(network, view.key);
-    const count = visibleNodes(network.nodes, direction).filter((n) => inGroup(n, view.key)).length;
+    const count = shown.filter((n) => inGroup(n, view.key)).length;
     return t('cluster.current', { name: clusterCaption({ ...info, status: info.status ?? 'CONNECTED' }), count });
-  }, [view, network, direction, t, clusterCaption]);
+  }, [view, network, shown, t, clusterCaption]);
 
-  const tier1Count = useMemo(() => visibleNodes(network.nodes, direction).filter((n) => n.tier === 1).length, [network, direction]);
+  const tier1Count = useMemo(() => shown.filter((n) => n.tier === 1).length, [shown]);
+  // A company with no connected partner yet is drawn as an open, dashed outline.
+  const unconnected = !network.nodes.some((n) => n.tier === 1 && n.status === 'CONNECTED');
   const vis = useMemo(() => {
     if (!palette) return { nodes: [], edges: [] };
     const nodes = topo.nodes.map((n) => {
@@ -163,7 +203,16 @@ export function GraphCanvas({ network, size, direction = 'all', selectedId = nul
           ...base,
           fixed: true,
           title: `${n.name} · ${t('meCount', { count: tier1Count })}`,
-          ctxRenderer: circleRenderer({ ...draw, radius: 38, count: String(tier1Count), caption: n.name, sub: t('me'), fontSize: FONT.me, bold: true, stroke: palette.muted, fill: palette.muted }),
+          ctxRenderer: circleRenderer({
+            ...draw,
+            radius: 38,
+            count: String(tier1Count),
+            caption: n.name,
+            sub: t('me'),
+            fontSize: FONT.me,
+            bold: true,
+            ...(unconnected ? { stroke: palette.muted, dashed: true } : { stroke: palette.muted, fill: palette.muted }),
+          }),
         };
       }
       if (n.kind === 'cluster') {
@@ -184,7 +233,7 @@ export function GraphCanvas({ network, size, direction = 'all', selectedId = nul
       const selected = n.id === selectedId;
       return {
         ...base,
-        title: `${c.name} · Tier ${c.tier} · ${t(`connection:status.supply.${c.status}`)}`,
+        title: `${c.name} · Tier ${c.tier} · ${tConnection(`status.supply.${c.status}`)}`,
         ctxRenderer: circleRenderer({
           ...draw,
           radius: (c.tier === 1 ? 19 : 14) + (selected ? 4 : 0),
@@ -207,7 +256,7 @@ export function GraphCanvas({ network, size, direction = 'all', selectedId = nul
       arrows: { to: { enabled: true, scaleFactor: ARROW_SCALE[e.status] } },
     }));
     return { nodes, edges };
-  }, [palette, topo, tier1Count, selectedId, holder, t, clusterCaption, clusterLabel]);
+  }, [palette, topo, tier1Count, unconnected, selectedId, holder, t, tConnection, clusterCaption, clusterLabel]);
 
   const onNodeClick = useCallback(
     (id: string) => {
@@ -233,10 +282,20 @@ export function GraphCanvas({ network, size, direction = 'all', selectedId = nul
               {t('cluster.showSelected', { name: selectedNode.name })}
             </Button>
           )}
-          <Button variant="tertiary" aria-label={t('zoomOut')} title={t('zoomOut')} onClick={() => canvas.current?.zoomBy(1 / ZOOM_STEP)}>
+          <Button
+            variant="tertiary"
+            aria-label={t('zoomOut')}
+            title={t('zoomOut')}
+            onClick={() => canvas.current?.zoomBy(1 / ZOOM_STEP)}
+          >
             −
           </Button>
-          <Button variant="tertiary" aria-label={t('zoomIn')} title={t('zoomIn')} onClick={() => canvas.current?.zoomBy(ZOOM_STEP)}>
+          <Button
+            variant="tertiary"
+            aria-label={t('zoomIn')}
+            title={t('zoomIn')}
+            onClick={() => canvas.current?.zoomBy(ZOOM_STEP)}
+          >
             +
           </Button>
           {onExpand && (
@@ -259,24 +318,41 @@ export function GraphCanvas({ network, size, direction = 'all', selectedId = nul
           onTrack={detail ? setAnchor : undefined}
         />
         {direction !== 'suppliers' && <span className={`${styles.half} ${styles.upstream}`}>{t('half.upstream')}</span>}
-        {direction !== 'customers' && <span className={`${styles.half} ${styles.downstream}`}>{t('half.downstream')}</span>}
+        {direction !== 'customers' && (
+          <span className={`${styles.half} ${styles.downstream}`}>{t('half.downstream')}</span>
+        )}
         <ScrollFade className={styles.keyList}>
           <ul className={styles.keyItems} aria-label={t('keyList')}>
             {topo.nodes.map((n) =>
               n.kind === 'cluster' ? (
                 <li key={n.id}>
-                  <button type="button" className={styles.keyItem} onClick={() => openGroup(n.key)}>
+                  <Button variant="unstyled" type="button" className={styles.keyItem} onClick={() => openGroup(n.key)}>
                     {clusterLabel(n)}
-                  </button>
+                  </Button>
                 </li>
               ) : n.kind === 'company' && onSelect ? (
                 <li key={n.id}>
-                  <button type="button" className={styles.keyItem} aria-pressed={n.id === selectedId} onClick={() => onSelect(n.id)}>
-                    {n.node.masked ? <span>{n.node.name}</span> : <CompanyName name={n.node.name} identifierStatus={n.node.identifierStatus} validity={n.node.validity} />}
+                  <Button
+                    variant="unstyled"
+                    type="button"
+                    className={styles.keyItem}
+                    aria-pressed={n.id === selectedId}
+                    onClick={() => onSelect(n.id)}
+                  >
+                    {n.node.masked ? (
+                      <span>{n.node.name}</span>
+                    ) : (
+                      <CompanyName
+                        name={n.node.name}
+                        identifierStatus={n.node.identifierStatus}
+                        validity={n.node.validity}
+                      />
+                    )}
                     <span className="u-small u-muted">
-                      Tier {n.node.tier} · {t(supplyStatusPresentation(n.node.status, n.node.direct?.disconnected).label)}
+                      Tier {n.node.tier} ·{' '}
+                      {tConnection(supplyStatusPresentation(n.node.status, n.node.direct?.disconnected).label)}
                     </span>
-                  </button>
+                  </Button>
                 </li>
               ) : null,
             )}

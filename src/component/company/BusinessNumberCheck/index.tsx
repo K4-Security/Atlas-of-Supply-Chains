@@ -1,41 +1,54 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useState, type ReactNode } from 'react';
+import { useTranslations } from 'next-intl';
+import { runtimeKey } from '@/i18n/runtimeKey';
 
 import { useValidateBusinessNumberMutation } from '@/query/company';
 import { Button } from '@/shared/ui/Button';
-import { AlertModal } from '@/shared/ui/Modal/AlertModal';
 import type { StatusTone } from '@/shared/ui/StatusChip';
-import { useToastStore } from '@/shared/ui/Toast';
 
-import { businessNumberIssue } from '@/constants/company';
-import { normalizeBusinessNumber, type BusinessCheck, type BusinessCheckResult } from '@/schema/company';
+import {
+  businessNumberMessage,
+  normalizeBusinessNumber,
+  type BusinessCheck,
+  type BusinessCheckResult,
+} from '@/schema/company';
 import styles from './BusinessNumberCheck.module.css';
 
 type CheckValues = { businessNumber: string; representativeName: string; openingDate: string };
 
-export const BUSINESS_CHECK_TONE = { VERIFIED: 'success', CLOSED: 'danger', MISMATCH: 'danger', ERROR: 'caution' } as const satisfies Record<BusinessCheckResult, StatusTone>;
+export const BUSINESS_CHECK_TONE = {
+  VERIFIED: 'success',
+  CLOSED: 'danger',
+  MISMATCH: 'danger',
+  ERROR: 'caution',
+} as const satisfies Record<BusinessCheckResult, StatusTone>;
 
-const keyOf = (v: CheckValues) => [normalizeBusinessNumber(v.businessNumber), v.representativeName.trim(), v.openingDate].join('|');
+const keyOf = (v: CheckValues) =>
+  [normalizeBusinessNumber(v.businessNumber), v.representativeName.trim(), v.openingDate].join('|');
 
 /** Coordinates business registration verification with the current form values. */
 export function useBusinessNumberCheck(values: CheckValues, saved?: CheckValues | null) {
-  const { t } = useTranslation('company');
-  const showToast = useToastStore((s) => s.show);
+  const t = useTranslations('company');
+  const tCommon = useTranslations('common');
   const mutation = useValidateBusinessNumberMutation();
-  const [checked, setChecked] = useState<{ key: string; check: BusinessCheck } | null>(null);
-  const [alertOpen, setAlertOpen] = useState(false);
+  // check is null when the request itself failed; either way the result belongs to the values it was run with.
+  const [checked, setChecked] = useState<{ key: string; check: BusinessCheck | null } | null>(null);
+  const [issue, setIssue] = useState<{ number: string; message: string } | null>(null);
+  const number = normalizeBusinessNumber(values.businessNumber);
   const key = keyOf(values);
-  const latestKey = useRef(key);
-  useEffect(() => {
-    latestKey.current = key;
-  }, [key]);
   const current = checked?.key === key ? checked.check : null;
+  const result: BusinessCheckResult | null = checked?.key === key ? (checked.check?.result ?? 'ERROR') : null;
   const unchanged = Boolean(saved) && keyOf(saved as CheckValues) === key;
-  const ready = businessNumberIssue(values.businessNumber) === null && Boolean(values.representativeName.trim()) && Boolean(values.openingDate);
+  const ready = Boolean(number) && Boolean(values.representativeName.trim()) && Boolean(values.openingDate);
+  const issueText = issue?.number === number ? tCommon(runtimeKey(issue.message)) : undefined;
 
   const run = () => {
+    // The format and check digit are checked only here, so typing never shows them.
+    const message = businessNumberMessage('KR', values.businessNumber);
+    setIssue(message ? { number, message } : null);
+    if (message) return;
     mutation.mutate(
       {
         businessNumber: normalizeBusinessNumber(values.businessNumber),
@@ -43,15 +56,8 @@ export function useBusinessNumberCheck(values: CheckValues, saved?: CheckValues 
         openingDate: values.openingDate.replace(/-/g, ''),
       },
       {
-        onSuccess: (check) => {
-          setChecked({ key, check });
-          setAlertOpen(check.result !== 'VERIFIED');
-          if (check.result === 'VERIFIED' && latestKey.current === key) showToast(t('businessCheck.done'));
-        },
-        onError: () => {
-          setChecked(null);
-          setAlertOpen(true);
-        },
+        onSuccess: (check) => setChecked({ key, check }),
+        onError: () => setChecked({ key, check: null }),
       },
     );
   };
@@ -60,11 +66,15 @@ export function useBusinessNumberCheck(values: CheckValues, saved?: CheckValues 
     run,
     ready,
     pending: mutation.isPending,
-    failed: mutation.isError && !mutation.isPending,
     check: current,
-    verified: unchanged || current?.result === 'VERIFIED',
-    alertOpen,
-    closeAlert: () => setAlertOpen(false),
+    /** Verified by a check of the values on screen, as opposed to unchanged saved values. */
+    justVerified: result === 'VERIFIED',
+    verified: unchanged || result === 'VERIFIED',
+    /** The format error or failed result of the last check, or the form's error while the field is empty. */
+    fieldError: (formError: string | undefined) =>
+      issueText ??
+      (result && result !== 'VERIFIED' ? t(`businessCheck.message.${result}`) : undefined) ??
+      (number ? undefined : formError),
   };
 }
 
@@ -74,9 +84,7 @@ type BusinessNumberCheckProps = {
 };
 
 export function BusinessNumberCheck({ state, children }: BusinessNumberCheckProps) {
-  const { t } = useTranslation(['company', 'common']);
-  const { check } = state;
-  const result: BusinessCheckResult | null = state.failed ? 'ERROR' : (check?.result ?? null);
+  const t = useTranslations('company');
 
   return (
     <div className={styles.wrap}>
@@ -88,14 +96,10 @@ export function BusinessNumberCheck({ state, children }: BusinessNumberCheckProp
           </Button>
         </div>
       </div>
-      <AlertModal
-        open={state.alertOpen && result !== null && result !== 'VERIFIED'}
-        onClose={state.closeAlert}
-        title={t('businessCheck.alertTitle')}
-        confirmLabel={t('action.confirm', { ns: 'common' })}
-      >
-        {result && t(`businessCheck.message.${result}`)}
-      </AlertModal>
+      {/* A failed check shows as the field's error; a passed one is announced here, under the same field. */}
+      <p className={styles.ok} role="status">
+        {state.justVerified ? `\u2713 ${t('businessCheck.done')}` : ''}
+      </p>
     </div>
   );
 }

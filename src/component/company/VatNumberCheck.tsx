@@ -1,61 +1,67 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useState, type ReactNode } from 'react';
+import { useTranslations } from 'next-intl';
+import { runtimeKey } from '@/i18n/runtimeKey';
 
 import { useCheckVatNumberMutation } from '@/query/company';
 import { Button } from '@/shared/ui/Button';
-import { AlertModal } from '@/shared/ui/Modal/AlertModal';
-import { useToastStore } from '@/shared/ui/Toast';
 
-import { businessNumberIssueFor, normalizeFor } from '@/lib/company/businessNumber';
-import type { NumberCheck } from '@/schema/company';
+import { normalizeFor } from '@/lib/company/businessNumber';
+import { businessNumberMessage, type NumberCheck } from '@/schema/company';
 import styles from './BusinessNumberCheck/BusinessNumberCheck.module.css';
 
 /** EU VAT registration validity (VIES). Separate from the Korean business check: nothing is saved and it never blocks */
 export function useVatNumberCheck(country: string, value: string) {
-  const { t } = useTranslation('company');
-  const showToast = useToastStore((s) => s.show);
+  const t = useTranslations('company');
+  const tCommon = useTranslations('common');
   const mutation = useCheckVatNumberMutation();
-  const [checked, setChecked] = useState<{ key: string; check: NumberCheck } | null>(null);
-  const [alertOpen, setAlertOpen] = useState(false);
+  // check is null when the request itself failed.
+  const [checked, setChecked] = useState<{ key: string; check: NumberCheck | null } | null>(null);
+  const [issue, setIssue] = useState<{ key: string; message: string } | null>(null);
   const number = normalizeFor(country, value);
   const key = `${country}|${number}`;
-  const latestKey = useRef(key);
-  useEffect(() => {
-    latestKey.current = key;
-  }, [key]);
+  const result = checked?.key === key ? (checked.check ? checked.check.result : ('UNAVAILABLE' as const)) : null;
+
+  const issueText = issue?.key === key ? tCommon(runtimeKey(issue.message)) : undefined;
 
   const run = () => {
+    // The format and check digits are checked only here, so typing never shows them.
+    const message = businessNumberMessage(country, value);
+    setIssue(message ? { key, message } : null);
+    if (message) return;
     mutation.mutate(
       { country, number },
       {
-        onSuccess: (check) => {
-          setChecked({ key, check });
-          setAlertOpen(check.result !== 'VERIFIED');
-          if (check.result === 'VERIFIED' && latestKey.current === key) showToast(t('vatCheck.done'));
-        },
-        onError: () => {
-          setChecked(null);
-          setAlertOpen(true);
-        },
+        onSuccess: (check) => setChecked({ key, check }),
+        onError: () => setChecked({ key, check: null }),
       },
     );
   };
 
   return {
     run,
-    ready: Boolean(value.trim()) && businessNumberIssueFor(country, value) === null,
+    ready: Boolean(value.trim()),
     pending: mutation.isPending,
-    result: mutation.isError && !mutation.isPending ? ('UNAVAILABLE' as const) : checked?.key === key ? checked.check.result : null,
-    alertOpen,
-    closeAlert: () => setAlertOpen(false),
+    result,
+    /** The format error or failed result of the last check, or the form's error while the field is empty. */
+    fieldError: (formError: string | undefined) =>
+      issueText ??
+      (result && result !== 'VERIFIED'
+        ? t(`vatCheck.message.${result === 'UNAVAILABLE' ? 'UNAVAILABLE' : 'MISMATCH'}`)
+        : undefined) ??
+      (value.trim() ? undefined : formError),
   };
 }
 
-export function VatNumberCheck({ state, children }: { state: ReturnType<typeof useVatNumberCheck>; children: ReactNode }) {
-  const { t } = useTranslation(['company', 'common']);
-  const { result } = state;
+export function VatNumberCheck({
+  state,
+  children,
+}: {
+  state: ReturnType<typeof useVatNumberCheck>;
+  children: ReactNode;
+}) {
+  const t = useTranslations('company');
 
   return (
     <div className={styles.wrap}>
@@ -67,14 +73,9 @@ export function VatNumberCheck({ state, children }: { state: ReturnType<typeof u
           </Button>
         </div>
       </div>
-      <AlertModal
-        open={state.alertOpen && result !== null && result !== 'VERIFIED'}
-        onClose={state.closeAlert}
-        title={t('vatCheck.alertTitle')}
-        confirmLabel={t('action.confirm', { ns: 'common' })}
-      >
-        {result && result !== 'VERIFIED' && t(`vatCheck.message.${result === 'UNAVAILABLE' ? 'UNAVAILABLE' : 'MISMATCH'}`)}
-      </AlertModal>
+      <p className={styles.ok} role="status">
+        {state.result === 'VERIFIED' ? `\u2713 ${t('vatCheck.done')}` : ''}
+      </p>
     </div>
   );
 }

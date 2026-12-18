@@ -1,0 +1,25 @@
+.note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-primary);
+  border-left-width: 4px;
+  border-radius: var(--radius-small);
+  background: var(--color-primary-subtle);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-small);
+  font-weight: 700;
+}
+
+/* The same filled pill as the guide button in the top bar. */
+.step {
+  padding: 0 var(--space-2);
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-bg);
+  font-size: var(--font-size-xsmall);
+  line-height: 20px;
+  white-space: nowrap;
+}

@@ -1,31 +1,28 @@
-import type { ComponentType, SVGProps } from 'react';
-
 import { ROUTES } from '@/shared/config';
-import {
-  ConnectIcon,
-  DashboardIcon,
-  FaqIcon,
-  HubIcon,
-  IdentifyIcon,
-  LinkIcon,
-  OnboardingIcon,
-  ProfileIcon,
-  SupportIcon,
-} from '@/shared/ui/icons';
+import type { IconName } from '@/shared/ui/Icon';
 
-export type NavKey = 'dashboard' | 'identify' | 'connect' | 'network' | 'onboarding' | 'profile' | 'issuance' | 'support' | 'faq';
+export type NavKey =
+  | 'dashboard'
+  | 'identify'
+  | 'connect'
+  | 'network'
+  | 'onboarding'
+  | 'profile'
+  | 'issuance'
+  | 'support'
+  | 'faq';
 
-export const NAV_ICON_MAP: Record<NavKey, ComponentType<SVGProps<SVGSVGElement>>> = {
-  dashboard: DashboardIcon,
-  identify: IdentifyIcon,
-  connect: ConnectIcon,
-  network: HubIcon,
-  onboarding: OnboardingIcon,
-  profile: ProfileIcon,
-  issuance: LinkIcon,
-  support: SupportIcon,
-  faq: FaqIcon,
-};
+export const NAV_ICON_MAP = {
+  dashboard: 'dashboard',
+  identify: 'identify',
+  connect: 'connect',
+  network: 'hub',
+  onboarding: 'onboarding',
+  profile: 'profile',
+  issuance: 'link',
+  support: 'support',
+  faq: 'faq',
+} as const satisfies Record<NavKey, IconName>;
 
 export type NavChild = { labelKey: string; href: string };
 export type NavItem = { key: NavKey; labelKey: string; href?: string; children?: NavChild[] };

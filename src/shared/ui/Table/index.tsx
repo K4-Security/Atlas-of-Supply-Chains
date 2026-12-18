@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { useBreakpoint } from '@/shared/hooks/useBreakpoint';
 
 import { Button } from '../Button';
-import fieldStyles from '../FormField/FormField.module.css';
+import { Pagination } from '../Pagination';
+import { SearchInput } from '../SearchInput';
 import { StateView } from '../StateView';
 import styles from './Table.module.css';
 import { TableRows } from './TableRows';
@@ -46,8 +47,24 @@ type TableProps<T> = {
 const SEARCH_DELAY = 300;
 
 /** Renders rows and caller-defined columns, with optional client- or server-managed paging. */
-export function Table<T>({ caption, columns, rows, getRowKey, empty, onClear, highlightKey, searchText, pageSize, toolbar, panel, selectedKey, server, countLabel, numbered = Boolean(server || pageSize) }: TableProps<T>) {
-  const { t } = useTranslation('common');
+export function Table<T>({
+  caption,
+  columns,
+  rows,
+  getRowKey,
+  empty,
+  onClear,
+  highlightKey,
+  searchText,
+  pageSize,
+  toolbar,
+  panel,
+  selectedKey,
+  server,
+  countLabel,
+  numbered = Boolean(server || pageSize),
+}: TableProps<T>) {
+  const t = useTranslations('common');
   const bp = useBreakpoint();
   const highlightRef = useRef<HTMLElement | null>(null);
   const [term, setTerm] = useState(server?.search ?? '');
@@ -70,7 +87,11 @@ export function Table<T>({ caption, columns, rows, getRowKey, empty, onClear, hi
     const q = term.trim().toLocaleLowerCase();
     return q && searchText && !server ? rows.filter((r) => searchText(r).toLocaleLowerCase().includes(q)) : rows;
   }, [rows, term, searchText, server]);
-  const pageCount = server ? Math.max(1, Math.ceil(server.total / server.pageSize)) : pageSize ? Math.max(1, Math.ceil(filtered.length / pageSize)) : 1;
+  const pageCount = server
+    ? Math.max(1, Math.ceil(server.total / server.pageSize))
+    : pageSize
+      ? Math.max(1, Math.ceil(filtered.length / pageSize))
+      : 1;
   const highlightIndex = highlightKey ? filtered.findIndex((r) => getRowKey(r) === highlightKey) : -1;
   const [shownHighlight, setShownHighlight] = useState<string | null>(null);
   if (!server && pageSize && highlightIndex >= 0 && shownHighlight !== highlightKey) {
@@ -84,12 +105,22 @@ export function Table<T>({ caption, columns, rows, getRowKey, empty, onClear, hi
   const hasHighlight = Boolean(highlightKey && visible.some((r) => getRowKey(r) === highlightKey));
 
   useEffect(() => {
-    if (hasHighlight) highlightRef.current?.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (hasHighlight)
+      highlightRef.current?.scrollIntoView({
+        block: 'center',
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      });
   }, [hasHighlight, highlightKey, bp]);
   const rowProps = (row: T) => {
     const key = getRowKey(row);
     return {
-      ...(key === highlightKey && { ref: (el: HTMLElement | null) => { highlightRef.current = el; }, 'data-highlight': true, 'aria-current': true as const }),
+      ...(key === highlightKey && {
+        ref: (el: HTMLElement | null) => {
+          highlightRef.current = el;
+        },
+        'data-highlight': true,
+        'aria-current': true as const,
+      }),
       ...(key === selectedKey && { 'data-selected': true }),
     };
   };
@@ -97,51 +128,38 @@ export function Table<T>({ caption, columns, rows, getRowKey, empty, onClear, hi
   const total = server ? server.total : filtered.length;
   const head = (searchText || server || toolbar) && (
     <>
-    <div className={styles.toolbar}>
-      <span className={styles.count} aria-live="polite">
-        {countLabel ? countLabel(total) : <Trans i18nKey="table.countRich" ns="common" values={{ count: total }} components={{ b: <strong className={styles.countNum} /> }} />}
-      </span>
-      <div className={styles.searchGroup}>
-      {(searchText || server?.onSearch) && (
-        <input
-          type="search"
-          className={`${styles.search} ${fieldStyles.control}`}
-          aria-label={t('table.searchLabel', { caption })}
-          placeholder={t('table.searchPlaceholder')}
-          value={term}
-          onCompositionStart={() => setComposing(true)}
-          onCompositionEnd={() => setComposing(false)}
-          onChange={(e) => {
-            setTerm(e.target.value);
-            if (!server) setPage(0);
-          }}
-        />
-      )}
-      {toolbar}
+      <div className={styles.toolbar}>
+        <span className={styles.count} aria-live="polite">
+          {countLabel
+            ? countLabel(total)
+            : t.rich('table.countRich', {
+                count: total,
+                b: (chunks) => <strong className={styles.countNum}>{chunks}</strong>,
+              })}
+        </span>
+        <div className={styles.searchGroup}>
+          {(searchText || server?.onSearch) && (
+            <SearchInput
+              className={styles.search}
+              aria-label={t('table.searchLabel', { caption })}
+              placeholder={t('table.searchPlaceholder')}
+              value={term}
+              onCompositionStart={() => setComposing(true)}
+              onCompositionEnd={() => setComposing(false)}
+              onChange={(e) => {
+                setTerm(e.target.value);
+                if (!server) setPage(0);
+              }}
+            />
+          )}
+          {toolbar}
+        </div>
       </div>
-    </div>
-    {panel}
+      {panel}
     </>
   );
-  const pager = (pageSize || server) && pageCount > 1 && (
-    <nav className={styles.pager} aria-label={t('table.pager', { caption })}>
-      <button type="button" disabled={current === 0} onClick={() => goTo(current - 1)} aria-label={t('table.prev')}>
-        ‹
-      </button>
-      {Array.from({ length: pageCount }, (_, i) => i)
-        .filter((i) => i === 0 || i === pageCount - 1 || Math.abs(i - current) <= 2)
-        .map((i, idx, list) => (
-          <span key={i} className="u-inline">
-            {idx > 0 && list[idx - 1] !== i - 1 && <span aria-hidden="true">…</span>}
-            <button type="button" aria-current={i === current ? 'page' : undefined} onClick={() => goTo(i)}>
-              {i + 1}
-            </button>
-          </span>
-        ))}
-      <button type="button" disabled={current >= pageCount - 1} onClick={() => goTo(current + 1)} aria-label={t('table.next')}>
-        ›
-      </button>
-    </nav>
+  const pager = (pageSize || server) && (
+    <Pagination page={current} pageCount={pageCount} onPage={goTo} label={t('table.pager', { caption })} />
   );
 
   if (rows.length === 0 && empty && !term && !server) {

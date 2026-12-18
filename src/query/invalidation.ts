@@ -13,9 +13,21 @@ export const refreshIdentifierViews = (queryClient: QueryClient) => {
   refreshRelations(queryClient);
 };
 
+const RELATION_KEYS = [
+  ['connections'],
+  companySearchQueryKey,
+  companyDetailQueryKey,
+  supplyNetworkQueryKey,
+  dashboardSummaryQueryKey,
+  notificationsQueryKey,
+  ['dataRequests'],
+];
+
+/** Invalidates the relationship views and resolves once the ones on screen have refetched. */
+export const refetchRelations = (queryClient: QueryClient) =>
+  Promise.all(RELATION_KEYS.map((queryKey) => queryClient.invalidateQueries({ queryKey })));
+
 /** Invalidates company, network, request, notification, and other relationship views after shared state changes. */
 export const refreshRelations = (queryClient: QueryClient) => {
-  for (const queryKey of [['connections'], companySearchQueryKey, companyDetailQueryKey, supplyNetworkQueryKey, dashboardSummaryQueryKey, notificationsQueryKey, ['dataRequests']]) {
-    void queryClient.invalidateQueries({ queryKey });
-  }
+  void refetchRelations(queryClient);
 };

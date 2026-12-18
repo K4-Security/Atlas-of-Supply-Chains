@@ -43,7 +43,6 @@
   },
   "error": {
     "INVALID_INPUT": "Check your input.",
-    "COMPANY_ALREADY_REGISTERED": "Your company is already registered.",
     "BUSINESS_NUMBER_TAKEN": "This business registration number is already registered. Check the number.",
     "NOT_FOUND": "Company not found.",
     "BUSINESS_NOT_VERIFIED": "Verify your business registration to save.",
@@ -118,13 +117,12 @@
       "partners": "Connected companies only"
     },
     "viewDetail": "View details",
-    "viewDetailOf": "{{name}} details",
+    "viewDetailOf": "{name} details",
     "emptyHint": "Invite a company to join.",
     "emptyPartners": "You have no connected companies yet.",
     "emptyPartnersHint": "Find a company and request a connection.",
     "showAll": "Show all companies",
-    "count_one": "{{count}} company",
-    "count_other": "{{count}} companies"
+    "count": "{count, plural, one {# company} other {# companies}}"
   },
   "info": {
     "title": "My Company",
@@ -133,15 +131,16 @@
     "businessCheckRequired": "Verify the business registration first.",
     "basicTitle": "Basic information",
     "cancelTitle": "Delete account",
-    "cancelDescription": "Deleting your account permanently deletes your company information, connections, and open requests. Closed data requests remain available to the other company.",
+    "cancelDescription": "Deleting your account removes your sign-in, connections and open requests. Your company name, representative's name, address, identifiers, chat messages and closed data requests stay so partners keep their records.",
     "cancel": "Delete account",
     "registeredAt": "Registered on",
     "saved": "Company information saved.",
     "save": "Save",
-    "cancelled": "Registration cancelled. Sign in to register again.",
-    "cancelConfirmTitle": "Cancel the company registration?",
+    "cancelled": "Account deleted. You can register the same business again.",
+    "cancelConfirmTitle": "Delete your account?",
     "cancelEffect": {
-      "data": "Deleting your account permanently deletes your company information, connections, and open requests. Closed data requests remain available to the other company.",
+      "data": "Removed: your sign-in email and password, business registration number, connections, open data requests, notifications and data links you have not submitted.",
+      "kept": "Kept for partners' records: company name, representative's name, address, opening date, identifiers and their check history, chat messages, and closed data requests with submitted links.",
       "partners": "Connected companies are notified, and your company no longer appears in their network and lists.",
       "logout": "You are signed out and taken to sign-in. The same business can register again."
     },
@@ -150,7 +149,7 @@
   },
   "identifyStatus": {
     "UNREGISTERED": "Not registered",
-    "VERIFYING": "Verification in progress",
+    "VERIFYING": "Verifying",
     "VERIFIED": "Verified",
     "FAILED": "Verification failed",
     "EXPIRED": "Verification expired"
@@ -166,23 +165,24 @@
   },
   "detail": {
     "title": "Company details",
+    "requestHint": "To connect with this company, select Request connection.",
     "noData": "No data requests.",
     "profile": "Company information",
     "identity": "Identifiers and verification",
     "onboarding": "Data exchange",
-    "identifierCheckedAt": "Last verified {{date}}",
+    "identifierCheckedAt": "Last verified {date}",
     "openConnection": {
       "SENT": "View sent connection request",
       "RECEIVED": "View received connection request"
     },
     "openData": {
-      "SENT": "View sent data requests ({{count}})",
-      "RECEIVED": "View received data requests ({{count}})"
+      "SENT": "View sent data requests ({count})",
+      "RECEIVED": "View received data requests ({count})"
     },
     "identifyNotice": {
       "action": "Send a verification notice",
-      "done": "Sent a verification notice to {{company}}.",
-      "sentAt": "Sent on {{date}}. You can send one every 7 days."
+      "done": "Sent a verification notice to {company}.",
+      "sentAt": "Sent on {date}. You can send one every 7 days."
     }
   },
   "businessCheck": {
@@ -202,9 +202,8 @@
       "MISMATCH": "No matching business. Please check what you entered.",
       "ERROR": "We cannot check this right now. Please try again shortly."
     },
-    "alertTitle": "Please check your business details",
     "needFields": "Business registration verification needs the legal representative and the date business started.",
-    "example": "Example: legal representative {{name}}, date business started {{date}}, business registration number {{number}}",
+    "example": "Example: legal representative {name}, date business started {date}, business registration number {number}",
     "badge": "Business verified"
   },
   "disclosure": {
@@ -212,13 +211,12 @@
     "description": "Choose whether connected companies can see your other supply chain partners. This setting does not affect company search, connections, or data requests.",
     "hint": "If you hide partners, connected companies won’t see your other partners’ names or identifiers.",
     "unsetHint": "Not chosen yet, so it counts as allowed.",
-    "saved": "Saved supply chain disclosure. ({{value}})"
+    "saved": "Saved supply chain disclosure. ({value})"
   },
   "vatCheck": {
     "run": "Verify registration number",
     "checking": "Verifying",
     "done": "The VAT registration is valid.",
-    "alertTitle": "Please check the VAT number",
     "message": {
       "MISMATCH": "This VAT number is not registered in VIES. Check the number.",
       "UNAVAILABLE": "VIES cannot check this right now. Please try again shortly."

@@ -1,6 +1,18 @@
 import type { LinkTarget } from '@/shared/config/linkTarget';
-import type { ConnectionRoute, ConnectionStatus, ConnectionType, Disclosure, RejectionKind } from '@/constants/connection';
-import type { IdentifierItem, IdentifierItemResult, IdentifierRunStatus, IdentifierStatus, IdentifierTrigger } from '@/constants/identifier';
+import type {
+  ConnectionRoute,
+  ConnectionStatus,
+  ConnectionType,
+  Disclosure,
+  RejectionKind,
+} from '@/constants/connection';
+import type {
+  IdentifierItem,
+  IdentifierItemResult,
+  IdentifierRunStatus,
+  IdentifierStatus,
+  IdentifierTrigger,
+} from '@/constants/identifier';
 import type { NotificationKind } from '@/constants/notification';
 import type { DataMethod, DataStatus, ExtensionStatus, RequestStatus, SampleDataItem } from '@/constants/onboarding';
 import type { CompanyRole } from '@/schema/auth';
@@ -98,7 +110,10 @@ export type MockDataItem = {
   submitted?: MockSubmittedValue;
 };
 /** Supplier item snapshot exposed to the requester after submission. */
-export type MockSubmittedValue = Pick<MockDataItem, 'status' | 'method' | 'value' | 'reason' | 'updatedAt' | 'resubmissionCount'>;
+export type MockSubmittedValue = Pick<
+  MockDataItem,
+  'status' | 'method' | 'value' | 'reason' | 'updatedAt' | 'resubmissionCount'
+>;
 
 /** Process-local request record linking requester and supplier IDs to their items and submission state. */
 export type MockDataRequest = {
@@ -114,7 +129,14 @@ export type MockDataRequest = {
   cancelledAt?: string;
   submittedAt?: string;
   returned?: { reason: string; at: string };
-  extension?: { until: string; reason: string; status: ExtensionStatus; requestedAt: string; decidedAt?: string; rejectReason?: string };
+  extension?: {
+    until: string;
+    reason: string;
+    status: ExtensionStatus;
+    requestedAt: string;
+    decidedAt?: string;
+    rejectReason?: string;
+  };
 };
 
 export type MockInvite = {
@@ -146,7 +168,9 @@ export type MockMessage = {
 
 /** Process-local mock tables and sessions. Seed files are read-only. */
 export type MockDb = {
-  sessions: Map<string, { companyId: string; expiresAt: number }>;
+  sessions: Map<string, { companyId: string; startedAt: number; expiresAt: number }>;
+  /** Operator sessions, kept apart from company sessions and never tied to a company row. */
+  adminSessions: Map<string, { loginId: string; startedAt: number; expiresAt: number }>;
   companies: MockCompany[];
   connections: MockConnection[];
   invites: MockInvite[];

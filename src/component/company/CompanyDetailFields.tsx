@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { useCountryOptions } from '@/shared/hooks/useCountryOptions';
 import { Combobox } from '@/shared/ui/Combobox';
@@ -27,13 +27,19 @@ type CompanyDetailFieldsProps = {
 };
 
 export function CompanyDetailFields({ country, field, business, onCountry }: CompanyDetailFieldsProps) {
-  const { t } = useTranslation('company');
+  const t = useTranslations('company');
   const korean = country === 'KR';
   const countryOptions = useCountryOptions(COUNTRY_CODES);
 
   return (
     <div className="u-grid-2">
-      <TextField label={t('registration.field.name')} autoComplete="organization" maxLength={COMPANY_MAX.name} required {...field('name')} />
+      <TextField
+        label={t('registration.field.name')}
+        autoComplete="organization"
+        maxLength={COMPANY_MAX.name}
+        required
+        {...field('name')}
+      />
       <Combobox
         label={t('registration.field.country')}
         options={countryOptions}
@@ -44,7 +50,12 @@ export function CompanyDetailFields({ country, field, business, onCountry }: Com
       />
       {korean ? (
         <>
-          <TextField label={t('registration.field.representativeName')} autoComplete="name" maxLength={COMPANY_MAX.representativeName} {...field('representativeName')} />
+          <TextField
+            label={t('registration.field.representativeName')}
+            autoComplete="name"
+            maxLength={COMPANY_MAX.representativeName}
+            {...field('representativeName')}
+          />
           <DateField label={t('registration.field.openingDate')} {...field('openingDate')} />
           <BusinessNumberCheck state={business}>
             <TextField
@@ -52,7 +63,10 @@ export function CompanyDetailFields({ country, field, business, onCountry }: Com
               inputMode="numeric"
               placeholder={t('registration.field.businessNumberPlaceholder')}
               {...field('businessNumber')}
-              onChange={(e) => field('businessNumber').onChange({ target: { value: formatBusinessNumber(e.target.value) } })}
+              onChange={(e) =>
+                field('businessNumber').onChange({ target: { value: formatBusinessNumber(e.target.value) } })
+              }
+              error={business.fieldError(field('businessNumber').error)}
             />
           </BusinessNumberCheck>
         </>
@@ -60,7 +74,12 @@ export function CompanyDetailFields({ country, field, business, onCountry }: Com
         <ForeignNumberField country={country} field={field('businessNumber')} />
       )}
       <div className="u-span-all">
-        <TextField label={t('registration.field.address')} autoComplete="street-address" maxLength={COMPANY_MAX.address} {...field('address')} />
+        <TextField
+          label={t('registration.field.address')}
+          autoComplete="street-address"
+          maxLength={COMPANY_MAX.address}
+          {...field('address')}
+        />
       </div>
     </div>
   );

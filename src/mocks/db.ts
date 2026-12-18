@@ -6,9 +6,17 @@ import type { MockDb } from './types';
 type MockGlobal = typeof globalThis & { __ascMockDb?: MockDb; __ascMockDbVersion?: number };
 
 // Raise it when the files in public/mock-db or MockDb change, so a running dev server reloads the seed.
-const SEED_VERSION = 1;
+const SEED_VERSION = 5;
 
-const TABLES = ['companies', 'connections', 'invites', 'notifications', 'dataRequests', 'conversations', 'messages'] as const;
+const TABLES = [
+  'companies',
+  'connections',
+  'invites',
+  'notifications',
+  'dataRequests',
+  'conversations',
+  'messages',
+] as const;
 type Table = (typeof TABLES)[number];
 
 const SEED_DIR = path.join(process.cwd(), 'public', 'mock-db');
@@ -25,11 +33,13 @@ const readJson = (name: string): unknown => JSON.parse(readFileSync(path.join(SE
 const shiftTimes = (value: unknown, by: number, key = ''): unknown => {
   if (typeof value === 'string') {
     if (ISO_DATETIME.test(value)) return new Date(Date.parse(value) + by).toISOString();
-    if (ISO_DATE.test(value) && !FIXED_DATES.has(key)) return new Date(Date.parse(value) + Math.floor(by / DAY) * DAY).toISOString().slice(0, 10);
+    if (ISO_DATE.test(value) && !FIXED_DATES.has(key))
+      return new Date(Date.parse(value) + Math.floor(by / DAY) * DAY).toISOString().slice(0, 10);
     return value;
   }
   if (Array.isArray(value)) return value.map((v) => shiftTimes(v, by, key));
-  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, shiftTimes(v, by, k)]));
+  if (value && typeof value === 'object')
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, shiftTimes(v, by, k)]));
   return value;
 };
 
@@ -37,7 +47,10 @@ const loadSeed = (): MockDb => {
   const { generatedAt } = readJson('meta') as { generatedAt: string };
   const by = Math.max(0, Date.now() - Date.parse(generatedAt));
   const tables = Object.fromEntries(TABLES.map((t) => [t, shiftTimes(readJson(t), by)])) as Pick<MockDb, Table>;
-  return { sessions: new Map(), ...tables };
+  // A seeded check has no timer of its own; it is due at once, as the Go worker settles it at startup.
+  for (const company of tables.companies)
+    if (company.identifierStatus === 'VERIFYING') company.identifierSettleAt ??= Date.now();
+  return { sessions: new Map(), adminSessions: new Map(), ...tables };
 };
 
 /**

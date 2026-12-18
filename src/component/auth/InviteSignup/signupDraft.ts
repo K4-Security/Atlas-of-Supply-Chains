@@ -12,17 +12,19 @@ const keyOf = (inviteCode?: string) => `asc:signup-draft:${inviteCode ?? ''}`;
 // Drafts saved before sign-up dropped its identifier step also carry step, identifierType, lei, did, gln and verified:
 // z.object strips those keys, so an old draft still restores what was typed.
 const draftSchema = z.object({
-  values: z.object({
-    email: z.string(),
-    name: z.string(),
-    country: z.string(),
-    businessNumber: z.string(),
-    representativeName: z.string(),
-    openingDate: z.string(),
-    address: z.string(),
-    agreeService: z.boolean(),
-    agreePrivacy: z.boolean(),
-  }).partial(),
+  values: z
+    .object({
+      email: z.string(),
+      name: z.string(),
+      country: z.string(),
+      businessNumber: z.string(),
+      representativeName: z.string(),
+      openingDate: z.string(),
+      address: z.string(),
+      agreeService: z.boolean(),
+      agreePrivacy: z.boolean(),
+    })
+    .partial(),
 });
 
 /** Restores the browser's saved draft for the given invite or public registration. */
@@ -52,6 +54,5 @@ export const saveSignupDraft = (inviteCode: string | undefined, draft: SignupDra
 export const clearSignupDraft = (inviteCode?: string) => {
   try {
     sessionStorage.removeItem(keyOf(inviteCode));
-  } catch {
-  }
+  } catch {}
 };

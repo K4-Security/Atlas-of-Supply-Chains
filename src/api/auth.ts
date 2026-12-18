@@ -3,6 +3,7 @@ import { apiRequest } from '@/shared/api/client';
 import { getIdentifierResult } from '@/api/identifier';
 import { meSchema, type SignupBody, type SignupInput, inviteSchema, type LoginInput } from '@/schema/auth';
 import { toCompanyBody } from '@/schema/company';
+import { adminSessionSchema } from '@/schema/admin';
 
 /** Registers a company account and optionally associates it with the supplied invite code. */
 export const createAccount = async ({ input, inviteCode }: { input: SignupInput; inviteCode?: string }) => {
@@ -22,13 +23,17 @@ export const createAccount = async ({ input, inviteCode }: { input: SignupInput;
 export const getInvite = (code: string) =>
   apiRequest(`/invites/${encodeURIComponent(code)}`, { schema: inviteSchema, skipAuthRedirect: true });
 
-
 /** Reads the current session. An empty response represents a signed-out visitor. */
 export const getMe = () => apiRequest('/auth/me', { schema: meSchema.nullable(), skipAuthRedirect: true });
 
+/** Signs in a company, or an operator when the server recognises operator credentials. */
 export const login = (input: LoginInput) =>
-  apiRequest('/auth/login', { method: 'POST', body: input, schema: meSchema, skipAuthRedirect: true });
+  apiRequest('/auth/login', {
+    method: 'POST',
+    body: input,
+    schema: z.discriminatedUnion('kind', [meSchema, adminSessionSchema]),
+    skipAuthRedirect: true,
+  });
 
 /** Ends the current session and expects an empty response. */
-export const logout = () =>
-  apiRequest('/auth/logout', { method: 'POST', schema: z.null(), skipAuthRedirect: true });
+export const logout = () => apiRequest('/auth/logout', { method: 'POST', schema: z.null(), skipAuthRedirect: true });

@@ -26,7 +26,11 @@ export function useFilters<T>(
   const [open, setOpen] = useState(false);
   const count = Object.values(values).reduce((sum, list) => sum + list.length, 0);
   const apply = (rows: T[]) =>
-    rows.filter((row) => Object.entries(values).every(([key, selected]) => !selected.length || !matchers[key] || matchers[key](row, selected)));
+    rows.filter((row) =>
+      Object.entries(values).every(
+        ([key, selected]) => !selected.length || !matchers[key] || matchers[key](row, selected),
+      ),
+    );
   return { groups, values, setValues, open, setOpen, count, apply, reset: () => setValues({}) };
 }
 export type FiltersState<T> = ReturnType<typeof useFilters<T>>;

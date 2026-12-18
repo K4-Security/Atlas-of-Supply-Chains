@@ -43,11 +43,15 @@
 }
 
 .segment[data-status='APPROVED'],
-.swatch[data-status='APPROVED'] { background: var(--color-success); }
+.swatch[data-status='APPROVED'] {
+  background: var(--color-success);
+}
 .segment[data-status='PENDING'],
 .swatch[data-status='PENDING'] {
   background: var(--color-pending);
   box-shadow: inset 0 0 0 1px var(--color-pending-outline);
 }
 .segment[data-status='REJECTED'],
-.swatch[data-status='REJECTED'] { background: var(--color-danger); }
+.swatch[data-status='REJECTED'] {
+  background: var(--color-danger);
+}

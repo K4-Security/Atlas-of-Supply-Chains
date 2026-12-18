@@ -1,0 +1,62 @@
+.kpi {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-medium);
+}
+
+.icon[data-tone='connected'] {
+  background: var(--color-kpi-connected);
+  color: var(--color-kpi-connected-icon);
+}
+.icon[data-tone='identifier'] {
+  background: var(--color-kpi-identifier);
+  color: var(--color-kpi-identifier-icon);
+}
+.icon[data-tone='onboarding'] {
+  background: var(--color-kpi-onboarding);
+  color: var(--color-kpi-onboarding-icon);
+}
+
+.text {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+
+.value {
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.footer {
+  font-size: var(--font-size-xsmall);
+  color: var(--color-text-muted);
+}
+
+.delta {
+  font-weight: 700;
+}
+
+.delta[data-direction='up'] {
+  color: var(--color-text-success);
+}
+.delta[data-direction='down'] {
+  color: var(--color-text-danger);
+}

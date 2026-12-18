@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "title": "관리자 대시보드"
+  },
+  "header": {
+    "accountLabel": "관리자 계정",
+    "logout": "로그아웃",
+    "logoutTitle": "로그아웃할까요?",
+    "logoutDescription": "로그아웃하면 로그인 화면으로 이동합니다.",
+    "cancel": "취소"
+  },
+  "page": {
+    "title": "공급망 관리 현황",
+    "description": "가입한 모든 기업의 공급망 연결 현황을 확인하세요.",
+    "updatedAt": "{time} 기준"
+  },
+  "kpi": {
+    "total": "전체 가입 기업",
+    "connected": "연결된 기업",
+    "pending": "대기 중인 연결 요청",
+    "companies": "{count}개",
+    "requests": "{count}건",
+    "newRequests": "{period} 신규 요청 {count}건",
+    "changeLine": "{months}개월 전 대비 {delta}"
+  },
+  "map": {
+    "title": "전체 공급망 지도",
+    "description": "가입한 모든 기업의 연결 관계를 한눈에 볼 수 있습니다. 화살표는 공급사에서 고객사로 향합니다.",
+    "search": "기업 검색",
+    "searchPlaceholder": "기업명을 입력하세요",
+    "searchSubmit": "검색",
+    "clearSearch": "검색어와 필터 지우기",
+    "searching": "기업 검색 중…",
+    "country": "국가",
+    "allCountries": "전체 국가",
+    "link": "연결 상태",
+    "allLinks": "전체 기업",
+    "linkConnected": "연결된 기업 ({count})",
+    "linkIsolated": "연결 없는 기업 ({count})",
+    "showRequests": "대기 중인 연결 요청 표시",
+    "zoomIn": "확대",
+    "zoomOut": "축소",
+    "fit": "초기화",
+    "filtered": "전체 {total}개 기업 중 {shown}개 표시",
+    "partnersShown": "직접 연결된 기업 {count}개도 흐리게 표시합니다.",
+    "allShown": "전체 기업 {count}개 표시",
+    "isolatedNote": "승인된 연결이 없는 기업 {count}개는 지도 바깥쪽에 회색으로 표시합니다.",
+    "canvasLabel": "전체 공급망 지도. 기업을 선택하면 지도 옆에 상세 정보가 표시됩니다.",
+    "emptyFilter": "선택한 조건에 맞는 기업이 없습니다.",
+    "noLinksTitle": "아직 승인된 공급망 연결이 없습니다",
+    "noLinksDescription": "현재 승인된 연결이 없습니다. 가입 기업 {count}개는 아래 전체 기업 목록에서 확인하세요.",
+    "noCompaniesTitle": "가입한 기업이 없습니다",
+    "noCompaniesDescription": "기업이 가입하면 이곳에 공급망 현황이 표시됩니다.",
+    "selected": "선택한 기업: {name}"
+  },
+  "tooltip": {
+    "links": "공급사 {suppliers} · 고객사 {customers}",
+    "edge": "{supplier} → {customer}",
+    "requested": "연결 요청 대기 중",
+    "since": "{date}부터"
+  },
+  "legend": {
+    "title": "범례",
+    "SUPPLIER": "공급사",
+    "BOTH": "공급사 겸 고객사",
+    "CUSTOMER": "고객사",
+    "ISOLATED": "연결 없는 기업",
+    "selected": "선택된 기업",
+    "connected": "공급망 방향",
+    "requested": "대기 중인 연결 요청"
+  },
+  "panel": {
+    "label": "선택한 기업의 상세 정보",
+    "clear": "선택 해제",
+    "country": "국가",
+    "suppliers": "직접 연결된 공급사",
+    "customers": "직접 연결된 고객사",
+    "registeredAt": "가입일",
+    "identifier": "식별자 검증",
+    "disclosure": "공급망 공개 설정",
+    "disclosureALLOW": "공개",
+    "disclosureDENY": "비공개",
+    "disclosureNone": "미설정",
+    "disclosureNote": "비공개 기업입니다.",
+    "requestsSent": "응답 대기 중인 보낸 요청",
+    "requestsReceived": "응답 대기 중인 받은 요청",
+    "requestsRejected": "거절된 요청",
+    "history": "연결 이력",
+    "historyEmpty": "연결 이력이 없습니다.",
+    "detailError": "추가 정보를 불러오지 못했습니다.",
+    "isolatedHint": "승인된 연결 내역이 없습니다.",
+    "partner": "기업명",
+    "relation": "관계",
+    "relationSUPPLIER": "공급사",
+    "relationCUSTOMER": "고객사",
+    "direction": "처리",
+    "action": {
+      "SENT": "요청",
+      "CONNECTED": "수락",
+      "DISCONNECTED": "수락",
+      "REJECTED": "거절",
+      "REQUESTED": "응답 대기"
+    },
+    "status": "상태",
+    "date": "날짜"
+  },
+  "status": {
+    "REQUESTED": "대기 중",
+    "CONNECTED": "연결됨",
+    "REJECTED": "거절됨",
+    "DISCONNECTED": "연결 해제됨"
+  },
+  "identifierStatus": {
+    "UNREGISTERED": "미등록",
+    "VERIFYING": "검증 중",
+    "VERIFIED": "검증됨",
+    "FAILED": "검증 실패"
+  },
+  "list": {
+    "searchTitle": "검색 결과",
+    "allTitle": "전체 기업 목록",
+    "name": "기업명",
+    "country": "국가",
+    "suppliers": "공급사",
+    "customers": "고객사",
+    "pending": "대기 중인 요청",
+    "registeredAt": "가입일",
+    "empty": "조건에 맞는 기업이 없습니다.",
+    "pager": "{caption} 페이지"
+  },
+  "forbidden": {
+    "title": "관리자만 볼 수 있는 페이지입니다",
+    "description": "지금은 기업 계정으로 로그인한 상태입니다. 관리자 계정으로 다시 로그인하세요.",
+    "toDashboard": "내 대시보드로 이동"
+  },
+  "error": {
+    "FORBIDDEN": "관리자 권한이 필요합니다",
+    "UNAUTHENTICATED": "관리자 로그인이 필요합니다"
+  }
+}

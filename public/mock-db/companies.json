@@ -1069,7 +1069,7 @@
     "id": "co-1r02",
     "email": null,
     "password": null,
-    "name": "SOULBRAIN",
+    "name": "NAMHAE FINE CHEMICALS",
     "roles": [
       "BUYER",
       "SUPPLIER"
@@ -1087,7 +1087,7 @@
     },
     "identifiers": {
       "lei": "98R700SB8R4N2KQ6WT73",
-      "did": "did:example:soulbrain"
+      "did": "did:example:namhae-fine-chemicals"
     },
     "identifierItems": {
       "LEI": {
@@ -2091,7 +2091,7 @@
     "businessCheck": {
       "result": "VERIFIED",
       "status": null,
-      "checkedAt": "2026-09-09T04:50:00.000Z"
+      "checkedAt": "2026-07-30T04:50:00.000Z"
     },
     "identifiers": {
       "lei": "98R700BLUWVCON2T6458",
@@ -2113,7 +2113,7 @@
         "result": "NOT_ENTERED"
       }
     },
-    "registeredAt": "2026-09-09T04:50:00.000Z",
+    "registeredAt": "2026-07-30T04:50:00.000Z",
     "identifierHistory": [
       {
         "id": "identifier-co-7g11-register",
@@ -2124,8 +2124,8 @@
         ],
         "status": "VERIFIED",
         "failed": [],
-        "requestedAt": "2026-09-09T04:50:00.000Z",
-        "settledAt": "2026-09-09T04:50:03.600Z"
+        "requestedAt": "2026-07-30T04:50:00.000Z",
+        "settledAt": "2026-07-30T04:50:03.600Z"
       }
     ]
   },

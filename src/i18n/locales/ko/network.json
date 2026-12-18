@@ -1,0 +1,97 @@
+{
+  "title": "공급망 지도",
+  "description": "공급사와 고객사, 연결 요청을 확인하세요. 기업을 선택하면 상세 정보가 표시됩니다.",
+  "direction": {
+    "label": "방향",
+    "all": "전체",
+    "suppliers": "공급사",
+    "customers": "고객사"
+  },
+  "view": {
+    "label": "보기 방식",
+    "map": "지도",
+    "list": "목록"
+  },
+  "zoomIn": "확대",
+  "zoomOut": "축소",
+  "column": {
+    "customerTier2": "2차 고객사",
+    "customerTier1": "1차 고객사",
+    "supplierTier1": "1차 공급사",
+    "supplierTier2": "2차 공급사"
+  },
+  "legend": "범례",
+  "me": "우리 회사",
+  "detail": {
+    "title": "기업 상세 정보",
+    "empty": "지도에서 기업을 선택하면 상세 정보가 표시됩니다.",
+    "dataRequest": "데이터 요청",
+    "blocked": {
+      "tier2": "2차 기업에 데이터를 요청하려면 먼저 직접 연결하세요.",
+      "notConnected": "연결된 기업에만 데이터를 요청할 수 있습니다.",
+      "partnerVerificationRequired": "상대 기업이 식별자 검증을 마치면 데이터를 요청할 수 있습니다.",
+      "ownVerificationRequired": "우리 회사의 식별자 검증을 마치면 데이터를 요청할 수 있습니다.",
+      "partnerExpired": "상대 기업의 검증이 만료되어 데이터를 요청할 수 없습니다.",
+      "ourExpired": "우리 회사의 식별자 검증이 만료되었습니다. ‘식별자 검증’에서 다시 검증하세요."
+    },
+    "position": "위치",
+    "side": {
+      "DOWN": "{tier}차 공급사",
+      "UP": "{tier}차 고객사"
+    },
+    "viaParent": "(1차 기업과의 관계)",
+    "type": "연결 유형",
+    "connectedAt": "연결일",
+    "onboarding": "데이터 교환",
+    "waitingSent": "상대 기업의 응답을 기다리고 있습니다.",
+    "waitingReceived": "이 기업이 연결을 요청했습니다.",
+    "viewRequest": "요청 보기",
+    "viewRejected": "이전 요청 보기",
+    "directRequest": "직접 연결 요청",
+    "masked": "중간에 연결된 기업이 공급망을 비공개로 설정했습니다.",
+    "close": "상세 정보 닫기"
+  },
+  "empty": "아직 연결된 기업이 없습니다.",
+  "graphLabel": "공급망 지도",
+  "keyList": "공급망 지도에 표시된 기업",
+  "table": {
+    "name": "기업",
+    "status": "연결 상태",
+    "identifier": "검증 상태"
+  },
+  "cluster": {
+    "count": "{count}",
+    "open": "{area} {status} {count}곳 보기",
+    "current": "{name} · {count}",
+    "back": "← 전체 그룹",
+    "showSelected": "{name} 그룹 보기",
+    "children": "{parent} 간접 연결 기업",
+    "openOther": "{name} 열기 ({count})",
+    "noCountry": "국가 정보 없음"
+  },
+  "mobile": {
+    "search": "기업명 또는 DID 검색",
+    "more": "{count}개 더 보기",
+    "less": "접기"
+  },
+  "expand": "전체 화면으로 보기",
+  "legendPrivate": "공급망 비공개",
+  "emptyHint": "연결을 요청하면 공급망이 여기에 표시됩니다.",
+  "emptySide": {
+    "suppliers": "연결된 공급사가 없습니다.",
+    "customers": "연결된 고객사가 없습니다."
+  },
+  "emptySideHint": "공급사와 고객사를 모두 보려면 ‘전체’ 탭을 선택하세요.",
+  "emptyAction": "기업 찾기",
+  "heading": "{company}의 공급망 지도",
+  "half": {
+    "upstream": "Upstream",
+    "downstream": "Downstream"
+  },
+  "legendFlow": "물품 흐름",
+  "area": {
+    "DOWN": "{tier}차 공급사",
+    "UP": "{tier}차 고객사"
+  },
+  "meCount": "{count, plural, other {1차 파트너 #곳}}"
+}

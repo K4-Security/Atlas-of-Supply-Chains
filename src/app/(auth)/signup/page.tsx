@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 
-import { fixedT } from '@/i18n/config';
+import { getTranslations } from 'next-intl/server';
 import { Signup } from '@/component/auth/InviteSignup';
 
-export const metadata: Metadata = { title: fixedT('auth')('login.signup') };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('auth');
+  return { title: t('login.signup') };
+}
 
 export default function SignupPage() {
   return <Signup />;

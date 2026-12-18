@@ -1,11 +1,9 @@
 'use client';
 
 import { MutationCache, QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { I18nextProvider, initReactI18next } from 'react-i18next';
+import { useEffect, useState, type ReactNode } from 'react';
 
 import { ApiError } from '@/shared/api/client';
-import { createI18n } from '@/i18n/config';
 import { syncUserStore } from '@/query/auth';
 import { isTransient } from '@/shared/lib/errorCause';
 import { OfflineBanner } from '@/shared/ui/OfflineBanner';
@@ -35,19 +33,16 @@ const createQueryClient = () => {
   return client;
 };
 
-/** Sets up the client query cache, translation provider, and session synchronization. */
+/** Sets up the client query cache and session synchronization. */
 export function Providers({ children }: { children: ReactNode }) {
   const [queryClient] = useState(createQueryClient);
-  const i18n = useMemo(() => createI18n(initReactI18next), []);
   useEffect(() => syncUserStore(queryClient), [queryClient]);
 
   return (
-    <I18nextProvider i18n={i18n}>
-      <QueryClientProvider client={queryClient}>
-        {children}
-        <OfflineBanner />
-        <ToastViewport />
-      </QueryClientProvider>
-    </I18nextProvider>
+    <QueryClientProvider client={queryClient}>
+      {children}
+      <OfflineBanner />
+      <ToastViewport />
+    </QueryClientProvider>
   );
 }

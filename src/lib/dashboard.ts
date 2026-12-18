@@ -14,7 +14,11 @@ export const REFERENCE_STATUS = ['APPROVED', 'PENDING', 'REJECTED'] as const;
 export type ReferenceStatus = (typeof REFERENCE_STATUS)[number];
 
 /** Maps request records to dashboard totals, counting cancelled requests and submissions awaiting resend as rejected. */
-export const referenceStatus = (req: { status: RequestStatus; submittedAt?: string | null; returned?: unknown }): ReferenceStatus => {
+export const referenceStatus = (req: {
+  status: RequestStatus;
+  submittedAt?: string | null;
+  returned?: unknown;
+}): ReferenceStatus => {
   if (req.status === 'APPROVED') return 'APPROVED';
   if (req.status === 'CANCELLED' || (req.returned && !req.submittedAt)) return 'REJECTED';
   return 'PENDING';

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import styles from './Spinner.module.css';
 
@@ -13,7 +13,7 @@ type SpinnerProps = {
 };
 
 export function Spinner({ label, layout = 'block' }: SpinnerProps) {
-  const { t } = useTranslation('common');
+  const t = useTranslations('common');
   const [slow, setSlow] = useState(false);
   useEffect(() => {
     const id = setTimeout(() => setSlow(true), SLOW_MS);

@@ -1,9 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
-import { useCancelDataRequestMutation, useReturnDataRequestMutation, useUpdateDataRequestMutation } from '@/query/onboarding';
+import { useDemoMessage } from '@/hooks/demoMessage';
+import {
+  useCancelDataRequestMutation,
+  useReturnDataRequestMutation,
+  useUpdateDataRequestMutation,
+} from '@/query/onboarding';
 import { useFormatDate } from '@/shared/hooks/useFormatDate';
 import { blocksSubmit } from '@/shared/lib/errorCause';
 import { Button } from '@/shared/ui/Button';
@@ -19,12 +24,12 @@ import type { DataRequest } from '@/schema/onboarding';
 import { DiscardModal } from '../DiscardModal';
 import { hasBadLink, ItemPicker, toItemsBody, type RequestItem } from '../ItemPicker';
 
-
 type Props = { request: DataRequest; onClose: () => void };
 const REASON_MAX = 200;
 
 export function EditRequestModal({ request, onClose }: Props) {
-  const { t } = useTranslation(['onboarding', 'common']);
+  const t = useTranslations('onboarding');
+  const tCommon = useTranslations('common');
   const update = useUpdateDataRequestMutation();
   const showToast = useToastStore((s) => s.show);
   const formatDate = useFormatDate();
@@ -32,24 +37,38 @@ export function EditRequestModal({ request, onClose }: Props) {
   const [draftLeft, setDraftLeft] = useState(false);
   const [asking, setAsking] = useState(false);
   const [dueDate, setDueDate] = useState('');
-  const [message, setMessage] = useState(request.message ?? '');
+  const demoMessage = useDemoMessage();
+  const savedMessage = demoMessage(request.message) ?? '';
+  const [message, setMessage] = useState(savedMessage);
   const base = dueBase(request.dueDate);
   const overdue = request.dueDate < today();
   const max = maxExtensionDate();
   const dueIssue = dueDate ? extensionDateIssue(dueDate, base) : null;
-  const messageChanged = message.trim() !== (request.message ?? '');
+  const messageChanged = message.trim() !== savedMessage;
   const changed = items.length > 0 || dueDate !== '' || messageChanged;
   const invalidFields = (overdue && !dueDate) || dueIssue !== null || items.some((item) => hasBadLink(item.guideUrl));
-  const disabledReason = draftLeft ? t('request.draftLeft') : !changed ? t('common:action.noChanges')
-    : invalidFields ? t('common:action.checkFields') : null;
+  const disabledReason = draftLeft
+    ? t('request.draftLeft')
+    : !changed
+      ? tCommon('action.noChanges')
+      : invalidFields
+        ? tCommon('action.checkFields')
+        : null;
   const close = () => (changed || draftLeft ? setAsking(true) : onClose());
-  const edit = <T,>(set: (value: T) => void) => (value: T) => {
-    set(value);
-    update.reset();
-  };
+  const edit =
+    <T,>(set: (value: T) => void) =>
+    (value: T) => {
+      set(value);
+      update.reset();
+    };
   const submit = () =>
     update.mutate(
-      { requestId: request.id, items: items.length ? toItemsBody(items) : undefined, dueDate: dueDate || undefined, message: messageChanged ? message.trim() : undefined },
+      {
+        requestId: request.id,
+        items: items.length ? toItemsBody(items) : undefined,
+        dueDate: dueDate || undefined,
+        message: messageChanged ? message.trim() : undefined,
+      },
       {
         onSuccess: () => {
           showToast(t('editRequest.done', { company: request.company.name }));
@@ -59,51 +78,72 @@ export function EditRequestModal({ request, onClose }: Props) {
     );
   return (
     <>
-    <Modal
-      open
-      onClose={onClose}
-      onAsk={changed || draftLeft ? () => setAsking(true) : undefined}
-      title={t('editRequest.title', { company: request.company.name })}
-      closeLabel={t('action.close', { ns: 'common' })}
-      size="wide"
-      busy={update.isPending}
-      footer={
-        <>
-          <Button variant="tertiary" onClick={close} disabled={update.isPending}>
-            {t('action.cancel', { ns: 'common' })}
-          </Button>
-          <Button disabledReason={disabledReason} disabled={update.isPending || blocksSubmit(update.error)} onClick={submit}>
-            {update.isPending ? t('state.submitting', { ns: 'common' }) : t('editRequest.submit')}
-          </Button>
-        </>
-      }
-    >
-      <div className="u-stack-lg u-text">
-        <p className="u-small u-muted">{t('editRequest.note')}</p>
-        {overdue && <p className="u-notice u-notice-warning">{t('editRequest.overdue')}</p>}
-        <DateField
-          label={t('editRequest.due')}
-          required={overdue}
-          requiredLabel={t('validation.requiredMark', { ns: 'common' })}
-          min={nextDay(base)}
-          max={max}
-          hint={t('editRequest.dueHint', { due: formatDate(request.dueDate), max: formatDate(max) })}
-          error={dueIssue ? t('editRequest.dueRange', { from: formatDate(nextDay(base)), max: formatDate(max) }) : undefined}
-          value={dueDate}
-          onChange={(e) => edit(setDueDate)(e.target.value)}
-        />
-        <ItemPicker idPrefix="edit-request" items={items} existing={request.items} optional onChange={edit(setItems)} onDraft={setDraftLeft} />
-        <Textarea label={t('request.message')} maxLength={1000} value={message} onChange={(e) => edit(setMessage)(e.target.value)} />
-        <ErrorAlert error={update.error} ns="onboarding" />
-      </div>
-    </Modal>
-    <DiscardModal open={asking} onKeep={() => setAsking(false)} onDiscard={onClose} />
+      <Modal
+        open
+        onClose={onClose}
+        onAsk={changed || draftLeft ? () => setAsking(true) : undefined}
+        title={t('editRequest.title', { company: request.company.name })}
+        closeLabel={tCommon('action.close')}
+        size="wide"
+        busy={update.isPending}
+        footer={
+          <>
+            <Button variant="tertiary" onClick={close} disabled={update.isPending}>
+              {tCommon('action.cancel')}
+            </Button>
+            <Button
+              disabledReason={disabledReason}
+              disabled={update.isPending || blocksSubmit(update.error)}
+              onClick={submit}
+            >
+              {update.isPending ? tCommon('state.submitting') : t('editRequest.submit')}
+            </Button>
+          </>
+        }
+      >
+        <div className="u-stack-lg u-text">
+          <p className="u-small u-muted">{t('editRequest.note')}</p>
+          {overdue && <p className="u-notice u-notice-warning">{t('editRequest.overdue')}</p>}
+          <DateField
+            label={t('editRequest.due')}
+            required={overdue}
+            requiredLabel={tCommon('validation.requiredMark')}
+            min={nextDay(base)}
+            max={max}
+            hint={t('editRequest.dueHint', { due: formatDate(request.dueDate), max: formatDate(max) })}
+            error={
+              dueIssue
+                ? t('editRequest.dueRange', { from: formatDate(nextDay(base)), max: formatDate(max) })
+                : undefined
+            }
+            value={dueDate}
+            onChange={(e) => edit(setDueDate)(e.target.value)}
+          />
+          <ItemPicker
+            idPrefix="edit-request"
+            items={items}
+            existing={request.items}
+            optional
+            onChange={edit(setItems)}
+            onDraft={setDraftLeft}
+          />
+          <Textarea
+            label={t('request.message')}
+            maxLength={1000}
+            value={message}
+            onChange={(e) => edit(setMessage)(e.target.value)}
+          />
+          <ErrorAlert error={update.error} ns="onboarding" />
+        </div>
+      </Modal>
+      <DiscardModal open={asking} onKeep={() => setAsking(false)} onDiscard={onClose} />
     </>
   );
 }
 
 export function CancelRequestModal({ request, onClose }: Props) {
-  const { t } = useTranslation(['onboarding', 'common']);
+  const t = useTranslations('onboarding');
+  const tCommon = useTranslations('common');
   const cancel = useCancelDataRequestMutation();
   const showToast = useToastStore((s) => s.show);
   return (
@@ -121,9 +161,9 @@ export function CancelRequestModal({ request, onClose }: Props) {
       tone="danger"
       title={t('cancelRequest.title', { company: request.company.name })}
       confirmLabel={t('cancelRequest.action')}
-      cancelLabel={t('action.close', { ns: 'common' })}
+      cancelLabel={tCommon('action.close')}
       busy={cancel.isPending}
-      busyLabel={t('state.submitting', { ns: 'common' })}
+      busyLabel={tCommon('state.submitting')}
       confirmDisabled={blocksSubmit(cancel.error)}
     >
       <p>{t('cancelRequest.body')}</p>
@@ -133,7 +173,8 @@ export function CancelRequestModal({ request, onClose }: Props) {
 }
 
 export function ReturnRequestModal({ request, onClose }: Props) {
-  const { t } = useTranslation(['onboarding', 'common']);
+  const t = useTranslations('onboarding');
+  const tCommon = useTranslations('common');
   const giveBack = useReturnDataRequestMutation();
   const showToast = useToastStore((s) => s.show);
   const [reason, setReason] = useState('');
@@ -156,20 +197,21 @@ export function ReturnRequestModal({ request, onClose }: Props) {
       tone="danger"
       title={t('returned.title', { company: request.company.name })}
       confirmLabel={t('returned.action')}
-      cancelLabel={t('action.cancel', { ns: 'common' })}
+      cancelLabel={tCommon('action.cancel')}
       busy={giveBack.isPending}
-      busyLabel={t('state.submitting', { ns: 'common' })}
+      busyLabel={tCommon('state.submitting')}
       confirmDisabled={!reason.trim() || blocksSubmit(giveBack.error)}
     >
       <div className="u-stack">
         <p>{t('returned.body')}</p>
         <Textarea
           label={t('returned.reasonLabel')}
+          hint={t('returned.reasonHint')}
           required
-          requiredLabel={t('validation.requiredMark', { ns: 'common' })}
+          requiredLabel={tCommon('validation.requiredMark')}
           maxLength={REASON_MAX}
           value={reason}
-          error={touched && !reason.trim() ? t('validation.required', { ns: 'common' }) : undefined}
+          error={touched && !reason.trim() ? tCommon('validation.required') : undefined}
           onBlur={() => setTouched(true)}
           onChange={(e) => {
             setReason(e.target.value);

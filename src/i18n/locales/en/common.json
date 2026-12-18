@@ -4,6 +4,10 @@
   "date": {
     "placeholder": "Select a date"
   },
+  "language": {
+    "label": "Language",
+    "menuLabel": "Language ({name})"
+  },
   "state": {
     "loading": "Loading.",
     "empty": "Nothing to show.",
@@ -41,6 +45,78 @@
     "viewList": "View list"
   },
   "breadcrumb": "Breadcrumb",
+  "help": {
+    "title": "Help",
+    "guide": {
+      "body": "Open the getting-started steps again to see where you are.",
+      "action": "Show Getting started"
+    },
+    "faq": [
+      {
+        "title": "Identifiers",
+        "items": [
+          {
+            "q": "Why do I need to verify identifiers?",
+            "a": "Connections and data requests open only for companies with verified identifiers, so partners know who they are dealing with. Add an LEI, DID or GLN under Profile › My Company, then select Verify."
+          },
+          {
+            "q": "What are LEI, DID, GLN and vLEI?",
+            "a": "An LEI is a 20-character company ID issued through GLEIF. A DID is a decentralized identifier such as did:web:example.com. A GLN is GS1's 13-digit location number. A vLEI is a digital credential that proves your LEI. Identifier Issuance lists where to get each one."
+          },
+          {
+            "q": "Verification failed. What now?",
+            "a": "The identifier row says why it failed and what to fix. Edit the value and select Verify again. View history lists earlier checks."
+          }
+        ]
+      },
+      {
+        "title": "Connections",
+        "items": [
+          {
+            "q": "How do I connect with a company?",
+            "a": "Search for it in Find Companies, open View details and send a connection request. You are connected once the company accepts."
+          },
+          {
+            "q": "What does Hide partners do?",
+            "a": "Connected companies won't see the names of your other partners. You can change this under Profile › My Company."
+          }
+        ]
+      },
+      {
+        "title": "Data requests",
+        "items": [
+          {
+            "q": "How do I request data?",
+            "a": "In Connect data, select New data request, then choose a connected company, the items and a due date. The company replies with a link for each item."
+          },
+          {
+            "q": "A partner asked me for data. How do I reply?",
+            "a": "Open Connect data › Received, add a link for each item and submit. If a link fails the check, the item says what to fix."
+          },
+          {
+            "q": "Can the due date change?",
+            "a": "The company that received the request can ask for an extension from the request details. The requester accepts or declines it."
+          }
+        ]
+      },
+      {
+        "title": "Account",
+        "items": [
+          {
+            "q": "What happens when I delete my account?",
+            "a": "Your sign-in, connections and open requests are removed. Records partners need, such as closed data requests, stay. Delete account is at the bottom of Profile › My Company."
+          }
+        ]
+      }
+    ],
+    "contact": {
+      "title": "Contact support",
+      "body": "Include the page you were on and your company name so we can help faster.",
+      "copy": "Copy page and company",
+      "copied": "Copied the page and company name.",
+      "copyFailed": "Could not copy. Select the text and copy it yourself."
+    }
+  },
   "support": {
     "description": "We are happy to help with any questions.",
     "contactTitle": "Contact",
@@ -66,7 +142,7 @@
     ]
   },
   "filter": {
-    "labelWithCount": "Filter ({{count}} applied)",
+    "labelWithCount": "Filter ({count} applied)",
     "all": "All",
     "reset": "Reset filters",
     "period": {
@@ -74,26 +150,27 @@
       "3m": "Past 3 months",
       "6m": "Past 6 months",
       "custom": "Custom",
-      "from": "{{label}} from",
-      "to": "{{label}} to",
+      "from": "{label} from",
+      "to": "{label} to",
       "reversed": "The start date is after the end date. Check the dates."
     },
-    "searchPlaceholder": "Search {{label}}",
-    "remove": "Remove {{label}}",
-    "company": "Clear filter: {{company}}"
+    "searchPlaceholder": "Search {label}",
+    "remove": "Remove {label}",
+    "company": "Clear filter: {company}"
   },
   "toast": {
     "copied": "Copied.",
     "copyFailed": "Couldn't copy. Select the text and copy it yourself."
   },
   "table": {
-    "searchLabel": "Search {{caption}}",
+    "searchLabel": "Search {caption}",
     "searchPlaceholder": "Search this table",
-    "pager": "{{caption}} pages",
+    "searchSubmit": "Search",
+    "pager": "{caption} pages",
     "prev": "Previous page",
     "next": "Next page",
     "noMatch": "No items match.",
-    "countRich": "<b>{{count}}</b> total",
+    "countRich": "<b>{count}</b> total",
     "noMatchHint": "Change the search or filters.",
     "pageEmpty": "There is nothing on this page.",
     "firstPage": "Go to the first page",
@@ -101,7 +178,8 @@
   },
   "picker": {
     "placeholder": "Search by name or DID",
-    "noResult": "No matching company."
+    "noResult": "No matching company.",
+    "searching": "Searching companies…"
   },
   "partners": {
     "label": "Organizations",
@@ -164,10 +242,9 @@
     "unknown": "It could not be processed. Check your input and try again."
   },
   "error": {
-    "COMPANY_NOT_REGISTERED": "No company is registered.",
     "RATE_LIMITED": "Too many attempts in a short time. Wait a minute and try again."
   },
-  "stale": "Could not load the latest content. Showing content from {{time}}.",
+  "stale": "Could not load the latest content. Showing content from {time}.",
   "offlineBanner": "You are offline. You cannot save or send until you are back online.",
   "notFound": {
     "title": "Page not found",
@@ -177,5 +254,83 @@
     "title": "This screen could not be shown.",
     "description": "Try again. If it continues, refresh the page."
   },
-  "focusMissing": "The item is not in the list. It was deleted or is no longer available."
+  "focusMissing": "The item is not in the list. It was deleted or is no longer available.",
+  "demoMessage": {
+    "connect": "We’d like to connect so we can request data references from your company.",
+    "connectEtching": "We source etching chemicals from you and would like to connect.\nWe need carbon footprint and origin data.",
+    "connectSensor": "We are looking for a second source of security sensor modules.",
+    "connectConnector": "We need a second source of board-to-board connectors for the camera module.",
+    "connectDrone": "We plan to mount your camera modules on our inspection drones.\nWe will need carbon footprint and origin data.",
+    "rejectSourcing": "We are not sourcing this material at the moment.",
+    "rejectCoverGlass": "We are not supplying cover glass for this product line.",
+    "needsScope": "Please describe the scope of cooperation and the data items you need.",
+    "needsAdhesive": "Please tell us which adhesive grades and data items you need.",
+    "dataFootprint": "We need the following data to calculate our product carbon footprint.",
+    "extendSupplier": "We are waiting for composition data from our own supplier.",
+    "extendCell": "Our cell supplier is still preparing the composition sheet."
+  },
+  "gettingStarted": {
+    "title": "Getting started",
+    "verify": {
+      "short": "Verify",
+      "body": "Add an identifier, then verify it. Connections and data requests open after that."
+    },
+    "connect": {
+      "short": "Connect",
+      "body": "Find {partner}, the demo partner, and ask to connect. It accepts right away.",
+      "waiting": "{company} has not answered yet. Meanwhile, connect with {partner}, the demo partner.",
+      "received": "{count, plural, one {# company asked to connect. Accept the request.} other {# companies asked to connect. Accept a request.}}",
+      "waitingOnly": "Waiting for {company} to accept. The guide moves on when they do.",
+      "bodyAny": "Find a company you work with and ask to connect."
+    },
+    "request": {
+      "short": "Request",
+      "body": "Ask a connected company for data.",
+      "waiting": "{count, plural, one {# partner is waiting for your data.} other {# partners are waiting for your data.}}",
+      "openReceived": "View received requests"
+    },
+    "stepShort": "Step {current} of {total}",
+    "stepDoneLabel": "done",
+    "done": {
+      "title": "You're set up",
+      "body": "{company} will reply with document links. We will notify you.",
+      "bodyAny": "The company will reply with document links. We will notify you.",
+      "finish": "Done"
+    },
+    "stepLocked": "opens after the step before",
+    "spot": {
+      "search": {
+        "title": "Search for a company",
+        "body": "Type {partner} in the search term, then select Search."
+      },
+      "searchAny": {
+        "title": "Search for a company",
+        "body": "Enter a company name or identifier, then select Search."
+      },
+      "partnerDetail": {
+        "title": "Open {partner}",
+        "body": "Select View details, then Request connection."
+      },
+      "resultsAny": {
+        "title": "Choose a company",
+        "body": "Select View details on the company you want to connect with, then Request connection."
+      },
+      "reviewConnection": {
+        "title": "Review a request",
+        "body": "Select View details to see who asked to connect."
+      },
+      "requestData": {
+        "title": "Request data",
+        "body": "Select Request data on a connected company."
+      }
+    },
+    "failed": "Could not load your progress. Try again.",
+    "goToStep": "Go to {menu}",
+    "showHint": "Show hint again"
+  },
+  "kpi": {
+    "up": "up",
+    "down": "down",
+    "same": "No change"
+  }
 }

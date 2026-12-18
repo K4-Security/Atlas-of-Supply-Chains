@@ -1,11 +1,18 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
+import { firstKey, runtimeKey } from '@/i18n/runtimeKey';
 import { useQueryClient } from '@tanstack/react-query';
 import { z } from 'zod';
 
-import { identifierResultQueryKey, useRequestIdentifierRecheckMutation, useRemoveIdentifierItemMutation, useSaveVleiMutation, useUpdateIdentifierItemMutation } from '@/query/identifier';
+import {
+  identifierResultQueryKey,
+  useRequestIdentifierRecheckMutation,
+  useRemoveIdentifierItemMutation,
+  useSaveVleiMutation,
+  useUpdateIdentifierItemMutation,
+} from '@/query/identifier';
 import { useForm } from '@/shared/hooks/useForm';
 import { useFormatDate } from '@/shared/hooks/useFormatDate';
 import { blocksSubmit, errorCause } from '@/shared/lib/errorCause';
@@ -22,11 +29,23 @@ import { FormField } from '@/shared/ui/FormField';
 
 import { useToastStore } from '@/shared/ui/Toast';
 
-import { ACTIVE_IDENTIFIER_ITEMS, EXPIRY_SOON_DAYS, IDENTIFIER_ITEM, isActiveIdentifierItem } from '@/constants/identifier';
+import {
+  ACTIVE_IDENTIFIER_ITEMS,
+  EXPIRY_SOON_DAYS,
+  IDENTIFIER_ITEM,
+  isActiveIdentifierItem,
+} from '@/constants/identifier';
 import { IDENTIFIER_ITEM_TONE } from '@/lib/identifier/tones';
-import { identifierValueSchemaFor, VLEI_MAX, type IdentifierItemState, type IdentifierResult } from '@/schema/identifier';
+import {
+  identifierValueSchemaFor,
+  VLEI_MAX,
+  type IdentifierItemState,
+  type IdentifierResult,
+} from '@/schema/identifier';
 import { isCredentialObject } from '@/lib/identifier/vlei';
 import styles from './IdentityTable.module.css';
+import { guideTarget } from '@/lib/guide/target';
+import { identifierTarget } from '@/constants/guide';
 
 const DAY = 86_400_000;
 const POLL_MS = 500;
@@ -36,7 +55,8 @@ const actionKey = (entered: boolean, editKey: string) => (entered ? editKey : 'a
 /** Displays the current identifier result, including rows for unregistered types.
  * Editing saves values for later verification. Changes are locked while a check is pending. */
 export function IdentityTable({ result }: { result: IdentifierResult }) {
-  const { t } = useTranslation(['identifier', 'company']);
+  const t = useTranslations('identifier');
+  const tCompany = useTranslations('company');
   const formatDate = useFormatDate();
   const [editing, setEditing] = useState<IdentifierItemState | null>(null);
   const [removing, setRemoving] = useState<IdentifierItemState | null>(null);
@@ -45,7 +65,14 @@ export function IdentityTable({ result }: { result: IdentifierResult }) {
   const lastOne = result.items.filter((i) => i.value).length <= 1;
   const rows = [...ACTIVE_IDENTIFIER_ITEMS, ...IDENTIFIER_ITEM.filter((item) => !isActiveIdentifierItem(item))].map(
     (item): IdentifierItemState =>
-      result.items.find((state) => state.item === item) ?? { item, value: null, result: 'NOT_ENTERED', reason: null, expiresAt: null, fileName: null },
+      result.items.find((state) => state.item === item) ?? {
+        item,
+        value: null,
+        result: 'NOT_ENTERED',
+        reason: null,
+        expiresAt: null,
+        fileName: null,
+      },
   );
 
   return (
@@ -58,7 +85,13 @@ export function IdentityTable({ result }: { result: IdentifierResult }) {
           {
             key: 'item',
             header: t('identity.col.item'),
-            cell: (r) => <strong>{r.item === 'VLEI' ? t('vlei.label') : t(`company:registration.field.${r.item.toLowerCase()}`)}</strong>,
+            cell: (r) => (
+              <strong>
+                {r.item === 'VLEI'
+                  ? t('vlei.label')
+                  : tCompany(runtimeKey(`registration.field.${r.item.toLowerCase()}`))}
+              </strong>
+            ),
           },
           {
             key: 'value',
@@ -82,7 +115,15 @@ export function IdentityTable({ result }: { result: IdentifierResult }) {
             cell: (r) => (
               <span className="u-stack-xs">
                 <StatusChip tone={IDENTIFIER_ITEM_TONE[r.result]}>{t(`status.item.${r.result}`)}</StatusChip>
-                {r.result === 'FAILED' && r.reason && <span className="u-small u-danger">{t([`reason.${r.reason}`, 'reason.UNKNOWN'])}</span>}
+                {r.result === 'FAILED' && r.reason && (
+                  <span className="u-small u-danger">
+                    {t(firstKey(t, [`reason.${r.reason}`, 'reason.UNKNOWN']))}{' '}
+                    {t.has(runtimeKey(`reasonFix.${r.reason}`)) ? t(runtimeKey(`reasonFix.${r.reason}`)) : ''}
+                  </span>
+                )}
+                {r.result === 'UNVERIFIED' && !locked && (
+                  <span className="u-small u-muted">{t('identity.verifyHint')}</span>
+                )}
               </span>
             ),
           },
@@ -93,7 +134,9 @@ export function IdentityTable({ result }: { result: IdentifierResult }) {
               r.expiresAt && (r.result === 'PASSED' || r.result === 'EXPIRED') ? (
                 <span className="u-inline">
                   {formatDate(r.expiresAt)}
-                  {r.result === 'PASSED' && isSoon(r.expiresAt) && <StatusChip tone="caution">{t('identity.soon')}</StatusChip>}
+                  {r.result === 'PASSED' && isSoon(r.expiresAt) && (
+                    <StatusChip tone="caution">{t('identity.soon')}</StatusChip>
+                  )}
                 </span>
               ) : (
                 <span className="u-muted">—</span>
@@ -106,12 +149,25 @@ export function IdentityTable({ result }: { result: IdentifierResult }) {
             cell: (r) => {
               const name = t(`item.${r.item}`);
               if (!isActiveIdentifierItem(r.item)) {
-                return <span className="u-muted" aria-label={t('identity.plannedOf', { item: name })}>{t('identity.planned')}</span>;
+                return (
+                  <span className="u-muted" aria-label={t('identity.plannedOf', { item: name })}>
+                    {t('identity.planned')}
+                  </span>
+                );
               }
-              const label = t(actionKey(Boolean(r.value), r.item === 'VLEI' ? 'vlei.replace' : 'action.edit'));
+              const label = t(
+                runtimeKey(actionKey(Boolean(r.value), r.item === 'VLEI' ? 'vlei.replace' : 'action.edit')),
+              );
               return (
                 <span className="u-inline">
-                  <Button size="small" variant="secondary" disabledReason={locked ? t('page.recheckBusy') : null} aria-label={`${label} ${name}`} onClick={() => setEditing(r)}>
+                  <Button
+                    size="small"
+                    variant="secondary"
+                    disabledReason={locked ? t('page.recheckBusy') : null}
+                    aria-label={`${label} ${name}`}
+                    {...guideTarget(!r.value && identifierTarget('add', r.item))}
+                    onClick={() => setEditing(r)}
+                  >
                     {label}
                   </Button>
                   {r.value && <VerifyButton state={r} locked={locked} />}
@@ -150,13 +206,15 @@ export function IdentityTable({ result }: { result: IdentifierResult }) {
 }
 
 /** Verify starts the item's check (POST .../recheck) and waits until it settles. The identifier query polls while a
- * check runs; the row's status shows the result and a toast announces it. */
+ * check runs; the row's status shows the result, a pass is only announced to screen readers and a failure shows a toast. */
 function VerifyButton({ state, locked }: { state: IdentifierItemState; locked: boolean }) {
-  const { t } = useTranslation(['identifier', 'common']);
+  const tAll = useTranslations();
+  const t = useTranslations('identifier');
   const queryClient = useQueryClient();
   const showToast = useToastStore((s) => s.show);
   const verify = useRequestIdentifierRecheckMutation();
   const [waiting, setWaiting] = useState(false);
+  const [announcement, setAnnouncement] = useState('');
   const alive = useRef(true);
   useEffect(() => {
     alive.current = true;
@@ -172,48 +230,67 @@ function VerifyButton({ state, locked }: { state: IdentifierItemState; locked: b
     let item = result.items.find((s) => s.item === state.item);
     while (alive.current && item?.result === 'VERIFYING') {
       await new Promise((resolve) => setTimeout(resolve, POLL_MS));
-      item = queryClient.getQueryData<IdentifierResult>(identifierResultQueryKey)?.items.find((s) => s.item === state.item);
+      item = queryClient
+        .getQueryData<IdentifierResult>(identifierResultQueryKey)
+        ?.items.find((s) => s.item === state.item);
     }
     if (!alive.current) return;
     setWaiting(false);
     // One more read once settled, so the history shows the closed check even if a poll was skipped.
     void queryClient.invalidateQueries({ queryKey: identifierResultQueryKey });
-    if (item?.result === 'PASSED') showToast(t('check.passedOf', { item: name }), 'success');
+    if (item?.result === 'PASSED') setAnnouncement(t('check.passedOf', { item: name }));
     else if (item?.result === 'FAILED') showToast(t('check.failedOf', { item: name }), 'danger');
   };
 
-  const run = () =>
+  const run = () => {
+    setAnnouncement('');
     verify.mutate(
       { item: state.item },
       {
         onSuccess: (result) => void wait(result),
         onError: (error) => {
           const code = error instanceof ApiError ? error.code : null;
-          showToast(t([`identifier:error.${code}`, `common:error.${code}`, `common:submitError.${errorCause(error)}`]), 'danger');
+          showToast(
+            tAll(
+              firstKey(tAll, [
+                `identifier.error.${code}`,
+                `common.error.${code}`,
+                `common.submitError.${errorCause(error)}`,
+              ]),
+            ),
+            'danger',
+          );
         },
       },
     );
+  };
 
   const busy = verify.isPending || waiting;
   // While the check runs the spinner sits inside the button, over its hidden label, so the column keeps its width.
   return (
-    <Button
-      size="small"
-      variant="secondary"
-      className={styles.verify}
-      disabled={busy}
-      aria-busy={busy || undefined}
-      disabledReason={locked && !busy ? t('page.recheckBusy') : null}
-      aria-label={busy ? t('check.waitingOf', { item: name }) : `${label} ${name}`}
-      onClick={run}
-    >
-      <span className={busy ? styles.hiddenLabel : undefined}>{label}</span>
-      {busy && (
-        <span className={`${styles.busy} ${spinnerStyles.inline}`} aria-hidden="true">
-          <span className={spinnerStyles.icon} />
-        </span>
-      )}
-    </Button>
+    <>
+      <Button
+        size="small"
+        variant="secondary"
+        className={styles.verify}
+        {...guideTarget(identifierTarget('verify', state.item))}
+        disabled={busy}
+        aria-busy={busy || undefined}
+        disabledReason={locked && !busy ? t('page.recheckBusy') : null}
+        aria-label={busy ? t('check.waitingOf', { item: name }) : `${label} ${name}`}
+        onClick={run}
+      >
+        <span className={busy ? styles.hiddenLabel : undefined}>{label}</span>
+        {busy && (
+          <span className={`${styles.busy} ${spinnerStyles.inline}`} aria-hidden="true">
+            <span className={spinnerStyles.icon} />
+          </span>
+        )}
+      </Button>
+      <span className="visually-hidden" role="status">
+        {announcement}
+      </span>
+    </>
   );
 }
 
@@ -221,8 +298,19 @@ type FileError = 'format' | 'size' | 'read';
 
 /** Add or replace the vLEI credential. A new .json file is checked for its format and against the registered LEI, then
  * saved as not verified; Verify in the table starts its check. */
-function VleiModal({ state, lastOne, onClose, onRemove }: { state: IdentifierItemState; lastOne: boolean; onClose: () => void; onRemove: () => void }) {
-  const { t } = useTranslation(['identifier', 'common']);
+function VleiModal({
+  state,
+  lastOne,
+  onClose,
+  onRemove,
+}: {
+  state: IdentifierItemState;
+  lastOne: boolean;
+  onClose: () => void;
+  onRemove: () => void;
+}) {
+  const t = useTranslations('identifier');
+  const tCommon = useTranslations('common');
   const save = useSaveVleiMutation();
   const showToast = useToastStore((s) => s.show);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -267,27 +355,41 @@ function VleiModal({ state, lastOne, onClose, onRemove }: { state: IdentifierIte
     <Modal
       open
       onClose={onClose}
-      title={`${t(actionKey(entered, 'vlei.replace'))} ${t('vlei.label')}`}
-      closeLabel={t('action.close', { ns: 'common' })}
+      title={`${t(runtimeKey(actionKey(entered, 'vlei.replace')))} ${t('vlei.label')}`}
+      closeLabel={tCommon('action.close')}
       busy={save.isPending}
       footer={
         <>
           {entered && (
-            <Button variant="tertiary" className="u-danger" disabled={save.isPending} disabledReason={lastOne ? t('remove.lastOne') : null} onClick={onRemove}>
+            <Button
+              variant="tertiary"
+              className="u-danger"
+              disabled={save.isPending}
+              disabledReason={lastOne ? t('remove.lastOne') : null}
+              onClick={onRemove}
+            >
               {t('remove.action')}
             </Button>
           )}
           <Button variant="tertiary" onClick={onClose} disabled={save.isPending}>
-            {t('action.cancel', { ns: 'common' })}
+            {tCommon('action.cancel')}
           </Button>
-          <Button disabled={busy || blocksSubmit(save.error)} disabledReason={file ? null : t('common:action.finishRequired')} onClick={submit}>
-            {save.isPending ? t('state.submitting', { ns: 'common' }) : t('action.save')}
+          <Button
+            disabled={busy || blocksSubmit(save.error)}
+            disabledReason={file ? null : tCommon('action.finishRequired')}
+            onClick={submit}
+          >
+            {save.isPending ? tCommon('state.submitting') : t('action.save')}
           </Button>
         </>
       }
     >
       <div className="u-stack">
-        <FormField label={t('vlei.fileLabel')} hint={t('vlei.saveHint')} error={fileError ? t(`vlei.fileError.${fileError}`) : undefined}>
+        <FormField
+          label={t('vlei.fileLabel')}
+          hint={t('vlei.saveHint')}
+          error={fileError ? t(`vlei.fileError.${fileError}`) : undefined}
+        >
           {({ id, ...describedBy }) => (
             <span className="u-inline">
               <input
@@ -304,7 +406,14 @@ function VleiModal({ state, lastOne, onClose, onRemove }: { state: IdentifierIte
                   if (picked) void choose(picked);
                 }}
               />
-              <Button id={id} variant="secondary" size="small" disabled={busy} {...describedBy} onClick={() => inputRef.current?.click()}>
+              <Button
+                id={id}
+                variant="secondary"
+                size="small"
+                disabled={busy}
+                {...describedBy}
+                onClick={() => inputRef.current?.click()}
+              >
                 {t(file ? 'vlei.chooseOther' : 'vlei.choose')}
               </Button>
               <span className={`${styles.value} ${file ? '' : 'u-muted'}`}>{file?.name ?? t('vlei.noFile')}</span>
@@ -318,7 +427,8 @@ function VleiModal({ state, lastOne, onClose, onRemove }: { state: IdentifierIte
 }
 
 function RemoveValueModal({ state, onClose }: { state: IdentifierItemState; onClose: () => void }) {
-  const { t } = useTranslation(['identifier', 'common']);
+  const t = useTranslations('identifier');
+  const tCommon = useTranslations('common');
   const remove = useRemoveIdentifierItemMutation();
   const showToast = useToastStore((s) => s.show);
   const item = t(`item.${state.item}`);
@@ -339,7 +449,7 @@ function RemoveValueModal({ state, onClose }: { state: IdentifierItemState; onCl
       confirmLabel={t('remove.action')}
       cancelLabel={t('action.cancel')}
       busy={remove.isPending}
-      busyLabel={t('state.submitting', { ns: 'common' })}
+      busyLabel={tCommon('state.submitting')}
       confirmDisabled={blocksSubmit(remove.error)}
     >
       <p>{t('remove.body')}</p>
@@ -350,19 +460,41 @@ function RemoveValueModal({ state, onClose }: { state: IdentifierItemState; onCl
 }
 
 /** Add or edit a value. Saving checks the format only; Verify in the table starts the check. */
-function EditValueModal({ state, lastOne, onClose, onRemove }: { state: IdentifierItemState; lastOne: boolean; onClose: () => void; onRemove: () => void }) {
-  const { t } = useTranslation(['identifier', 'company', 'common']);
+function EditValueModal({
+  state,
+  lastOne,
+  onClose,
+  onRemove,
+}: {
+  state: IdentifierItemState;
+  lastOne: boolean;
+  onClose: () => void;
+  onRemove: () => void;
+}) {
+  const t = useTranslations('identifier');
+  const tCompany = useTranslations('company');
+  const tCommon = useTranslations('common');
   const update = useUpdateIdentifierItemMutation();
   const showToast = useToastStore((s) => s.show);
-  const form = useForm(useMemo(() => z.object({ value: identifierValueSchemaFor(state.item) }), [state.item]), { value: state.value ?? '' }, {
-    onEdit: () => {
-      if (update.error) update.reset();
+  const form = useForm(
+    useMemo(() => z.object({ value: identifierValueSchemaFor(state.item) }), [state.item]),
+    { value: state.value ?? '' },
+    {
+      onEdit: () => {
+        if (update.error) update.reset();
+      },
     },
-  });
+  );
   const name = t(`item.${state.item}`);
   const unchanged = Boolean(state.value) && form.values.value.trim() === state.value;
   const blocked = update.isPending || !form.isValid || unchanged || blocksSubmit(update.error);
-  const blockedReason = unchanged ? t('common:action.noChanges') : !form.values.value.trim() ? t('common:action.finishRequired') : !form.isValid ? t('common:action.checkFields') : null;
+  const blockedReason = unchanged
+    ? tCommon('action.noChanges')
+    : !form.values.value.trim()
+      ? tCommon('action.finishRequired')
+      : !form.isValid
+        ? tCommon('action.checkFields')
+        : null;
 
   const save = () => {
     if (!form.data || blocked) return;
@@ -385,29 +517,39 @@ function EditValueModal({ state, lastOne, onClose, onRemove }: { state: Identifi
     <Modal
       open
       onClose={onClose}
-      title={`${t(actionKey(Boolean(state.value), 'action.edit'))} ${name}`}
-      closeLabel={t('action.close', { ns: 'common' })}
+      title={`${t(runtimeKey(actionKey(Boolean(state.value), 'action.edit')))} ${name}`}
+      closeLabel={tCommon('action.close')}
       busy={update.isPending}
       footer={
         <>
           {state.value && (
-            <Button variant="tertiary" className="u-danger" disabled={update.isPending} disabledReason={lastOne ? t('remove.lastOne') : null} onClick={onRemove}>
+            <Button
+              variant="tertiary"
+              className="u-danger"
+              disabled={update.isPending}
+              disabledReason={lastOne ? t('remove.lastOne') : null}
+              onClick={onRemove}
+            >
               {t('remove.action')}
             </Button>
           )}
           <Button variant="tertiary" onClick={onClose} disabled={update.isPending}>
-            {t('action.cancel', { ns: 'common' })}
+            {tCommon('action.cancel')}
           </Button>
-          <Button disabled={update.isPending || blocksSubmit(update.error)} disabledReason={blockedReason} onClick={save}>
-            {update.isPending ? t('state.submitting', { ns: 'common' }) : t('action.save')}
+          <Button
+            disabled={update.isPending || blocksSubmit(update.error)}
+            disabledReason={blockedReason}
+            onClick={save}
+          >
+            {update.isPending ? tCommon('state.submitting') : t('action.save')}
           </Button>
         </>
       }
     >
       <form className="u-stack" onSubmit={handleSubmit} noValidate>
         <TextField
-          label={t(`company:registration.field.${state.item.toLowerCase()}`)}
-          hint={t(unchanged ? `identity.unchangedHintOf.${state.item}` : 'identity.saveHint')}
+          label={tCompany(runtimeKey(`registration.field.${state.item.toLowerCase()}`))}
+          hint={t(runtimeKey(unchanged ? `identity.unchangedHintOf.${state.item}` : 'identity.saveHint'))}
           spellCheck={false}
           maxLength={200}
           required

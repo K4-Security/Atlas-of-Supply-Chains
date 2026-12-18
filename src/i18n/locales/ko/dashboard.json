@@ -1,0 +1,107 @@
+{
+  "title": "대시보드",
+  "description": "공급망 현황을 한눈에 확인하세요.",
+  "updatedAt": "{time} 기준",
+  "period": {
+    "label": "기간",
+    "6m": "최근 6개월",
+    "3m": "최근 3개월",
+    "1m": "최근 1개월"
+  },
+  "kpi": {
+    "connected": "연결된 기업",
+    "verified": "검증된 기업",
+    "onboardingDone": "승인된 데이터 요청",
+    "changeLine": "전월 대비 {delta}",
+    "failed": "불러오지 못했습니다."
+  },
+  "status": {
+    "title": "공급망 연결",
+    "total": "전체",
+    "empty": "아직 다른 기업이 없습니다.",
+    "indirect": "간접 연결",
+    "legend": {
+      "CONNECTED": "직접 연결",
+      "REQUESTED": "대기 중인 요청",
+      "REJECTED": "거절된 요청"
+    }
+  },
+  "network": {
+    "title": "공급망 지도",
+    "open": "공급망 지도 보기"
+  },
+  "progress": {
+    "title": "데이터 요청 현황",
+    "tab": {
+      "sent": "보낸 요청",
+      "received": "받은 요청"
+    },
+    "empty": {
+      "sent": "보낸 데이터 요청이 없습니다.",
+      "received": "받은 데이터 요청이 없습니다."
+    },
+    "status": {
+      "DONE": "완료",
+      "VERIFYING": "검증 중",
+      "MISMATCH": "불일치 발견",
+      "MISSING": "미제출",
+      "APPROVED": "승인됨",
+      "PENDING": "대기 중",
+      "REJECTED": "거절됨"
+    },
+    "count": "{count}",
+    "link": {
+      "sent": "보낸 데이터 요청 전체 보기",
+      "received": "받은 데이터 요청 전체 보기"
+    },
+    "bar": "{total}개 중 {done}개 완료",
+    "action": {
+      "sent": "데이터 요청"
+    },
+    "hintEmpty": {
+      "sent": "연결된 파트너에게 데이터를 요청하세요.",
+      "received": "파트너가 보낸 데이터 요청이 여기에 표시됩니다."
+    }
+  },
+  "partnerData": {
+    "title": "데이터 요청",
+    "requestedByMe": "보낸 요청",
+    "requestedFromMe": "받은 요청",
+    "progress": "{total}개 중 {done}개 완료",
+    "state": {
+      "sent": {
+        "requested": "제출 대기",
+        "submitted": "검토 필요",
+        "returned": "재제출 대기"
+      },
+      "received": {
+        "requested": "데이터 제출 필요",
+        "submitted": "승인 대기",
+        "returned": "수정 필요"
+      }
+    },
+    "more": "{count}개 더 보기",
+    "open": "요청 열기",
+    "hint": {
+      "requestedByMe": "파트너가 제출한 링크를 확인한 뒤 승인하거나 수정을 요청하세요.",
+      "requestedFromMe": "요청받은 항목의 링크를 추가한 뒤 기한까지 제출하세요."
+    },
+    "detail": "상세 보기",
+    "approve": "요청 승인",
+    "viewAll": "전체 보기",
+    "emptySent": "진행 중인 데이터 요청이 없습니다.",
+    "emptyReceived": "진행 중인 데이터 요청이 없습니다.",
+    "moreItems": "{count, plural, other {+#개 더}}",
+    "role": {
+      "owner": "데이터 소유 기업",
+      "requester": "요청 기업"
+    },
+    "doneCount": "{count, plural, other {#개 중 {done}개 링크 추가}}",
+    "doneCountSent": "{count, plural, other {#개 중 {done}개 링크 제출}}",
+    "action": {
+      "requested": "데이터 제출",
+      "returned": "수정 요청 확인"
+    }
+  },
+  "viewAll": "전체 보기"
+}

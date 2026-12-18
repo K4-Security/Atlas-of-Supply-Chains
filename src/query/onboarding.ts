@@ -1,8 +1,22 @@
-import { approveDataRequest, approveExtension, cancelDataRequest, clearDataItem, createDataRequest, finalSubmitDataRequest, getDataRequest, getReceivedDataRequestsPage, getSentDataRequestsPage, rejectExtension, requestExtension, returnDataRequest, submitDataItem, updateDataRequest } from '@/api/onboarding';
+import {
+  approveDataRequest,
+  approveExtension,
+  cancelDataRequest,
+  clearDataItem,
+  createDataRequest,
+  finalSubmitDataRequest,
+  getDataRequest,
+  getReceivedDataRequestsPage,
+  getSentDataRequestsPage,
+  rejectExtension,
+  requestExtension,
+  returnDataRequest,
+  submitDataItem,
+  updateDataRequest,
+} from '@/api/onboarding';
 import type { DataRequest } from '@/schema/onboarding';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { refreshRelations } from '@/query/invalidation';
-
 
 const FAST_POLL_WINDOW_MS = 60_000;
 const verificationPollInterval = (requests: DataRequest[] = []) => {
@@ -18,12 +32,11 @@ const verificationPollInterval = (requests: DataRequest[] = []) => {
   return pending ? 10_000 : false;
 };
 
-
 /** Reads a sent or received request page. Polls while a draft in the page is being verified. */
 export const useDataRequestsPageQuery = (side: 'sent' | 'received', query: string) =>
   useQuery({
     queryKey: ['dataRequests', side, 'page', query],
-    queryFn: () => (side === 'sent' ? getSentDataRequestsPage(query) : getReceivedDataRequestsPage(query)),
+    queryFn: () => (side === 'sent' ? getSentDataRequestsPage : getReceivedDataRequestsPage)(query),
     placeholderData: keepPreviousData,
     refetchInterval: (q) => verificationPollInterval(q.state.data?.items),
   });
@@ -36,7 +49,7 @@ export const useDataRequestQuery = (id: string | null) =>
     refetchInterval: (q) => verificationPollInterval(q.state.data ? [q.state.data] : undefined),
   });
 
-const useRequestMutation = <Input,>(mutationFn: (input: Input) => Promise<DataRequest>) => {
+const useRequestMutation = <Input>(mutationFn: (input: Input) => Promise<DataRequest>) => {
   const queryClient = useQueryClient();
   return useMutation({ mutationFn, onSuccess: () => refreshRelations(queryClient) });
 };

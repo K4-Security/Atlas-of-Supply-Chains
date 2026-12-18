@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useState } from 'react';
+import { useTranslations } from 'next-intl';
 
 import { ROUTES, withQuery } from '@/shared/config';
 import { SupplyNetworkGraph } from '@/component/network/SupplyNetworkGraph';
@@ -19,7 +19,8 @@ import { Spinner } from '@/shared/ui/Spinner';
 import { StateView } from '@/shared/ui/StateView';
 import { Tabs } from '@/shared/ui/Tabs';
 import { Select } from '@/shared/ui/Select';
-import { DatabaseIcon, LinkIcon, ShieldCheckIcon } from '@/shared/ui/icons';
+import type { IconName } from '@/shared/ui/Icon';
+import { KpiCard, KpiChange, type KpiTone } from '@/shared/ui/KpiCard';
 
 import { DASHBOARD_PERIODS, KPI_KEYS, type DashboardPeriod } from '@/constants/dashboard';
 import { compareChange } from '@/lib/dashboard';
@@ -33,26 +34,23 @@ type PartnerTab = (typeof PARTNER_TABS)[number];
 const PROGRESS_TABS = ['sent', 'received'] as const;
 type ProgressTab = (typeof PROGRESS_TABS)[number];
 
-const OPEN_CARDS_QUERY = new URLSearchParams({ tab: 'open', page: '0', pageSize: String(CARD_LIMIT) }).toString();
+const OPEN_CARDS_QUERY = new URLSearchParams({
+  tab: 'open',
+  sort: 'actionRequired',
+  page: '0',
+  pageSize: String(CARD_LIMIT),
+}).toString();
 
-const KPI_ICON = { connected: LinkIcon, verified: ShieldCheckIcon, onboardingDone: DatabaseIcon } as const;
-
-const DELTA_MARK = '\u0000';
-
-/** Places the change figure where the translated sentence puts it, e.g. "▲ 13% vs. previous month". */
-function ChangeLine({ template, delta }: { template: string; delta: ReactNode }) {
-  const [before, after = ''] = template.split(DELTA_MARK);
-  return (
-    <>
-      {before}
-      {delta}
-      {after}
-    </>
-  );
-}
+const KPI_META = {
+  connected: { icon: 'link', tone: 'connected' },
+  verified: { icon: 'shieldCheck', tone: 'identifier' },
+  onboardingDone: { icon: 'database', tone: 'onboarding' },
+} as const satisfies Record<(typeof KPI_KEYS)[number], { icon: IconName; tone: KpiTone }>;
 
 export function DashboardPage() {
-  const { t } = useTranslation(['dashboard', 'common']);
+  const t = useTranslations('dashboard');
+  const tCommon = useTranslations('common');
+  const tNetwork = useTranslations('network');
   const [period, setPeriod] = useState<DashboardPeriod>('6m');
   const [partnerTab, setPartnerTab] = useState<PartnerTab>('requestedByMe');
   const [progressTab, setProgressTab] = useState<ProgressTab>('sent');
@@ -60,7 +58,10 @@ export function DashboardPage() {
   const summary = useDashboardSummaryQuery(period);
   const formatDate = useFormatDate();
   const network = useSupplyNetworkQuery();
-  const partnerRequests = useDataRequestsPageQuery(partnerTab === 'requestedByMe' ? 'sent' : 'received', OPEN_CARDS_QUERY);
+  const partnerRequests = useDataRequestsPageQuery(
+    partnerTab === 'requestedByMe' ? 'sent' : 'received',
+    OPEN_CARDS_QUERY,
+  );
   const moreCount = (partnerRequests.data?.total ?? 0) - CARD_LIMIT;
 
   return (
@@ -70,7 +71,9 @@ export function DashboardPage() {
       actions={
         <div className={styles.period}>
           {summary.data && (
-            <span className="u-small u-muted">{t('updatedAt', { time: formatDate(summary.data.updatedAt, true) })}</span>
+            <span className="u-small u-muted">
+              {t('updatedAt', { time: formatDate(summary.data.updatedAt, true) })}
+            </span>
           )}
           <Select
             label={t('period.label')}
@@ -83,54 +86,49 @@ export function DashboardPage() {
       }
     >
       <Card
-        title={network.data ? t('heading', { ns: 'network', company: network.data.me.name }) : t('network.title')}
+        title={network.data ? tNetwork('heading', { company: network.data.me.name }) : t('network.title')}
         className={styles.network}
-        actions={<ButtonLink variant="link" arrow href={href(ROUTES.network)}>{t('network.open')}</ButtonLink>}
+        actions={
+          <ButtonLink variant="link" arrow href={href(ROUTES.network)}>
+            {t('network.open')}
+          </ButtonLink>
+        }
       >
-        <QueryState query={network} ns="dashboard" skeleton={<Skeleton variant="block" height={320} />}>{(data) => <SupplyNetworkGraph network={data} size="compact" />}</QueryState>
+        <QueryState query={network} ns="dashboard" skeleton={<Skeleton variant="block" height={320} />}>
+          {(data) => <SupplyNetworkGraph network={data} size="compact" />}
+        </QueryState>
       </Card>
 
       <ResponsiveGrid variant="kpi">
         {KPI_KEYS.map((key) => {
-          const Icon = KPI_ICON[key];
           const kpi = summary.data?.kpi[key];
           const change = kpi && compareChange(kpi.previous + kpi.change, kpi.previous);
           return (
-            <Card key={key} className={styles.kpi}>
-              <span className={styles.kpiIcon} data-kpi={key} aria-hidden="true">
-                <Icon width={22} height={22} />
-              </span>
-              <div className={styles.kpiText}>
-                <p className={styles.kpiLabel}>{t(`kpi.${key}`)}</p>
-                <div className={styles.kpiValue}>{kpi ? kpi.value : summary.isPending ? <Spinner label={t('state.loading', { ns: 'common' })} layout="inline" /> : '—'}</div>
-                <p className={styles.kpiChange}>
-                  {change ? (
-                    <ChangeLine
-                      template={t('kpi.changeLine', { delta: DELTA_MARK })}
-                      delta={
-                        change.direction === 'same' ? (
-                          <span>{t('kpi.same')}</span>
-                        ) : (
-                          <span className={styles.kpiDelta} data-direction={change.direction}>
-                            <span aria-hidden="true">{change.arrow}</span>
-                            <span className="visually-hidden">{t(`kpi.${change.direction}`)}</span> {change.percent}%
-                          </span>
-                        )
-                      }
-                    />
-                  ) : (
-                    summary.isError && t('kpi.failed')
-                  )}
-                </p>
-              </div>
-            </Card>
+            <KpiCard
+              key={key}
+              icon={KPI_META[key].icon}
+              tone={KPI_META[key].tone}
+              label={t(`kpi.${key}`)}
+              value={
+                kpi ? kpi.value : summary.isPending ? <Spinner label={tCommon('state.loading')} layout="inline" /> : '—'
+              }
+              footer={
+                change ? (
+                  <KpiChange template={t('kpi.changeLine', { delta: KpiChange.mark })} change={change} />
+                ) : (
+                  summary.isError && t('kpi.failed')
+                )
+              }
+            />
           );
         })}
       </ResponsiveGrid>
 
       <div className={styles.overview}>
         <Card title={t('status.title')} className={styles.status}>
-          <QueryState query={summary} ns="dashboard" skeleton={<Skeleton variant="block" height={200} />}>{(data) => <SupplyStatusChart counts={data.supplyStatus} />}</QueryState>
+          <QueryState query={summary} ns="dashboard" skeleton={<Skeleton variant="block" height={200} />}>
+            {(data) => <SupplyStatusChart counts={data.supplyStatus} />}
+          </QueryState>
         </Card>
         <Card
           title={t('progress.title')}
@@ -160,7 +158,11 @@ export function DashboardPage() {
                   <StateView
                     title={t(`progress.empty.${progressTab}`)}
                     description={t(`progress.hintEmpty.${progressTab}`)}
-                    actions={progressTab === 'sent' && <ButtonLink href={href(ROUTES.dataRequest)}>{t('progress.action.sent')}</ButtonLink>}
+                    actions={
+                      progressTab === 'sent' && (
+                        <ButtonLink href={href(ROUTES.dataRequest)}>{t('progress.action.sent')}</ButtonLink>
+                      )
+                    }
                   />
                 )
               }
@@ -176,7 +178,11 @@ export function DashboardPage() {
             <div className="u-stack-xs">
               <span className="u-inline">
                 <h2 className="u-title">{t('partnerData.title')}</h2>
-                <ButtonLink variant="link" arrow href={href(partnerTab === 'requestedByMe' ? ROUTES.dataRequest : ROUTES.dataReceived)}>
+                <ButtonLink
+                  variant="link"
+                  arrow
+                  href={href(partnerTab === 'requestedByMe' ? ROUTES.dataRequest : ROUTES.dataReceived)}
+                >
                   {t(moreCount > 0 ? 'partnerData.more' : 'partnerData.viewAll', { count: moreCount })}
                 </ButtonLink>
               </span>

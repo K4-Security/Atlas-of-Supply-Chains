@@ -1,8 +1,9 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
+import { holdComposingEnter } from '@/shared/lib/ime';
 import { Button } from '@/shared/ui/Button';
 import { Select } from '@/shared/ui/Select';
 import { TextField } from '@/shared/ui/TextField';
@@ -10,6 +11,7 @@ import { TextField } from '@/shared/ui/TextField';
 import type { CompanySearchParams } from '@/api/company';
 import { SEARCH_FIELDS, type SearchField } from '@/constants/company';
 import styles from './CompanySearchPage.module.css';
+import { guideTarget } from '@/lib/guide/target';
 
 type CompanySearchBarProps = {
   applied: CompanySearchParams;
@@ -18,7 +20,7 @@ type CompanySearchBarProps = {
 };
 
 export function CompanySearchBar({ applied, onChange, filter }: CompanySearchBarProps) {
-  const { t } = useTranslation(['company', 'common']);
+  const t = useTranslations('company');
   const [term, setTerm] = useState(applied.q);
   const [field, setField] = useState<SearchField>(applied.field);
   const unchanged = term.trim() === applied.q && field === applied.field;
@@ -28,6 +30,7 @@ export function CompanySearchBar({ applied, onChange, filter }: CompanySearchBar
       className={styles.bar}
       role="search"
       aria-label={t('search.searchTitle')}
+      {...guideTarget('company-search')}
       onSubmit={(e) => {
         e.preventDefault();
         onChange({ ...applied, q: term.trim(), field });
@@ -42,7 +45,14 @@ export function CompanySearchBar({ applied, onChange, filter }: CompanySearchBar
         />
       </div>
       <div className={styles.term}>
-        <TextField label={t('search.termLabel')} type="search" placeholder={t('search.placeholder')} value={term} onChange={(e) => setTerm(e.target.value)} />
+        <TextField
+          label={t('search.termLabel')}
+          type="search"
+          placeholder={t('search.placeholder')}
+          value={term}
+          onChange={(e) => setTerm(e.target.value)}
+          onKeyDown={holdComposingEnter}
+        />
       </div>
       <Button type="submit" className={styles.submit} disabled={unchanged}>
         {t('search.submit')}

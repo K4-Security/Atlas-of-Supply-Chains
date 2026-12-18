@@ -2,10 +2,10 @@
 
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
-import buttonStyles from '../Button/Button.module.css';
-import { CloseIcon } from '../icons';
+import { Button } from '../Button';
+import { Icon } from '../Icon';
 import { ScrollFade } from '../ScrollFade';
 import styles from './Popover.module.css';
 
@@ -20,7 +20,7 @@ type PopoverProps = {
 const GAP = 8;
 
 export function Popover({ trigger, triggerLabel, title, children, triggerVariant = 'link' }: PopoverProps) {
-  const { t } = useTranslation('common');
+  const t = useTranslations('common');
   const closeLabel = t('action.close');
   const [container, setContainer] = useState<HTMLElement | null>(null);
   const open = container !== null;
@@ -70,10 +70,12 @@ export function Popover({ trigger, triggerLabel, title, children, triggerVariant
 
   return (
     <>
-      <button
+      <Button
+        variant={triggerVariant === 'button' ? 'tertiary' : 'unstyled'}
+        size={triggerVariant === 'button' ? 'small' : 'medium'}
         ref={triggerRef}
         type="button"
-        className={triggerVariant === 'button' ? `${buttonStyles.button} ${buttonStyles.tertiary} ${buttonStyles.small}` : styles.trigger}
+        className={triggerVariant === 'link' ? styles.trigger : undefined}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
@@ -90,7 +92,7 @@ export function Popover({ trigger, triggerLabel, title, children, triggerVariant
         }}
       >
         {trigger}
-      </button>
+      </Button>
       {container &&
         createPortal(
           <div
@@ -112,9 +114,16 @@ export function Popover({ trigger, triggerLabel, title, children, triggerVariant
               <p id={titleId} className={styles.title}>
                 {title}
               </p>
-              <button type="button" className={styles.x} aria-label={closeLabel} title={closeLabel} onClick={() => close(true)}>
-                <CloseIcon aria-hidden="true" />
-              </button>
+              <Button
+                variant="unstyled"
+                type="button"
+                className={styles.x}
+                aria-label={closeLabel}
+                title={closeLabel}
+                onClick={() => close(true)}
+              >
+                <Icon name="close" />
+              </Button>
             </div>
             <ScrollFade>
               <div className={styles.body}>{children}</div>

@@ -1,6 +1,7 @@
 'use client';
 
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
+import { firstKey } from '@/i18n/runtimeKey';
 
 import { ApiError } from '@/shared/api/client';
 import { errorCause } from '@/shared/lib/errorCause';
@@ -13,8 +14,12 @@ type ErrorAlertProps = {
 };
 
 export function ErrorAlert({ error, ns }: ErrorAlertProps) {
-  const { t } = useTranslation('common');
+  const t = useTranslations();
   if (!error) return null;
   const code = error instanceof ApiError ? error.code : null;
-  return <Alert tone="danger">{t([`${ns}:error.${code}`, `common:error.${code}`, `common:submitError.${errorCause(error)}`])}</Alert>;
+  return (
+    <Alert tone="danger">
+      {t(firstKey(t, [`${ns}.error.${code}`, `common.error.${code}`, `common.submitError.${errorCause(error)}`]))}
+    </Alert>
+  );
 }

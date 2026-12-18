@@ -40,15 +40,49 @@ export type { BusinessCheckSource, BusinessNumberIssue, BusinessNumberRule } fro
 export { vatPrefix } from './eu';
 
 const RULES: Record<string, BusinessNumberRule> = {
-  KR: kr, JP: jp, US: us, GB: gb, CH: ch, TW: tw, CN: cn, VN: vn, MX: mx,
-  AT: at, BE: be, BG: bg, CY: cy, CZ: cz, DE: de, DK: dk, EE: ee, ES: es, FI: fi, FR: fr, GR: gr, HR: hr, HU: hu,
-  IE: ie, IT: it, LT: lt, LU: lu, LV: lv, MT: mt, NL: nl, PL: pl, PT: pt, RO: ro, SE: se, SI: si, SK: sk,
+  KR: kr,
+  JP: jp,
+  US: us,
+  GB: gb,
+  CH: ch,
+  TW: tw,
+  CN: cn,
+  VN: vn,
+  MX: mx,
+  AT: at,
+  BE: be,
+  BG: bg,
+  CY: cy,
+  CZ: cz,
+  DE: de,
+  DK: dk,
+  EE: ee,
+  ES: es,
+  FI: fi,
+  FR: fr,
+  GR: gr,
+  HR: hr,
+  HU: hu,
+  IE: ie,
+  IT: it,
+  LT: lt,
+  LU: lu,
+  LV: lv,
+  MT: mt,
+  NL: nl,
+  PL: pl,
+  PT: pt,
+  RO: ro,
+  SE: se,
+  SI: si,
+  SK: sk,
 };
 
 export const BUSINESS_NUMBER_COUNTRIES = Object.keys(RULES);
 
 /** Rule of a country; a missing country means Korea, an unsupported one null (free text) */
-export const businessNumberRule = (country: string | undefined): BusinessNumberRule | null => RULES[country || 'KR'] ?? null;
+export const businessNumberRule = (country: string | undefined): BusinessNumberRule | null =>
+  RULES[country || 'KR'] ?? null;
 
 /**
  * Normalizes a registration number according to the country rule.
@@ -63,7 +97,8 @@ export const businessNumberRule = (country: string | undefined): BusinessNumberR
  * const number = normalizeFor('CH', 'CHE-123.456.789');
  * ```
  */
-export const normalizeFor = (country: string | undefined, value: string) => businessNumberRule(country)?.normalize(value) ?? value.trim();
+export const normalizeFor = (country: string | undefined, value: string) =>
+  businessNumberRule(country)?.normalize(value) ?? value.trim();
 
 /** Returns the local validation issue, or null for valid input or a country without a validation rule. */
 export const businessNumberIssueFor = (country: string | undefined, value: string): BusinessNumberIssue | null => {

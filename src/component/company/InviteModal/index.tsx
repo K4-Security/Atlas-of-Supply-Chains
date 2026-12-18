@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { ROUTES } from '@/shared/config';
 import { useInviteLinkQuery } from '@/query/company';
@@ -15,7 +15,7 @@ import styles from './InviteModal.module.css';
 type InviteModalProps = { open: boolean; onClose: () => void };
 
 export function InviteModal({ open, onClose }: InviteModalProps) {
-  const { t } = useTranslation('company');
+  const t = useTranslations('company');
   const link = useInviteLinkQuery(open);
   const copy = useCopyText();
   const url = link.data ? `${window.location.origin}${ROUTES.invite(link.data.code)}` : '';

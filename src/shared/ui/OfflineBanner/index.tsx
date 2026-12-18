@@ -1,7 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import styles from './OfflineBanner.module.css';
 
@@ -15,8 +15,12 @@ const subscribe = (onChange: () => void) => {
 };
 
 export function OfflineBanner() {
-  const { t } = useTranslation('common');
-  const online = useSyncExternalStore(subscribe, () => navigator.onLine, () => true);
+  const t = useTranslations('common');
+  const online = useSyncExternalStore(
+    subscribe,
+    () => navigator.onLine,
+    () => true,
+  );
   return (
     <div role="status" className={online ? undefined : styles.banner}>
       {online ? null : t('offlineBanner')}

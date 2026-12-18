@@ -1,6 +1,7 @@
 'use client';
 
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
+import { runtimeKey } from '@/i18n/runtimeKey';
 
 import { useIdentifierResultQuery } from '@/query/identifier';
 import { useFormatDate } from '@/shared/hooks/useFormatDate';
@@ -15,16 +16,24 @@ import type { IdentifierItemResult, IdentifierRunStatus } from '@/constants/iden
 import { IDENTIFIER_RUN_TONE } from '@/lib/identifier/tones';
 import type { IdentifierRun } from '@/schema/identifier';
 
-const RUN_LABEL = { VERIFYING: 'VERIFYING', VERIFIED: 'PASSED', FAILED: 'FAILED' } as const satisfies Record<IdentifierRunStatus, IdentifierItemResult>;
+const RUN_LABEL = { VERIFYING: 'VERIFYING', VERIFIED: 'PASSED', FAILED: 'FAILED' } as const satisfies Record<
+  IdentifierRunStatus,
+  IdentifierItemResult
+>;
 // Ten runs per page, so a long history stays short inside its modal.
 const HISTORY_PAGE_SIZE = 10;
 
 export function IdentifierHistoryTable({ highlightKey }: { highlightKey?: string | null }) {
-  const { t } = useTranslation(['identifier', 'company', 'common']);
+  const t = useTranslations('identifier');
   const formatDate = useFormatDate();
   const identifiers = useIdentifierResultQuery();
 
-  if (!identifiers.data || isGone(identifiers.error)) return <QueryState query={identifiers} ns="identifier" skeleton={<Skeleton variant="table" rows={3} columns={4} />}>{() => null}</QueryState>;
+  if (!identifiers.data || isGone(identifiers.error))
+    return (
+      <QueryState query={identifiers} ns="identifier" skeleton={<Skeleton variant="table" rows={3} columns={4} />}>
+        {() => null}
+      </QueryState>
+    );
 
   return (
     <Table<IdentifierRun>
@@ -55,7 +64,8 @@ export function IdentifierHistoryTable({ highlightKey }: { highlightKey?: string
               <StatusChip tone={IDENTIFIER_RUN_TONE[r.status]}>{t(`status.item.${RUN_LABEL[r.status]}`)}</StatusChip>
               {r.failed.map((f) => (
                 <span key={f.item} className="u-small u-danger">
-                  {t(`item.${f.item}`)} · {t(`reason.${f.reason}`, { defaultValue: t('reason.UNKNOWN') })}
+                  {t(`item.${f.item}`)} ·{' '}
+                  {t.has(runtimeKey(`reason.${f.reason}`)) ? t(runtimeKey(`reason.${f.reason}`)) : t('reason.UNKNOWN')}
                 </span>
               ))}
             </span>

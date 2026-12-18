@@ -1,4 +1,4 @@
-import { fixedT } from '@/i18n/config';
+import { useTranslations } from 'next-intl';
 
 import { Card } from '@/shared/ui/Card';
 
@@ -7,15 +7,16 @@ import { PageView } from './Page/PageView';
 type FaqItem = { q: string; a: string };
 
 export function SupportPage() {
-  const t = fixedT('nav');
+  const t = useTranslations('nav');
+  const tCommon = useTranslations('common');
   return (
-    <PageView title={t('support')} description={t('support.description', { ns: 'common' })}>
-      <Card title={t('support.contactTitle', { ns: 'common' })}>
+    <PageView title={t('support')} description={tCommon('support.description')}>
+      <Card title={tCommon('support.contactTitle')}>
         <dl className="u-fields">
-          <dt>{t('support.email', { ns: 'common' })}</dt>
+          <dt>{tCommon('support.email')}</dt>
           <dd>support@example.com</dd>
-          <dt>{t('support.hours', { ns: 'common' })}</dt>
-          <dd>{t('support.hoursValue', { ns: 'common' })}</dd>
+          <dt>{tCommon('support.hours')}</dt>
+          <dd>{tCommon('support.hoursValue')}</dd>
         </dl>
       </Card>
     </PageView>
@@ -23,10 +24,11 @@ export function SupportPage() {
 }
 
 export function FaqPage() {
-  const t = fixedT('nav');
-  const items = t('faq.items', { ns: 'common', returnObjects: true }) as FaqItem[];
+  const t = useTranslations('nav');
+  const tCommon = useTranslations('common');
+  const items = tCommon.raw('faq.items') as FaqItem[];
   return (
-    <PageView title={t('faq')} description={t('faq.description', { ns: 'common' })}>
+    <PageView title={t('faq')} description={tCommon('faq.description')}>
       <Card>
         <div className="u-stack-sm">
           {items.map((item) => (

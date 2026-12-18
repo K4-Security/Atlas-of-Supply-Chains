@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 
-import { fixedT } from '@/i18n/config';
+import { getTranslations } from 'next-intl/server';
 import { IntegrationPendingPage } from '@/component/onboarding/IntegrationPendingPage';
 
-export const metadata: Metadata = { title: fixedT('onboarding')('integration.access.title') };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('onboarding');
+  return { title: t('integration.access.title') };
+}
 
 export default function Page() {
   return <IntegrationPendingPage view="access" />;

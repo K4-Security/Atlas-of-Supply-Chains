@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { useCancelRegistrationMutation } from '@/query/company';
 import { Button } from '@/shared/ui/Button';
@@ -10,7 +10,8 @@ import { ConfirmModal } from '@/shared/ui/Modal/ConfirmModal';
 import { useToastStore } from '@/shared/ui/Toast';
 
 export function CancelRegistration() {
-  const { t } = useTranslation(['company', 'common']);
+  const t = useTranslations('company');
+  const tCommon = useTranslations('common');
   const [open, setOpen] = useState(false);
   const cancel = useCancelRegistrationMutation();
   const showToast = useToastStore((s) => s.show);
@@ -31,13 +32,14 @@ export function CancelRegistration() {
         tone="danger"
         title={t('info.cancelConfirmTitle')}
         confirmLabel={t('info.cancel')}
-        cancelLabel={t('action.cancel', { ns: 'common' })}
+        cancelLabel={tCommon('action.cancel')}
         busy={cancel.isPending}
-        busyLabel={t('state.submitting', { ns: 'common' })}
+        busyLabel={tCommon('state.submitting')}
         confirmDisabled={blocksSubmit(cancel.error)}
       >
         <ul className="u-stack-xs">
           <li>{t('info.cancelEffect.data')}</li>
+          <li>{t('info.cancelEffect.kept')}</li>
           <li>{t('info.cancelEffect.partners')}</li>
           <li>{t('info.cancelEffect.logout')}</li>
         </ul>

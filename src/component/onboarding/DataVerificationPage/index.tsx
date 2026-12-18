@@ -1,13 +1,12 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { ROUTES } from '@/shared/config';
 import { linkTargetPath } from '@/shared/config/linkTarget';
 import { ButtonLink } from '@/shared/ui/Button/ButtonLink';
-import { useIdentityValid, useIdentifierVerified } from '@/component/identifier/IdentifierBanner';
+import { useIdentityValid, useIdentifierVerified } from '@/hooks/identifier';
 import { DATA_FILTER_KEYS, useDataRequestFilters, usePartnerReason, useRequestSelection } from '@/hooks/onboarding';
 import { useApproveDataRequestMutation, useDataRequestsPageQuery } from '@/query/onboarding';
 import { useCompanyDetailQuery } from '@/query/company';
@@ -36,13 +35,15 @@ import { CancelRequestModal, EditRequestModal, ReturnRequestModal } from './Requ
 import { DueCell } from '../Extension';
 import { DataStageChip, DetailToggle, ItemsSummary, RequestCompanyCell } from '../DataCells';
 import { RequestItems } from './RequestItems';
+import { useRouter } from '@/i18n/navigation';
 
 const TABS = ['open', 'closed'] as const;
 type Tab = (typeof TABS)[number];
 
 /** The Sent tab of Connect data. New requests start from the Connected tab of Connect with companies. */
 export function SentDataRequestsPanel() {
-  const { t } = useTranslation(['onboarding', 'common']);
+  const t = useTranslations('onboarding');
+  const tCommon = useTranslations('common');
   const formatDate = useFormatDate();
   const list = useListState({ filterKeys: DATA_FILTER_KEYS, defaultTab: 'open' });
   const query = useDataRequestsPageQuery('sent', list.query);
@@ -64,7 +65,8 @@ export function SentDataRequestsPanel() {
   const stage = selected ? requestStage(selected) : null;
 
   const showSent = (id: string) => router.replace(linkTargetPath({ type: 'SENT_DATA', id }), { scroll: false });
-  const newRequest = (options: { partnerId?: string | null; fromId?: string | null } = {}) => openRequest({ ...options, onSent: showSent });
+  const newRequest = (options: { partnerId?: string | null; fromId?: string | null } = {}) =>
+    openRequest({ ...options, onSent: showSent });
 
   const isNew = list.get('new') === '1';
   const partnerParam = list.get('partner');
@@ -72,7 +74,12 @@ export function SentDataRequestsPanel() {
   const clearNew = list.set;
   useEffect(() => {
     if (!isNew) return;
-    openRequest({ partnerId: partnerParam, fromId: fromParam, onSent: showSent, onClose: () => clearNew({ new: null, partner: null, from: null }) });
+    openRequest({
+      partnerId: partnerParam,
+      fromId: fromParam,
+      onSent: showSent,
+      onClose: () => clearNew({ new: null, partner: null, from: null }),
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isNew]);
 
@@ -91,21 +98,26 @@ export function SentDataRequestsPanel() {
   };
 
   return (
-      <>
-        <Card title={t('verification.partnersTitle')}>
-          <div className="u-stack">
-            <p className="u-small u-muted">{t('requestsPage.hint.sent')}</p>
-            <ListSearch label={t('verification.partnersTitle')} value={list.q} onSearch={list.setQ} filters={filters} />
-            {companyId && <CompanyFilterChip name={only.data?.name ?? t('filter.company')} onClear={() => list.set({ company: null })} />}
-            <Tabs
-              label={t('verification.partnersTitle')}
-              items={TABS.map((key) => ({ value: key, label: t(`common.tab.${key}`), count: data?.counts[key] }))}
-              value={tab}
-              onChange={list.setTab}
-            >
-              <FocusMissing id={list.focusAsked} rows={query.isPlaceholderData ? undefined : data?.items} />
-              <QueryState query={query} ns="onboarding" skeleton={<Skeleton variant="table" columns={6} />}>
-                {(data) => (
+    <>
+      <Card title={t('verification.partnersTitle')}>
+        <div className="u-stack">
+          <p className="u-small u-muted">{t('requestsPage.hint.sent')}</p>
+          <ListSearch label={t('verification.partnersTitle')} value={list.q} onSearch={list.setQ} filters={filters} />
+          {companyId && (
+            <CompanyFilterChip
+              name={only.data?.name ?? t('filter.company')}
+              onClear={() => list.set({ company: null })}
+            />
+          )}
+          <Tabs
+            label={t('verification.partnersTitle')}
+            items={TABS.map((key) => ({ value: key, label: t(`common.tab.${key}`), count: data?.counts[key] }))}
+            value={tab}
+            onChange={list.setTab}
+          >
+            <FocusMissing id={list.focusAsked} rows={query.isPlaceholderData ? undefined : data?.items} />
+            <QueryState query={query} ns="onboarding" skeleton={<Skeleton variant="table" columns={6} />}>
+              {(data) => (
                 <Table<DataRequest>
                   caption={t('verification.partnersTitle')}
                   rows={data.items}
@@ -121,120 +133,159 @@ export function SentDataRequestsPanel() {
                       <StateView
                         title={t('common.emptySent')}
                         description={t('common.emptySentHint')}
-                        actions={<ButtonLink variant="secondary" href={ROUTES.connectionRequests}>{t('requestsPage.toConnected')}</ButtonLink>}
+                        actions={<ButtonLink href={ROUTES.dataRequestNew}>{t('request.title')}</ButtonLink>}
                       />
                     )
                   }
                   columns={[
-                    { key: 'company', truncate: true, header: t('submission.requestCol.company'), cell: (r) => <RequestCompanyCell request={r} /> },
+                    {
+                      key: 'company',
+                      truncate: true,
+                      header: t('submission.requestCol.company'),
+                      cell: (r) => <RequestCompanyCell request={r} />,
+                    },
                     { key: 'items', header: t('common.itemsSummary'), cell: (r) => <ItemsSummary request={r} sent /> },
-                    { key: 'requestedAt', header: t('submission.requestCol.requestedAt'), cell: (r) => formatDate(r.createdAt) },
+                    {
+                      key: 'requestedAt',
+                      header: t('submission.requestCol.requestedAt'),
+                      cell: (r) => formatDate(r.createdAt),
+                    },
                     { key: 'due', header: t('submission.requestCol.due'), cell: (r) => <DueCell request={r} /> },
                     { key: 'stage', header: t('common.stage'), cell: (r) => <DataStageChip request={r} /> },
                     {
                       key: 'view',
                       header: t('common.detailCol'),
                       actions: true,
-                      cell: (r) => <DetailToggle company={r.company.name} open={r.id === selectedId} onClick={() => toggle(r.id)} />,
+                      cell: (r) => (
+                        <DetailToggle
+                          company={r.company.name}
+                          open={r.id === selectedId}
+                          onClick={() => toggle(r.id)}
+                        />
+                      ),
                     },
                   ]}
                 />
-                )}
-              </QueryState>
-            </Tabs>
-          </div>
-        </Card>
+              )}
+            </QueryState>
+          </Tabs>
+        </div>
+      </Card>
 
-        <div ref={itemsRef} className="u-scroll-margin">
-          <Card
-            title={selected ? t('verification.itemsTitleOf', { company: selected.company.name }) : t('verification.itemsTitle')}
-            actions={
-              selected &&
-              (selected.status === 'APPROVED' ? (
-                <StatusChip tone="success">{t('common.approved')}</StatusChip>
-              ) : selected.status === 'CANCELLED' ? (
+      <div ref={itemsRef} className="u-scroll-margin">
+        <Card
+          title={
+            selected ? t('verification.itemsTitleOf', { company: selected.company.name }) : t('verification.itemsTitle')
+          }
+          actions={
+            selected &&
+            (selected.status === 'APPROVED' ? (
+              <StatusChip tone="success">{t('common.approved')}</StatusChip>
+            ) : selected.status === 'CANCELLED' ? (
+              <Button
+                variant="secondary"
+                disabledReason={
+                  selected.company.withdrawn
+                    ? t('common.withdrawn')
+                    : !identifierVerified
+                      ? t('common.ownVerificationRequired')
+                      : !identityValid
+                        ? t('common.ourExpired')
+                        : selected.supplyStatus !== 'CONNECTED'
+                          ? t('again.notConnected')
+                          : partnerReason
+                }
+                onClick={() => newRequest({ fromId: selected.id })}
+              >
+                {t('again.action')}
+              </Button>
+            ) : (
+              <>
+                {stage === 'SUBMITTED' ? (
+                  <Button
+                    variant="tertiary"
+                    className="u-danger"
+                    disabledReason={identifierVerified ? null : t('common.ownVerificationRequired')}
+                    onClick={() => setAction('return')}
+                  >
+                    {t('returned.action')}
+                  </Button>
+                ) : (
+                  <Button variant="tertiary" className="u-danger" onClick={() => setAction('cancel')}>
+                    {t('cancelRequest.action')}
+                  </Button>
+                )}
                 <Button
                   variant="secondary"
                   disabledReason={
-                    selected.company.withdrawn
-                      ? t('common.withdrawn')
+                    stage === 'SUBMITTED'
+                      ? t('error.EDIT_SUBMITTED')
                       : !identifierVerified
                         ? t('common.ownVerificationRequired')
                         : !identityValid
                           ? t('common.ourExpired')
-                          : selected.supplyStatus !== 'CONNECTED'
-                            ? t('again.notConnected')
-                            : partnerReason
+                          : partnerReason
                   }
-                  onClick={() => newRequest({ fromId: selected.id })}
+                  onClick={() => setAction('edit')}
                 >
-                  {t('again.action')}
+                  {t('editRequest.action')}
                 </Button>
-              ) : (
-                <>
-                  {stage === 'SUBMITTED' ? (
-                    <Button variant="tertiary" className="u-danger" disabledReason={identifierVerified ? null : t('common.ownVerificationRequired')} onClick={() => setAction('return')}>
-                      {t('returned.action')}
-                    </Button>
-                  ) : (
-                    <Button variant="tertiary" className="u-danger" onClick={() => setAction('cancel')}>
-                      {t('cancelRequest.action')}
-                    </Button>
-                  )}
-                  <Button
-                    variant="secondary"
-                    disabledReason={stage === 'SUBMITTED' ? t('error.EDIT_SUBMITTED') : !identifierVerified ? t('common.ownVerificationRequired') : !identityValid ? t('common.ourExpired') : partnerReason}
-                    onClick={() => setAction('edit')}
-                  >
-                    {t('editRequest.action')}
-                  </Button>
-                  <Button disabledReason={stage !== 'SUBMITTED' ? t('common.approveHint') : !identifierVerified ? t('common.ownVerificationRequired') : null} onClick={() => setConfirming(true)}>
-                    {t('verification.approve')}
-                  </Button>
-                </>
-              ))
-            }
-          >
-            {!selectedId ? (
-              <p className="u-empty">{t('common.selectRequest')}</p>
-            ) : (
-              <QueryState
-                query={one}
-                ns="onboarding"
-                errorActions={
-                  <Button variant="secondary" onClick={clearSelected}>
-                    {t('action.viewList', { ns: 'common' })}
-                  </Button>
-                }
-              >
-                {(selected) => (
-                  <RequestItems request={selected} highlightKey={selected.id === focus.id ? focus.item : null} />
-                )}
-              </QueryState>
-            )}
-          </Card>
-        </div>
+                <Button
+                  disabledReason={
+                    stage !== 'SUBMITTED'
+                      ? t('common.approveHint')
+                      : !identifierVerified
+                        ? t('common.ownVerificationRequired')
+                        : null
+                  }
+                  onClick={() => setConfirming(true)}
+                >
+                  {t('verification.approve')}
+                </Button>
+              </>
+            ))
+          }
+        >
+          {!selectedId ? (
+            <p className="u-empty">{t('common.selectRequest')}</p>
+          ) : (
+            <QueryState
+              query={one}
+              ns="onboarding"
+              errorActions={
+                <Button variant="secondary" onClick={clearSelected}>
+                  {tCommon('action.viewList')}
+                </Button>
+              }
+            >
+              {(selected) => (
+                <RequestItems request={selected} highlightKey={selected.id === focus.id ? focus.item : null} />
+              )}
+            </QueryState>
+          )}
+        </Card>
+      </div>
 
-        {selected && (
-          <ConfirmModal
-            open={confirming}
-            onClose={closeConfirm}
-            onConfirm={doApprove}
-            tone="primary"
-            title={t('verification.confirmTitle', { company: selected.company.name })}
-            confirmLabel={t('verification.approve')}
-            cancelLabel={t('verification.cancel')}
-            busy={approve.isPending}
-            busyLabel={t('state.submitting', { ns: 'common' })}
-            confirmDisabled={blocksSubmit(approve.error)}
-          >
-            {t('verification.confirmBody')}
-            <ErrorAlert error={approve.error} ns="onboarding" />
-          </ConfirmModal>
-        )}
-        {selected && action === 'edit' && <EditRequestModal request={selected} onClose={() => setAction(null)} />}
-        {selected && action === 'cancel' && <CancelRequestModal request={selected} onClose={() => setAction(null)} />}
-        {selected && action === 'return' && <ReturnRequestModal request={selected} onClose={() => setAction(null)} />}
-      </>
+      {selected && (
+        <ConfirmModal
+          open={confirming}
+          onClose={closeConfirm}
+          onConfirm={doApprove}
+          tone="primary"
+          title={t('verification.confirmTitle', { company: selected.company.name })}
+          confirmLabel={t('verification.approve')}
+          cancelLabel={t('verification.cancel')}
+          busy={approve.isPending}
+          busyLabel={tCommon('state.submitting')}
+          confirmDisabled={blocksSubmit(approve.error)}
+        >
+          {t('verification.confirmBody')}
+          <ErrorAlert error={approve.error} ns="onboarding" />
+        </ConfirmModal>
+      )}
+      {selected && action === 'edit' && <EditRequestModal request={selected} onClose={() => setAction(null)} />}
+      {selected && action === 'cancel' && <CancelRequestModal request={selected} onClose={() => setAction(null)} />}
+      {selected && action === 'return' && <ReturnRequestModal request={selected} onClose={() => setAction(null)} />}
+    </>
   );
 }

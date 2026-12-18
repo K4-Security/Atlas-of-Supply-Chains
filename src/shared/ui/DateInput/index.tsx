@@ -1,13 +1,11 @@
 'use client';
 
 import type { InputHTMLAttributes, MouseEvent } from 'react';
-import { useTranslation } from 'react-i18next';
-
-import { LANG } from '@/i18n/config';
+import { useLocale, useTranslations } from 'next-intl';
 
 import fieldStyles from '../FormField/FormField.module.css';
 import { FormField } from '../FormField';
-import { CalendarIcon } from '../icons';
+import { Icon } from '../Icon';
 import styles from './DateInput.module.css';
 
 type DateInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'value' | 'className'> & {
@@ -16,13 +14,16 @@ type DateInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'valu
 };
 
 /** Formats a calendar date in UTC so the displayed day is stable across time zones. */
-export const formatDateValue = (value: string) => {
+export const formatDateValue = (value: string, locale: string) => {
   const date = new Date(`${value}T00:00:00Z`);
-  return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat(LANG, { dateStyle: 'medium', timeZone: 'UTC' }).format(date);
+  return Number.isNaN(date.getTime())
+    ? value
+    : new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' }).format(date);
 };
 
 export function DateInput({ value = '', className, disabled, onClick, ...inputProps }: DateInputProps) {
-  const { t } = useTranslation('common');
+  const t = useTranslations('common');
+  const locale = useLocale();
   const openPicker = (e: MouseEvent<HTMLInputElement>) => {
     onClick?.(e);
     try {
@@ -39,10 +40,18 @@ export function DateInput({ value = '', className, disabled, onClick, ...inputPr
       data-disabled={disabled || undefined}
     >
       <span className={value ? styles.value : styles.placeholder} aria-hidden="true">
-        {value ? formatDateValue(value) : t('date.placeholder')}
+        {value ? formatDateValue(value, locale) : t('date.placeholder')}
       </span>
-      <CalendarIcon className={styles.icon} width={18} height={18} aria-hidden="true" />
-      <input type="date" className={styles.native} value={value} disabled={disabled} lang={LANG} onClick={openPicker} {...inputProps} />
+      <Icon name="calendar" size="sm" className={styles.icon} />
+      <input
+        type="date"
+        className={styles.native}
+        value={value}
+        disabled={disabled}
+        lang={locale}
+        onClick={openPicker}
+        {...inputProps}
+      />
     </span>
   );
 }

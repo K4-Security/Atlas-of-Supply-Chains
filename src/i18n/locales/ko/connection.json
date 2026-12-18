@@ -1,0 +1,182 @@
+{
+  "status": {
+    "supply": {
+      "NOT_CONNECTED": "연결 안 됨",
+      "REQUESTED": "대기 중",
+      "CONNECTED": "연결됨",
+      "REJECTED": "거절됨"
+    }
+  },
+  "sent": {
+    "newRequest": "기업 찾기",
+    "count": {
+      "all": "전체",
+      "REQUESTED": "대기 중",
+      "CONNECTED": "연결됨",
+      "REJECTED": "거절됨"
+    },
+    "tableTitle": "보낸 연결 요청",
+    "col": {
+      "company": "기업",
+      "content": "요청 내용",
+      "requestedAt": "요청일",
+      "status": "상태",
+      "action": "관리"
+    },
+    "revise": "요청 수정 후 다시 보내기",
+    "reviseTitle": "연결 요청 수정",
+    "requestAgain": "요청 다시 보내기"
+  },
+  "received": {
+    "tableTitle": "받은 연결 요청",
+    "col": {
+      "company": "기업",
+      "content": "요청 내용",
+      "requestedAt": "요청일",
+      "status": "연결 상태",
+      "decision": "응답"
+    },
+    "acceptTitle": "{company}의 연결 요청을 수락할까요?",
+    "acceptBody": "요청을 수락하면 두 기업이 연결되고 상대 기업이 알림을 받습니다.",
+    "rejectTitle": "{company}의 연결 요청을 거절할까요?",
+    "rejectKind": "거절 사유 유형",
+    "rejectOther": "기타 사유",
+    "rejectReason": "사유",
+    "rejectMessage": "추가 메시지(선택)",
+    "tab": {
+      "pending": "대기 중",
+      "done": "처리 완료"
+    },
+    "emptyPending": "처리할 연결 요청이 없습니다.",
+    "accepted": "{company}의 요청을 수락했습니다.",
+    "rejected": "{company}의 요청을 거절했습니다."
+  },
+  "type": {
+    "SUPPLY_PARTNER": "공급망 협력",
+    "PURCHASING": "구매",
+    "TECHNICAL": "기술 협력",
+    "OTHER": "기타"
+  },
+  "detail": {
+    "title": "요청",
+    "type": "연결 유형",
+    "date": "요청일",
+    "message": "메시지",
+    "noMessage": "메시지 없음"
+  },
+  "result": {
+    "changesRequested": "수정 요청 · {date}",
+    "byUs": "우리 회사 · {date}",
+    "byThem": "상대 기업 · {date}",
+    "reasonTitle": "사유",
+    "kind": {
+      "NEEDS_INFO": "추가 정보 필요",
+      "REJECTED": "거절됨"
+    }
+  },
+  "action": {
+    "accept": "수락",
+    "reject": "거절"
+  },
+  "rejectReason": {
+    "INSUFFICIENT_INFO": "요청 내용이 부족합니다.",
+    "NOT_RELEVANT": "연결 목적이 맞지 않습니다.",
+    "DUPLICATE": "이미 처리한 요청입니다.",
+    "OTHER": "기타"
+  },
+  "request": {
+    "title": "{company}에 연결 요청",
+    "hint": "요청을 보내면 상대 기업이 수락한 뒤 연결됩니다.",
+    "sent": "{company}에 연결 요청을 보냈습니다."
+  },
+  "disconnect": {
+    "action": "연결 해제",
+    "title": "{company} 연결을 해제할까요?",
+    "body": "연결을 해제하면 진행 중인 데이터 요청은 취소되고, 승인된 데이터는 유지됩니다. 상대 기업에도 연결 해제를 알립니다.",
+    "done": "연결을 해제했습니다. 대상 기업: {company}",
+    "status": "연결 해제됨",
+    "byUs": "우리 회사가 연결 해제 · {date}",
+    "byThem": "상대 기업이 연결 해제 · {date}"
+  },
+  "verificationRequired": "먼저 우리 회사의 식별자 검증을 완료해야 합니다.",
+  "error": {
+    "REQUEST_EXISTS": "이 기업과 이미 연결되어 있거나 진행 중인 요청이 있습니다.",
+    "COMPANY_NOT_REQUESTABLE": "이 기업에는 연결을 요청할 수 없습니다.",
+    "IDENTIFIER_VERIFICATION_REQUIRED": "먼저 우리 회사의 식별자 검증을 완료해야 합니다.",
+    "REQUEST_ALREADY_DECIDED": "이미 응답한 요청입니다.",
+    "NOT_CONNECTED": "이 기업과 연결되어 있지 않습니다.",
+    "RESUBMISSION_NOT_ALLOWED": "이 요청은 다시 보낼 수 없습니다.",
+    "INVALID_INPUT": "입력한 내용을 확인하세요.",
+    "PARTNER_IDENTIFIER_VERIFICATION_REQUIRED": "먼저 상대 기업이 식별자 검증을 완료해야 합니다.",
+    "NOT_FOUND": "요청을 찾을 수 없습니다.",
+    "IDENTITY_EXPIRED": "우리 회사의 식별자 검증이 만료되었습니다. ‘식별자 검증’에서 다시 검증하세요.",
+    "PARTNER_IDENTITY_EXPIRED": "상대 기업의 검증이 만료되어 연결할 수 없습니다.",
+    "DISCLOSURE_REQUIRED": "먼저 공급망 공개 여부를 선택하세요."
+  },
+  "filter": {
+    "requestedAt": "요청일",
+    "company": "선택한 기업"
+  },
+  "requests": {
+    "title": "기업 연결",
+    "description": "연결된 기업을 확인하고 주고받은 연결 요청을 관리하세요.",
+    "view": {
+      "connected": "연결된 기업",
+      "received": "받은 요청",
+      "sent": "보낸 요청"
+    },
+    "hint": {
+      "connected": "데이터가 필요하면 해당 기업 옆의 ‘데이터 요청’을 누르세요.",
+      "received": "받은 연결 요청을 확인하고 수락하거나 거절하세요.",
+      "sent": "‘상세 보기’에서 보낸 요청과 상대 기업의 응답을 확인하세요. 필요한 경우 요청을 수정하거나 다시 보낼 수 있습니다."
+    }
+  },
+  "review": {
+    "open": "상세 보기",
+    "title": "연결 요청",
+    "titleReceived": "{company}의 연결 요청",
+    "titleSent": "{company}에 보낸 연결 요청",
+    "company": "기업",
+    "identifier": "검증 상태",
+    "status": "연결 상태",
+    "companySent": "요청한 기업",
+    "rejectedAt": "거절일",
+    "connectedAt": "연결일",
+    "disconnectedAt": "연결 해제일",
+    "rejectMessage": "거절 메시지"
+  },
+  "connected": {
+    "tableTitle": "연결된 기업",
+    "empty": "아직 연결된 기업이 없습니다.",
+    "emptyHint": "기업을 찾아 연결 요청을 보내세요.",
+    "emptySearch": "검색어나 필터에 맞는 연결된 기업이 없습니다."
+  },
+  "emptyState": {
+    "received": "받은 연결 요청이 없습니다.",
+    "receivedHint": "다른 기업이 보낸 요청이 여기에 표시됩니다.",
+    "doneHint": "수락하거나 거절한 요청이 여기에 표시됩니다.",
+    "done": "처리한 요청이 없습니다.",
+    "sent": "보낸 연결 요청이 없습니다.",
+    "sentHint": "기업을 찾아 요청을 보내세요.",
+    "sentTab": "이 상태의 요청이 없습니다."
+  },
+  "partnerRelation": {
+    "SUPPLIER": "공급사",
+    "CUSTOMER": "고객사"
+  },
+  "withdraw": {
+    "action": "요청 취소",
+    "title": "{company}에 보낸 연결 요청을 취소할까요?",
+    "body": "상대 기업에 요청 취소를 알립니다. 나중에 다시 연결을 요청할 수 있습니다.",
+    "done": "{company}에 보낸 연결 요청을 취소했습니다."
+  },
+  "disclosure": {
+    "label": "공급망 공개",
+    "placeholder": "선택",
+    "option": {
+      "ALLOW": "파트너 공개",
+      "DENY": "파트너 비공개"
+    },
+    "firstHint": "‘파트너 비공개’를 선택하면 연결된 기업에 다른 파트너의 이름과 식별자가 보이지 않습니다. 이 설정은 프로필에서 바꿀 수 있습니다."
+  }
+}

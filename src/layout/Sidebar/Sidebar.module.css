@@ -1,4 +1,3 @@
-
 .sidebar {
   position: fixed;
   inset: 0 auto 0 0;
@@ -50,9 +49,23 @@
 }
 
 .nav {
+  display: flex;
+  flex-direction: column;
   min-height: calc(100% - var(--topnav-h));
   border-right: 1px solid var(--color-border);
   padding: var(--space-4) var(--space-3);
+}
+
+/* Help sits at the bottom of the menu, apart from the pages above it. */
+.helpSlot {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.helpSlot .item {
+  width: 100%;
+  text-align: start;
 }
 
 .drawerClose {

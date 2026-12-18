@@ -1,28 +1,28 @@
 import Image from 'next/image';
 
-import { fixedT } from '@/i18n/config';
+import { useTranslations } from 'next-intl';
+import { runtimeKey } from '@/i18n/runtimeKey';
+
+import { PARTNER_LOGOS, type PartnerKey } from '@/shared/config';
 
 import styles from './PartnerFooter.module.css';
 
-type Logo = { key: string; src: string; width: number; height: number };
-
-const LEFT_LOGOS: Logo[] = [
-  { key: 'dif', src: '/logos/dif.png', width: 667, height: 226 },
-  { key: 'gleif', src: '/logos/gleif.png', width: 200, height: 201 },
-  { key: 'gs1', src: '/logos/gs1-korea.png', width: 95, height: 59 },
-];
-
-const RIGHT_LOGOS: Logo[] = [
-  { key: 'godiddy', src: '/logos/godiddy.svg', width: 200, height: 56 },
-  { key: 'k4', src: '/logos/k4security.png', width: 798, height: 202 },
-];
+const LEFT_LOGOS: readonly PartnerKey[] = ['dif', 'gleif', 'gs1'];
+const RIGHT_LOGOS: readonly PartnerKey[] = ['godiddy', 'k4'];
 
 export function PartnerFooter() {
-  const t = fixedT('common');
-  const renderLogos = (logos: Logo[]) =>
-    logos.map(({ key, src, width, height }) => (
+  const t = useTranslations('common');
+  const renderLogos = (logos: readonly PartnerKey[]) =>
+    logos.map((key) => (
       <li key={key} className={styles.item}>
-        <Image className={styles.logo} data-logo={key} src={src} alt={t(`partners.${key}`)} width={width} height={height} sizes="200px" loading="eager" />
+        <Image
+          className={styles.logo}
+          data-logo={key}
+          {...PARTNER_LOGOS[key]}
+          alt={t(runtimeKey(`partners.${key}`))}
+          sizes="200px"
+          loading="eager"
+        />
       </li>
     ));
   return (

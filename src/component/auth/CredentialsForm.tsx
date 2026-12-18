@@ -1,7 +1,7 @@
 'use client';
 
 import type { FormEvent } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { useForm } from '@/shared/hooks/useForm';
 import { blocksSubmit } from '@/shared/lib/errorCause';
@@ -20,8 +20,16 @@ type CredentialsFormProps = {
   onSubmit: (input: LoginInput) => void;
 };
 
-export function CredentialsForm({ initial = { email: '', password: '' }, submitLabel, isPending, error, onEdit, onSubmit }: CredentialsFormProps) {
-  const { t } = useTranslation(['auth', 'common']);
+export function CredentialsForm({
+  initial = { email: '', password: '' },
+  submitLabel,
+  isPending,
+  error,
+  onEdit,
+  onSubmit,
+}: CredentialsFormProps) {
+  const t = useTranslations('auth');
+  const tCommon = useTranslations('common');
   const form = useForm(loginInputSchema, initial, { onEdit: () => error && onEdit() });
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -41,10 +49,22 @@ export function CredentialsForm({ initial = { email: '', password: '' }, submitL
           required
           {...form.field('email')}
         />
-        <TextField label={t('field.password')} type="password" autoComplete="current-password" required {...form.field('password')} />
+        <TextField
+          label={t('field.password')}
+          type="password"
+          autoComplete="current-password"
+          required
+          {...form.field('password')}
+        />
         <ErrorAlert error={error} ns="auth" />
-        <Button type="submit" size="large" fullWidth disabled={isPending || blocksSubmit(error)} disabledReason={form.isValid ? null : t('common:action.finishRequired')}>
-          {isPending ? t('state.submitting', { ns: 'common' }) : submitLabel}
+        <Button
+          type="submit"
+          size="large"
+          fullWidth
+          disabled={isPending || blocksSubmit(error)}
+          disabledReason={form.isValid ? null : tCommon('action.finishRequired')}
+        >
+          {isPending ? tCommon('state.submitting') : submitLabel}
         </Button>
       </fieldset>
     </form>

@@ -9,7 +9,9 @@ export function PartnerSearchPage() {
   return (
     <CompanySearchPage
       renderRequestModal={(company, onClose) => <ConnectionRequestModal company={company} onClose={onClose} />}
-      renderDisconnect={(connectionId, companyName) => <DisconnectButton connectionId={connectionId} companyName={companyName} />}
+      renderDisconnect={(connectionId, companyName) => (
+        <DisconnectButton connectionId={connectionId} companyName={companyName} size="small" />
+      )}
     />
   );
 }

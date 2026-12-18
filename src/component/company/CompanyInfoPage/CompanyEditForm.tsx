@@ -1,5 +1,5 @@
 import { type FormEvent } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { useUpdateMyCompanyMutation } from '@/query/company';
 import { useForm } from '@/shared/hooks/useForm';
@@ -19,26 +19,32 @@ import { BusinessNumberCheck, useBusinessNumberCheck } from '../BusinessNumberCh
 import { ForeignNumberField } from '../ForeignNumberField';
 
 export function EditForm({ company, onClose }: { company: MyCompany; onClose: () => void }) {
-  const { t } = useTranslation(['company', 'common']);
+  const t = useTranslations('company');
+  const tCommon = useTranslations('common');
   const update = useUpdateMyCompanyMutation();
   const showToast = useToastStore((s) => s.show);
   const form = useForm(
     company.businessNumber ? companyInfoInputSchema : companyInfoNoNumberSchema,
     () => ({
       name: company.name,
-      businessNumber: company.country === 'KR' ? formatBusinessNumber(company.businessNumber ?? '') : (company.businessNumber ?? ''),
+      businessNumber:
+        company.country === 'KR' ? formatBusinessNumber(company.businessNumber ?? '') : (company.businessNumber ?? ''),
       country: company.country ?? '',
       representativeName: company.representativeName ?? '',
       openingDate: toDateInput(company.openingDate),
       address: company.address ?? '',
       addressDetail: company.addressDetail ?? '',
     }),
-    { onEdit: () => update.error && update.reset() },
+    { onEdit: () => update.error && update.reset(), touchOnBlur: ['businessNumber'] },
   );
   const korean = form.values.country === 'KR';
   const saved =
     company.businessCheck?.result === 'VERIFIED'
-      ? { businessNumber: company.businessNumber ?? '', representativeName: company.representativeName ?? '', openingDate: toDateInput(company.openingDate) }
+      ? {
+          businessNumber: company.businessNumber ?? '',
+          representativeName: company.representativeName ?? '',
+          openingDate: toDateInput(company.openingDate),
+        }
       : null;
   const business = useBusinessNumberCheck(form.values, saved);
   const businessOk = !korean || !BUSINESS_CHECK_REQUIRED || business.verified;
@@ -59,7 +65,12 @@ export function EditForm({ company, onClose }: { company: MyCompany; onClose: ()
     <form className="u-stack" onSubmit={submit} noValidate>
       <fieldset className="u-fieldset u-stack" disabled={update.isPending} aria-busy={update.isPending || undefined}>
         <div className="u-grid-2">
-          <TextField label={t('registration.field.name')} required maxLength={COMPANY_MAX.name} {...form.field('name')} />
+          <TextField
+            label={t('registration.field.name')}
+            required
+            maxLength={COMPANY_MAX.name}
+            {...form.field('name')}
+          />
           <Combobox
             label={t('registration.field.country')}
             options={countryOptions}
@@ -71,8 +82,19 @@ export function EditForm({ company, onClose }: { company: MyCompany; onClose: ()
           {korean ? (
             <>
               <p className="u-span-all u-small u-muted">{t('businessCheck.needFields')}</p>
-              <TextField label={t('registration.field.representativeName')} required={BUSINESS_CHECK_REQUIRED} autoComplete="name" maxLength={COMPANY_MAX.representativeName} {...form.field('representativeName')} />
-              <DateField label={t('registration.field.openingDate')} required={BUSINESS_CHECK_REQUIRED} hint={t('registration.field.openingDateHint')} {...form.field('openingDate')} />
+              <TextField
+                label={t('registration.field.representativeName')}
+                required={BUSINESS_CHECK_REQUIRED}
+                autoComplete="name"
+                maxLength={COMPANY_MAX.representativeName}
+                {...form.field('representativeName')}
+              />
+              <DateField
+                label={t('registration.field.openingDate')}
+                required={BUSINESS_CHECK_REQUIRED}
+                hint={t('registration.field.openingDateHint')}
+                {...form.field('openingDate')}
+              />
               <BusinessNumberCheck state={business}>
                 <TextField
                   label={t('registration.field.businessNumber')}
@@ -81,11 +103,16 @@ export function EditForm({ company, onClose }: { company: MyCompany; onClose: ()
                   placeholder={t('registration.field.businessNumberPlaceholder')}
                   {...form.field('businessNumber')}
                   onChange={(e) => form.set({ businessNumber: formatBusinessNumber(e.target.value) })}
+                  error={business.fieldError(form.error('businessNumber'))}
                 />
               </BusinessNumberCheck>
             </>
           ) : (
-            <ForeignNumberField country={form.values.country} field={form.field('businessNumber')} required={Boolean(company.businessNumber)} />
+            <ForeignNumberField
+              country={form.values.country}
+              field={form.field('businessNumber')}
+              required={Boolean(company.businessNumber)}
+            />
           )}
           <AddressFields
             country={form.values.country}
@@ -97,10 +124,16 @@ export function EditForm({ company, onClose }: { company: MyCompany; onClose: ()
         <ErrorAlert error={update.error} ns="company" />
         <div className="u-actions">
           <Button variant="tertiary" onClick={onClose} disabled={update.isPending}>
-            {t('action.cancel', { ns: 'common' })}
+            {tCommon('action.cancel')}
           </Button>
-          <Button type="submit" disabled={update.isPending || blocksSubmit(update.error)} disabledReason={!form.isValid ? t('common:action.checkFields') : !businessOk ? t('info.businessCheckRequired') : null}>
-            {update.isPending ? t('state.submitting', { ns: 'common' }) : t('info.save')}
+          <Button
+            type="submit"
+            disabled={update.isPending || blocksSubmit(update.error)}
+            disabledReason={
+              !form.isValid ? tCommon('action.checkFields') : !businessOk ? t('info.businessCheckRequired') : null
+            }
+          >
+            {update.isPending ? tCommon('state.submitting') : t('info.save')}
           </Button>
         </div>
       </fieldset>

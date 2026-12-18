@@ -1,9 +1,9 @@
 'use client';
 
 import { ScrollFade } from '@/shared/ui/ScrollFade';
-import Link from 'next/link';
 import { useEffect, useId, useRef } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
+import { runtimeKey, translateRuntime } from '@/i18n/runtimeKey';
 
 import { linkTargetPath } from '@/shared/config/linkTarget';
 import { useNotificationsQuery, useReadNotifications } from '@/query/notification';
@@ -14,18 +14,19 @@ import { Button } from '@/shared/ui/Button';
 import { QueryState } from '@/shared/ui/QueryState';
 import { StateView } from '@/shared/ui/StateView';
 import { useToastStore } from '@/shared/ui/Toast';
-import { AttentionIcon, CalendarIcon, CheckIcon, DatabaseIcon, InfoIcon, LinkIcon, ShieldCheckIcon } from '@/shared/ui/icons';
+import { Icon, type IconName } from '@/shared/ui/Icon';
 import { notificationCategory, notificationType } from '@/constants/notification';
 import { NOTIFICATION_PAGE_SIZE, type Notification } from '@/schema/notification';
 import styles from './NotificationList.module.css';
+import { Link } from '@/i18n/navigation';
 
 const TYPE_ICONS = {
-  connection: LinkIcon,
-  identity: ShieldCheckIcon,
-  data: DatabaseIcon,
-  extension: CalendarIcon,
-  notice: InfoIcon,
-};
+  connection: 'link',
+  identity: 'shieldCheck',
+  data: 'database',
+  extension: 'calendar',
+  notice: 'info',
+} as const satisfies Record<string, IconName>;
 
 type NotificationListProps = {
   onNavigate?: () => void;
@@ -33,7 +34,9 @@ type NotificationListProps = {
 
 /** Opening the notification popup leaves unread state intact until the user acts on a row or marks items read. */
 export function NotificationList({ onNavigate }: NotificationListProps) {
-  const { t } = useTranslation(['notification', 'onboarding', 'common']);
+  const t = useTranslations('notification');
+  const tOnboarding = useTranslations('onboarding');
+  const tCommon = useTranslations('common');
   const headingId = useId();
   const markAllId = useId();
   const lastReadControl = useRef<{ id: string | null; control: 'item' | 'check' | 'all' } | null>(null);
@@ -45,7 +48,7 @@ export function NotificationList({ onNavigate }: NotificationListProps) {
   const showToast = useToastStore((s) => s.show);
   const onFailed = (error: unknown, id: string | null) => {
     if (lastReadControl.current?.id === id) restoreFocus.current = true;
-    showToast(`${t('readError')} ${t(`common:submitError.${errorCause(error)}`)}`, 'danger', 5000);
+    showToast(`${t('readError')} ${tCommon(`submitError.${errorCause(error)}`)}`, 'danger', 5000);
   };
   const markRead = useReadNotifications(onFailed);
   const formatDate = useFormatDate();
@@ -69,11 +72,12 @@ export function NotificationList({ onNavigate }: NotificationListProps) {
       restoreFocus.current = false;
       return;
     }
-    const trigger = last.control === 'all'
-      ? document.getElementById(markAllId)
-      : list.querySelector<HTMLElement>(
-        '[data-notification-id="' + CSS.escape(last.id ?? '') + '"] [data-read-control="' + last.control + '"]',
-      );
+    const trigger =
+      last.control === 'all'
+        ? document.getElementById(markAllId)
+        : list.querySelector<HTMLElement>(
+            '[data-notification-id="' + CSS.escape(last.id ?? '') + '"] [data-read-control="' + last.control + '"]',
+          );
     if (!trigger || trigger.matches(':disabled')) return;
     restoreFocus.current = false;
     trigger.focus({ preventScroll: true });
@@ -92,8 +96,7 @@ export function NotificationList({ onNavigate }: NotificationListProps) {
     const top = list.scrollTop + row.getBoundingClientRect().top - list.getBoundingClientRect().top;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     list.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
-    if (document.activeElement === list)
-      row.querySelector<HTMLElement>('a, button')?.focus({ preventScroll: true });
+    if (document.activeElement === list) row.querySelector<HTMLElement>('a, button')?.focus({ preventScroll: true });
   }, [query.data]);
 
   const header = (
@@ -109,11 +112,17 @@ export function NotificationList({ onNavigate }: NotificationListProps) {
       </h2>
       {/* Move focus into the list before marking all read so focus survives the button's removal. */}
       {unread > 0 && (
-        <Button id={markAllId} size="small" variant="ghost" className={styles.markAll} onClick={() => {
-          lastReadControl.current = { id: null, control: 'all' };
-          focusList();
-          markRead(null);
-        }}>
+        <Button
+          id={markAllId}
+          size="small"
+          variant="ghost"
+          className={styles.markAll}
+          onClick={() => {
+            lastReadControl.current = { id: null, control: 'all' };
+            focusList();
+            markRead(null);
+          }}
+        >
           {t('markAllRead')}
         </Button>
       )}
@@ -137,19 +146,21 @@ export function NotificationList({ onNavigate }: NotificationListProps) {
   const body = (n: Notification) => {
     const category = notificationCategory(n.kind, n.result);
     const type = notificationType(category);
-    const Icon = TYPE_ICONS[type];
-    const item = n.itemCode ? t(`onboarding:sampleItem.${n.itemCode}`) : (n.itemName ?? '');
+    const item = n.itemCode ? tOnboarding(runtimeKey(`sampleItem.${n.itemCode}`)) : (n.itemName ?? '');
     const until = n.kind === 'EXTENSION_REQUESTED' ? n.result : null;
-    const message = t(`message.${n.kind}.${item ? `${n.result}_ITEM` : until ? 'DEFAULT' : (n.result ?? 'DEFAULT')}`, {
-      company: n.subjectName ?? '',
-      date: until ? formatDate(until) : '',
-      item,
-      defaultValue: t('message.fallback'),
-    });
+    const message = t.has(
+      runtimeKey(`message.${n.kind}.${item ? `${n.result}_ITEM` : until ? 'DEFAULT' : (n.result ?? 'DEFAULT')}`),
+    )
+      ? translateRuntime(
+          t,
+          `message.${n.kind}.${item ? `${n.result}_ITEM` : until ? 'DEFAULT' : (n.result ?? 'DEFAULT')}`,
+          { company: n.subjectName ?? '', date: until ? formatDate(until) : '', item },
+        )
+      : t('message.fallback');
     return (
       <>
         <span className={styles.icon} aria-hidden="true">
-          <Icon width={16} height={16} />
+          <Icon name={TYPE_ICONS[type]} size="sm" />
         </span>
         <span className={styles.content}>
           <span className={styles.head}>
@@ -159,7 +170,7 @@ export function NotificationList({ onNavigate }: NotificationListProps) {
               <span className="visually-hidden">{t(`type.${type}`)}: </span>
               {n.actionRequired && (
                 <span className={styles.todo} title={t('todo')}>
-                  <AttentionIcon aria-hidden="true" width={14} height={14} />
+                  <Icon name="attention" size="xs" />
                   <span className="visually-hidden">{t('todo')}, </span>
                 </span>
               )}
@@ -198,21 +209,32 @@ export function NotificationList({ onNavigate }: NotificationListProps) {
                   ) : n.read ? (
                     <div className={styles.item}>{body(n)}</div>
                   ) : (
-                    <button type="button" className={styles.item} data-read-control="item" onClick={() => read(n, 'item')}>
+                    <Button
+                      variant="unstyled"
+                      type="button"
+                      className={styles.item}
+                      data-read-control="item"
+                      onClick={() => read(n, 'item')}
+                    >
                       {body(n)}
-                    </button>
+                    </Button>
                   )}
                   {!n.read && (
-                    <button
+                    <Button
+                      variant="unstyled"
                       type="button"
                       className={styles.readButton}
-                      aria-label={t('markRead', { title: [t(`category.${notificationCategory(n.kind, n.result)}`), n.subjectName].filter(Boolean).join(' · ') })}
+                      aria-label={t('markRead', {
+                        title: [t(`category.${notificationCategory(n.kind, n.result)}`), n.subjectName]
+                          .filter(Boolean)
+                          .join(' · '),
+                      })}
                       title={t('markReadShort')}
                       data-read-control="check"
                       onClick={() => read(n, 'check')}
                     >
-                      <CheckIcon aria-hidden="true" width={16} height={16} />
-                    </button>
+                      <Icon name="check" size="sm" />
+                    </Button>
                   )}
                 </li>
               ))}
@@ -223,7 +245,9 @@ export function NotificationList({ onNavigate }: NotificationListProps) {
       {query.hasNextPage && (
         <div className={styles.footer}>
           {query.isFetchNextPageError && (
-            <p className="u-small u-danger" role="alert">{t('moreError')}</p>
+            <p className="u-small u-danger" role="alert">
+              {t('moreError')}
+            </p>
           )}
           <Button
             size="small"
@@ -238,9 +262,10 @@ export function NotificationList({ onNavigate }: NotificationListProps) {
             }}
           >
             {query.isFetchingNextPage
-              ? t('state.loading', { ns: 'common' })
-              : query.isFetchNextPageError ? t('action.retry', { ns: 'common' })
-              : t('more', { count: Math.min(NOTIFICATION_PAGE_SIZE, total - items.length) })}
+              ? tCommon('state.loading')
+              : query.isFetchNextPageError
+                ? tCommon('action.retry')
+                : t('more', { count: Math.min(NOTIFICATION_PAGE_SIZE, total - items.length) })}
           </Button>
         </div>
       )}

@@ -10,7 +10,12 @@ export function useDisclosure() {
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape' || e.defaultPrevented || !(wrapRef.current?.contains(e.target as Node) || e.target === document.body)) return;
+      if (
+        e.key !== 'Escape' ||
+        e.defaultPrevented ||
+        !(wrapRef.current?.contains(e.target as Node) || e.target === document.body)
+      )
+        return;
       e.preventDefault();
       setOpen(false);
       buttonRef.current?.focus();

@@ -1,21 +1,23 @@
 'use client';
 
 import { ScrollFade } from '@/shared/ui/ScrollFade';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
+import { runtimeKey } from '@/i18n/runtimeKey';
 
 import { NAV_ICON_MAP, NAV_ITEMS, navItemHref, type NavItem } from '@/layout/navigation';
 import { useBreakpoint } from '@/shared/hooks/useBreakpoint';
-import { CloseIcon } from '@/shared/ui/icons';
+// For Help below: import { openHelp } from '@/shared/lib/helpPanel'.
+import { Button } from '@/shared/ui/Button';
+import { Icon } from '@/shared/ui/Icon';
 import { useSidebarStore } from '@/store/sidebarStore';
 
 import { Logo, MenuButton, SIDEBAR_ID } from '../TopNav';
 import styles from './Sidebar.module.css';
+import { Link, usePathname } from '@/i18n/navigation';
 
 export function Sidebar() {
-  const { t } = useTranslation('nav');
+  const t = useTranslations('nav');
   const pathname = usePathname();
   const bp = useBreakpoint();
   const { collapsed, compactOpen, drawerOpen, closeTransient } = useSidebarStore();
@@ -45,8 +47,9 @@ export function Sidebar() {
         dismissOverlay();
       }
       if (e.key !== 'Tab' || !panelRef.current) return;
-      const focusable = Array.from(panelRef.current.querySelectorAll<HTMLElement>('a[href], button:not(:disabled)'))
-        .filter((element) => element.getClientRects().length > 0);
+      const focusable = Array.from(
+        panelRef.current.querySelectorAll<HTMLElement>('a[href], button:not(:disabled)'),
+      ).filter((element) => element.getClientRects().length > 0);
       const first = focusable[0];
       const last = focusable.at(-1);
       const active = document.activeElement;
@@ -66,7 +69,8 @@ export function Sidebar() {
   return (
     <>
       {overlayOpen && (
-        <button
+        <Button
+          variant="unstyled"
           type="button"
           className={styles.backdrop}
           aria-label={t('action.closeMenu')}
@@ -91,17 +95,22 @@ export function Sidebar() {
             aria-label={overlayOpen ? t('label') : undefined}
           >
             <div className={styles.brand}>
-              <button type="button" className={styles.drawerClose} aria-label={t('action.closeMenu')} onClick={dismissOverlay}>
-                <CloseIcon aria-hidden="true" />
-              </button>
+              <Button
+                variant="unstyled"
+                type="button"
+                className={styles.drawerClose}
+                aria-label={t('action.closeMenu')}
+                onClick={dismissOverlay}
+              >
+                <Icon name="close" />
+              </Button>
               <MenuButton className={styles.toggle} />
               <Logo className={styles.logo} />
             </div>
             <nav className={styles.nav} aria-label={t('label')}>
               <ul className={styles.list}>
                 {NAV_ITEMS.map((item) => {
-                  const Icon = NAV_ICON_MAP[item.key];
-                  const label = t(item.labelKey);
+                  const label = t(runtimeKey(item.labelKey));
                   return (
                     <li key={item.key}>
                       <Link
@@ -112,7 +121,7 @@ export function Sidebar() {
                         aria-label={label}
                         title={isRail ? label : undefined}
                       >
-                        <Icon aria-hidden="true" className={styles.icon} />
+                        <Icon name={NAV_ICON_MAP[item.key]} className={styles.icon} />
                         <span className={styles.label}>{label}</span>
                       </Link>
                       {item.children && (
@@ -124,7 +133,7 @@ export function Sidebar() {
                                 className={styles.child}
                                 aria-current={isActive(child.href) ? 'page' : undefined}
                               >
-                                {t(child.labelKey)}
+                                {t(runtimeKey(child.labelKey))}
                               </Link>
                             </li>
                           ))}
@@ -134,6 +143,25 @@ export function Sidebar() {
                   );
                 })}
               </ul>
+              {/* Help is off for now, with the drawer in app/(main)/layout.tsx; uncomment both to turn it on.
+              <div className={styles.helpSlot}>
+                <Button
+                  variant="unstyled"
+                  type="button"
+                  className={styles.item}
+                  aria-haspopup="dialog"
+                  aria-label={t('help')}
+                  title={isRail ? t('help') : undefined}
+                  onClick={() => {
+                    if (overlayOpen) closeTransient();
+                    openHelp();
+                  }}
+                >
+                  <Icon name="faq" className={styles.icon} />
+                  <span className={styles.label}>{t('help')}</span>
+                </Button>
+              </div>
+              */}
             </nav>
           </div>
         </ScrollFade>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import styles from './Skeleton.module.css';
 
@@ -11,7 +11,7 @@ type SkeletonProps =
 
 /** Reserves space for loading content and exposes a single loading status to assistive technology. */
 export function Skeleton(props: SkeletonProps) {
-  const { t } = useTranslation('common');
+  const t = useTranslations('common');
   return (
     <div role="status" aria-busy="true" className={styles.wrap}>
       <span className="visually-hidden">{t('state.loading')}</span>
@@ -32,7 +32,10 @@ function TableShape({ rows, columns }: { rows: number; columns: number }) {
   const cells = Array.from({ length: columns });
   return (
     <div className={styles.table}>
-      <div className={`${styles.row} ${styles.head}`} style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
+      <div
+        className={`${styles.row} ${styles.head}`}
+        style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
+      >
         {cells.map((_, i) => (
           <span key={i} className={styles.bar} />
         ))}

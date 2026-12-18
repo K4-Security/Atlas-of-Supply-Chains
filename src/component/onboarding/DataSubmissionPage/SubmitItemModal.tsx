@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { useClearDataItemMutation, useSubmitDataItemMutation } from '@/query/onboarding';
 import { Button } from '@/shared/ui/Button';
@@ -13,8 +13,17 @@ import { isHttpsLink, LINK_MAX } from '@/constants/onboarding';
 import type { DataItem } from '@/schema/onboarding';
 import { DataItemLabel, DataValueCell, GuideLink } from '../DataCells';
 
-export function SubmitItemModal({ requestId, item, onClose }: { requestId: string; item: DataItem | null; onClose: () => void }) {
-  const { t } = useTranslation(['onboarding', 'common']);
+export function SubmitItemModal({
+  requestId,
+  item,
+  onClose,
+}: {
+  requestId: string;
+  item: DataItem | null;
+  onClose: () => void;
+}) {
+  const t = useTranslations('onboarding');
+  const tCommon = useTranslations('common');
   const submit = useSubmitDataItemMutation();
   const clear = useClearDataItemMutation();
   const showToast = useToastStore((s) => s.show);
@@ -48,8 +57,12 @@ export function SubmitItemModal({ requestId, item, onClose }: { requestId: strin
       open={Boolean(item)}
       busy={busy}
       onClose={close}
-      title={item ? t('submission.formTitleItem', { item: item.sampleCode ? t(`sampleItem.${item.sampleCode}`) : item.name }) : ''}
-      closeLabel={t('action.close', { ns: 'common' })}
+      title={
+        item
+          ? t('submission.formTitleItem', { item: item.sampleCode ? t(`sampleItem.${item.sampleCode}`) : item.name })
+          : ''
+      }
+      closeLabel={tCommon('action.close')}
       footer={
         <>
           {item && !item.required && item.value && (
@@ -73,10 +86,16 @@ export function SubmitItemModal({ requestId, item, onClose }: { requestId: strin
             </Button>
           )}
           <Button variant="tertiary" onClick={close} disabled={busy}>
-            {t('action.cancel', { ns: 'common' })}
+            {tCommon('action.cancel')}
           </Button>
-          <Button disabled={busy || blocksSubmit(submit.error)} disabledReason={linkOk ? null : linkInvalid ? t('common:action.checkFields') : t('common:action.finishRequired')} onClick={send}>
-            {busy ? t('state.submitting', { ns: 'common' }) : t('submission.save')}
+          <Button
+            disabled={busy || blocksSubmit(submit.error)}
+            disabledReason={
+              linkOk ? null : linkInvalid ? tCommon('action.checkFields') : tCommon('action.finishRequired')
+            }
+            onClick={send}
+          >
+            {busy ? tCommon('state.submitting') : t('submission.save')}
           </Button>
         </>
       }
@@ -100,7 +119,7 @@ export function SubmitItemModal({ requestId, item, onClose }: { requestId: strin
             placeholder={t('submission.linkPlaceholder')}
             hint={t('submission.linkHint')}
             required
-            requiredLabel={t('validation.requiredMark', { ns: 'common' })}
+            requiredLabel={tCommon('validation.requiredMark')}
             value={currentValue}
             error={linkInvalid ? t('submission.linkError') : undefined}
             onChange={(e) => {

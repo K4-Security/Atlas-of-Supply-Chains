@@ -1,0 +1,336 @@
+{
+  "appName": "Atlas of Supply Chains",
+  "appShort": "ASC",
+  "date": {
+    "placeholder": "날짜 선택"
+  },
+  "language": {
+    "label": "언어",
+    "menuLabel": "언어 ({name})"
+  },
+  "state": {
+    "loading": "불러오는 중입니다.",
+    "empty": "표시할 내용이 없습니다.",
+    "submitting": "처리 중입니다.",
+    "slow": "평소보다 오래 걸리고 있습니다. 잠시 기다려 주세요."
+  },
+  "validation": {
+    "required": "필수 항목입니다.",
+    "email": "올바른 이메일 주소를 입력하세요.",
+    "requiredMark": "필수",
+    "agreeRequired": "필수 약관에 동의하세요.",
+    "passwordRule": "영문과 숫자를 포함해 8~64자로 입력하세요.",
+    "businessNumber": "올바른 사업자등록번호를 입력하세요.",
+    "businessNumberInvalid": "올바른 사업자등록번호가 아닙니다.",
+    "dueRange": "내일부터 1년 이내의 날짜를 선택하세요.",
+    "businessNumberFormat": "사업자등록번호 형식을 확인하세요.",
+    "vatNumberFormat": "국가 코드를 포함한 VAT 번호 형식을 확인하세요.",
+    "vatNumberInvalid": "올바른 VAT 번호가 아닙니다.",
+    "passwordMismatch": "비밀번호가 일치하지 않습니다."
+  },
+  "action": {
+    "close": "닫기",
+    "finishRequired": "필수 항목을 먼저 작성하세요.",
+    "checkFields": "표시된 항목을 확인한 뒤 계속하세요.",
+    "noChanges": "변경한 내용이 없습니다.",
+    "reasonUnavailable": "사유 없음",
+    "newTab": "새 탭에서 열림",
+    "cancel": "취소",
+    "filter": "필터",
+    "confirm": "확인",
+    "retry": "다시 시도",
+    "back": "뒤로 가기",
+    "goDashboard": "대시보드로 이동",
+    "clearConditions": "검색어와 필터 지우기",
+    "viewList": "목록 보기"
+  },
+  "breadcrumb": "현재 위치",
+  "help": {
+    "title": "도움말",
+    "guide": {
+      "body": "시작 가이드에서 진행 상황을 확인하세요.",
+      "action": "시작 가이드 보기"
+    },
+    "faq": [
+      {
+        "title": "식별자",
+        "items": [
+          {
+            "q": "식별자를 왜 검증해야 하나요?",
+            "a": "기업의 신원을 확인할 수 있도록 식별자 검증을 마친 기업만 연결과 데이터 요청 기능을 이용할 수 있습니다. ‘프로필 › 내 회사’에서 LEI, DID 또는 GLN을 추가한 뒤 ‘검증’을 누르세요."
+          },
+          {
+            "q": "LEI, DID, GLN, vLEI는 무엇인가요?",
+            "a": "LEI는 GLEIF를 통해 발급받는 20자리 법인 식별 코드입니다. DID는 did:web:example.com 같은 분산 식별자입니다. GLN은 기업이나 사업장 등 위치를 식별하는 GS1의 13자리 번호입니다. vLEI는 LEI를 증명하는 디지털 증명서입니다. 발급 기관은 ‘식별자 발급’에서 확인하세요."
+          },
+          {
+            "q": "검증에 실패했어요. 어떻게 해야 하나요?",
+            "a": "실패한 식별자 옆에 표시된 사유와 수정 방법을 확인하세요. 식별자를 수정한 뒤 ‘검증’을 누르면 다시 검증할 수 있습니다. 이전 기록은 ‘이력 보기’에서 확인하세요."
+          }
+        ]
+      },
+      {
+        "title": "연결",
+        "items": [
+          {
+            "q": "기업과 어떻게 연결하나요?",
+            "a": "‘기업 찾기’에서 연결할 기업을 검색하세요. ‘상세 보기’를 눌러 연결을 요청하면 상대 기업이 수락한 뒤 연결됩니다."
+          },
+          {
+            "q": "파트너를 비공개로 하면 어떻게 되나요?",
+            "a": "연결된 기업에 다른 파트너의 이름이 보이지 않습니다. ‘프로필 › 내 회사’에서 이 설정을 바꿀 수 있습니다."
+          }
+        ]
+      },
+      {
+        "title": "데이터 요청",
+        "items": [
+          {
+            "q": "데이터는 어떻게 요청하나요?",
+            "a": "‘데이터 연결’에서 ‘새 데이터 요청’을 누르세요. 연결된 기업을 선택하고 필요한 항목과 기한을 지정하면, 상대 기업이 항목별로 링크를 제출합니다."
+          },
+          {
+            "q": "파트너가 데이터를 요청했어요. 어떻게 답하나요?",
+            "a": "‘데이터 연결 › 받은 요청’에서 요청을 열고 항목마다 링크를 추가한 뒤 제출하세요. 링크 확인에 실패하면 해당 항목에서 수정 방법을 확인할 수 있습니다."
+          },
+          {
+            "q": "기한을 바꿀 수 있나요?",
+            "a": "요청을 받은 기업은 요청 상세 화면에서 기한 연장을 요청할 수 있습니다. 기한 연장은 데이터를 요청한 기업이 승인하거나 거절합니다."
+          }
+        ]
+      },
+      {
+        "title": "계정",
+        "items": [
+          {
+            "q": "계정을 삭제하면 어떻게 되나요?",
+            "a": "계정을 삭제하면 로그인 정보, 연결, 진행 중인 요청이 사라집니다. 종료된 데이터 요청 등 파트너에게 필요한 기록은 보관합니다. ‘계정 삭제’는 ‘프로필 › 내 회사’ 맨 아래에 있습니다."
+          }
+        ]
+      }
+    ],
+    "contact": {
+      "title": "지원 문의",
+      "body": "문의할 때 문제가 생긴 페이지와 기업명을 함께 알려 주세요. 더 빠르게 확인할 수 있습니다.",
+      "copy": "페이지와 기업명 복사",
+      "copied": "페이지와 기업명을 복사했습니다.",
+      "copyFailed": "복사하지 못했습니다. 내용을 선택해 직접 복사해 주세요."
+    }
+  },
+  "support": {
+    "description": "궁금한 점이 있으면 언제든 문의하세요.",
+    "contactTitle": "연락처",
+    "email": "이메일",
+    "hours": "운영 시간",
+    "hoursValue": "평일 09:00–18:00"
+  },
+  "faq": {
+    "description": "자주 묻는 질문과 답변을 모았습니다.",
+    "items": [
+      {
+        "q": "초대 없이 가입할 수 있나요?",
+        "a": "네, 초대 없이도 가입할 수 있습니다. 초대 링크로 가입하면 검증을 마친 뒤 초대한 기업과 연결됩니다."
+      },
+      {
+        "q": "식별자 검증에 실패하면 어떻게 하나요?",
+        "a": "‘프로필 › 내 회사’에서 식별자를 수정하거나 다시 검증하세요."
+      },
+      {
+        "q": "어떤 기업과 연결할 수 있나요?",
+        "a": "식별자 검증을 마친 기업과 연결할 수 있습니다. ‘기업 찾기’에서 검색하세요."
+      }
+    ]
+  },
+  "filter": {
+    "labelWithCount": "필터 ({count}개 적용)",
+    "all": "전체",
+    "reset": "필터 초기화",
+    "period": {
+      "1m": "최근 1개월",
+      "3m": "최근 3개월",
+      "6m": "최근 6개월",
+      "custom": "직접 설정",
+      "from": "{label} 시작",
+      "to": "{label} 종료",
+      "reversed": "종료일을 시작일과 같거나 이후로 지정하세요."
+    },
+    "searchPlaceholder": "{label} 검색",
+    "remove": "{label} 제거",
+    "company": "필터 지우기: {company}"
+  },
+  "toast": {
+    "copied": "복사했습니다.",
+    "copyFailed": "복사하지 못했습니다. 내용을 선택해 직접 복사해 주세요."
+  },
+  "table": {
+    "searchLabel": "{caption} 검색",
+    "searchPlaceholder": "이 표에서 검색",
+    "searchSubmit": "검색",
+    "pager": "{caption} 페이지",
+    "prev": "이전 페이지",
+    "next": "다음 페이지",
+    "noMatch": "일치하는 항목이 없습니다.",
+    "countRich": "전체 <b>{count}</b>개",
+    "noMatchHint": "검색어나 필터를 바꿔 보세요.",
+    "pageEmpty": "이 페이지에 표시할 항목이 없습니다.",
+    "firstPage": "첫 페이지로 이동",
+    "number": "번호"
+  },
+  "picker": {
+    "placeholder": "이름 또는 DID로 검색",
+    "noResult": "일치하는 기업이 없습니다.",
+    "searching": "기업 검색 중…"
+  },
+  "partners": {
+    "label": "참여 기관",
+    "owner": "서비스 운영",
+    "dif": "DIF (Decentralized Identity Foundation)",
+    "difKorea": "DIF Korea SIG",
+    "gleif": "GLEIF (Global Legal Entity Identifier Foundation)",
+    "gs1": "GS1 Korea",
+    "godiddy": "godiddy",
+    "k4": "K4SECURITY"
+  },
+  "copyright": "Copyright © 2026 K4SECURITY Co., Ltd. All Rights Reserved",
+  "errorState": {
+    "offline": {
+      "title": "오프라인 상태입니다.",
+      "description": "인터넷에 다시 연결되면 페이지를 자동으로 새로고침합니다."
+    },
+    "network": {
+      "title": "서버에 연결하지 못했습니다.",
+      "description": "인터넷 연결을 확인하고 다시 시도하세요."
+    },
+    "timeout": {
+      "title": "서버 응답 시간이 초과되었습니다.",
+      "description": "잠시 후 다시 시도하세요."
+    },
+    "server": {
+      "title": "서버에 문제가 발생했습니다.",
+      "description": "잠시 후 다시 시도하세요. 같은 문제가 계속되면 관리자에게 문의하세요."
+    },
+    "response": {
+      "title": "내용을 표시하지 못했습니다.",
+      "description": "다시 시도하세요. 같은 문제가 계속되면 관리자에게 문의하세요."
+    },
+    "expired": {
+      "title": "로그인이 필요합니다.",
+      "description": "다시 보려면 로그인하세요."
+    },
+    "forbidden": {
+      "title": "접근 권한이 없습니다.",
+      "description": "로그인한 계정을 확인하세요."
+    },
+    "notFound": {
+      "title": "찾을 수 없습니다.",
+      "description": "삭제되었거나 더 이상 사용할 수 없는 항목입니다. 목록에서 다시 선택하세요."
+    },
+    "unknown": {
+      "title": "불러오지 못했습니다.",
+      "description": "다시 시도하세요. 같은 문제가 계속되면 관리자에게 문의하세요."
+    }
+  },
+  "submitError": {
+    "offline": "인터넷 연결이 끊겨 보내지 못했습니다. 다시 연결한 뒤 시도하세요.",
+    "network": "서버에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요.",
+    "timeout": "서버 응답이 늦어 처리 결과를 확인하지 못했습니다. 처리 여부를 확인한 뒤 다시 시도하세요.",
+    "server": "서버에 문제가 발생했습니다. 잠시 후 다시 시도하세요.",
+    "response": "처리 결과를 확인하지 못했습니다. 페이지를 새로고침한 뒤 확인하세요.",
+    "expired": "로그인이 필요합니다.",
+    "forbidden": "이 작업을 할 권한이 없습니다. 로그인한 계정을 확인하세요.",
+    "notFound": "찾을 수 없습니다. 삭제되었을 수 있으니 목록을 확인하세요.",
+    "unknown": "처리하지 못했습니다. 입력한 내용을 확인하고 다시 시도하세요."
+  },
+  "error": {
+    "RATE_LIMITED": "짧은 시간에 너무 많이 시도했습니다. 1분 후 다시 시도하세요."
+  },
+  "stale": "최신 내용을 불러오지 못해 {time} 기준으로 표시합니다.",
+  "offlineBanner": "인터넷 연결이 끊겼습니다. 다시 연결한 뒤 저장하거나 보내세요.",
+  "notFound": {
+    "title": "페이지를 찾을 수 없습니다",
+    "description": "주소가 잘못되었거나 삭제된 페이지입니다. 주소를 확인하세요."
+  },
+  "crash": {
+    "title": "이 화면을 표시하지 못했습니다.",
+    "description": "다시 시도하세요. 같은 문제가 계속되면 페이지를 새로고침하세요."
+  },
+  "focusMissing": "목록에서 항목을 찾을 수 없습니다. 삭제되었거나 더 이상 사용할 수 없는 항목일 수 있습니다.",
+  "demoMessage": {
+    "connect": "귀사에 데이터 참조를 요청할 수 있도록 연결하고 싶습니다.",
+    "connectEtching": "귀사에서 식각용 화학 소재를 공급받고 있어 연결을 요청합니다.\n탄소 발자국과 원산지 데이터가 필요합니다.",
+    "connectSensor": "보안 센서 모듈의 추가 공급사를 찾고 있습니다.",
+    "connectConnector": "카메라 모듈용 기판 간 커넥터의 추가 공급사가 필요합니다.",
+    "connectDrone": "귀사의 카메라 모듈을 당사 점검용 드론에 장착할 계획입니다.\n탄소 발자국과 원산지 데이터가 필요합니다.",
+    "rejectSourcing": "현재 이 소재를 구매하고 있지 않습니다.",
+    "rejectCoverGlass": "이 제품군에는 커버 글라스를 공급하지 않습니다.",
+    "needsScope": "협력 범위와 필요한 데이터 항목을 알려 주세요.",
+    "needsAdhesive": "필요한 접착제 등급과 데이터 항목을 알려 주세요.",
+    "dataFootprint": "제품 탄소 발자국을 계산하기 위해 다음 데이터가 필요합니다.",
+    "extendSupplier": "당사 공급사의 소재 구성 데이터를 기다리고 있습니다.",
+    "extendCell": "셀 공급사가 아직 소재 구성표를 준비하고 있습니다."
+  },
+  "gettingStarted": {
+    "title": "시작하기",
+    "verify": {
+      "short": "식별자 검증",
+      "body": "식별자를 추가한 뒤 검증하세요. 검증을 마치면 기업 연결과 데이터 요청을 할 수 있습니다."
+    },
+    "connect": {
+      "short": "기업 연결",
+      "body": "데모 파트너 ‘{partner}’에 연결을 요청하세요. 요청을 보내면 바로 수락합니다.",
+      "waiting": "{company}의 응답을 기다리는 동안 데모 파트너 ‘{partner}’에 연결을 요청해 보세요.",
+      "received": "{count, plural, other {기업 #곳이 연결을 요청했습니다. 요청을 수락하세요.}}",
+      "waitingOnly": "{company}에서 연결 요청을 수락하면 다음 단계로 넘어갑니다.",
+      "bodyAny": "거래하는 기업을 찾아 연결을 요청하세요."
+    },
+    "request": {
+      "short": "데이터 요청",
+      "body": "연결된 기업에 데이터를 요청하세요.",
+      "waiting": "{count, plural, other {파트너 #곳이 데이터를 기다리고 있습니다.}}",
+      "openReceived": "받은 요청 보기"
+    },
+    "stepShort": "{total}단계 중 {current}단계",
+    "stepDoneLabel": "완료",
+    "done": {
+      "title": "모든 단계를 마쳤습니다",
+      "body": "{company}에서 문서 링크를 제출하면 알려 드립니다.",
+      "bodyAny": "상대 기업이 문서 링크를 제출하면 알려 드립니다.",
+      "finish": "완료"
+    },
+    "stepLocked": "이전 단계를 마치면 열림",
+    "spot": {
+      "search": {
+        "title": "기업 검색",
+        "body": "검색창에 ‘{partner}’를 입력하고 ‘검색’을 누르세요."
+      },
+      "searchAny": {
+        "title": "기업 검색",
+        "body": "기업명이나 식별자를 입력하고 ‘검색’을 누르세요."
+      },
+      "partnerDetail": {
+        "title": "{partner} 상세 보기",
+        "body": "‘상세 보기’를 연 뒤 ‘연결 요청’을 누르세요."
+      },
+      "resultsAny": {
+        "title": "기업 선택",
+        "body": "연결할 기업의 ‘상세 보기’를 연 뒤 ‘연결 요청’을 누르세요."
+      },
+      "reviewConnection": {
+        "title": "요청 검토",
+        "body": "‘상세 보기’를 눌러 연결을 요청한 기업을 확인하세요."
+      },
+      "requestData": {
+        "title": "데이터 요청",
+        "body": "연결된 기업 옆의 ‘데이터 요청’을 누르세요."
+      }
+    },
+    "failed": "진행 상황을 불러오지 못했습니다. 다시 시도하세요.",
+    "goToStep": "{menu}로 이동",
+    "showHint": "안내 다시 보기"
+  },
+  "kpi": {
+    "up": "증가",
+    "down": "감소",
+    "same": "변동 없음"
+  }
+}

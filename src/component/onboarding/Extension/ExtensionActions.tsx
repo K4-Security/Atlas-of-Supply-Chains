@@ -1,8 +1,12 @@
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
-import { useIdentifierVerified } from '@/component/identifier/IdentifierBanner';
-import { useApproveExtensionMutation, useRejectExtensionMutation, useRequestExtensionMutation } from '@/query/onboarding';
+import { useIdentifierVerified } from '@/hooks/identifier';
+import {
+  useApproveExtensionMutation,
+  useRejectExtensionMutation,
+  useRequestExtensionMutation,
+} from '@/query/onboarding';
 import { useFormatDate } from '@/shared/hooks/useFormatDate';
 import { blocksSubmit } from '@/shared/lib/errorCause';
 import { Button } from '@/shared/ui/Button';
@@ -19,7 +23,8 @@ import type { DataRequest } from '@/schema/onboarding';
 const REASON_MAX = 200;
 
 export function SupplierExtension({ request }: { request: DataRequest }) {
-  const { t } = useTranslation(['onboarding', 'common']);
+  const t = useTranslations('onboarding');
+  const tCommon = useTranslations('common');
   const mutation = useRequestExtensionMutation();
   const identifierVerified = useIdentifierVerified();
   const showToast = useToastStore((s) => s.show);
@@ -31,13 +36,17 @@ export function SupplierExtension({ request }: { request: DataRequest }) {
   const untilError = issue
     ? t(`extension.dateIssue.${issue}`, { due: formatDate(request.dueDate), max: formatDate(maxExtensionDate()) })
     : untilTouched && !until
-      ? t('validation.required', { ns: 'common' })
+      ? tCommon('validation.required')
       : undefined;
   const [reason, setReason] = useState('');
   const [touched, setTouched] = useState(false);
   const used = request.extension && request.extension.status !== 'CLOSED';
-  const blocked = request.canRequestExtension ? (identifierVerified ? null : t('common.ownVerificationRequired')) : t(used ? 'extension.blocked.used' : 'extension.blocked.pastDue');
-  const reasonError = touched && !reason.trim() ? t('validation.required', { ns: 'common' }) : undefined;
+  const blocked = request.canRequestExtension
+    ? identifierVerified
+      ? null
+      : t('common.ownVerificationRequired')
+    : t(used ? 'extension.blocked.used' : 'extension.blocked.pastDue');
+  const reasonError = touched && !reason.trim() ? tCommon('validation.required') : undefined;
   const close = () => {
     setOpen(false);
     setReason('');
@@ -56,15 +65,21 @@ export function SupplierExtension({ request }: { request: DataRequest }) {
         busy={mutation.isPending}
         onClose={close}
         title={t('extension.requestTitle')}
-        closeLabel={t('action.close', { ns: 'common' })}
+        closeLabel={tCommon('action.close')}
         footer={
           <>
             <Button variant="tertiary" onClick={close} disabled={mutation.isPending}>
-              {t('action.cancel', { ns: 'common' })}
+              {tCommon('action.cancel')}
             </Button>
             <Button
               disabled={mutation.isPending || blocksSubmit(mutation.error)}
-              disabledReason={!until || !reason.trim() ? t('common:action.finishRequired') : issue ? t('common:action.checkFields') : null}
+              disabledReason={
+                !until || !reason.trim()
+                  ? tCommon('action.finishRequired')
+                  : issue
+                    ? tCommon('action.checkFields')
+                    : null
+              }
               onClick={() =>
                 mutation.mutate(
                   { requestId: request.id, until, reason: reason.trim() },
@@ -77,7 +92,7 @@ export function SupplierExtension({ request }: { request: DataRequest }) {
                 )
               }
             >
-              {mutation.isPending ? t('state.submitting', { ns: 'common' }) : t('extension.send')}
+              {mutation.isPending ? tCommon('state.submitting') : t('extension.send')}
             </Button>
           </>
         }
@@ -87,7 +102,7 @@ export function SupplierExtension({ request }: { request: DataRequest }) {
           <DateField
             label={t('extension.until')}
             required
-            requiredLabel={t('validation.requiredMark', { ns: 'common' })}
+            requiredLabel={tCommon('validation.requiredMark')}
             min={nextDay(request.dueDate)}
             max={maxExtensionDate()}
             hint={t('extension.untilHint', { due: formatDate(request.dueDate), max: formatDate(maxExtensionDate()) })}
@@ -102,7 +117,7 @@ export function SupplierExtension({ request }: { request: DataRequest }) {
           <TextField
             label={t('extension.reasonLabel')}
             required
-            requiredLabel={t('validation.requiredMark', { ns: 'common' })}
+            requiredLabel={tCommon('validation.requiredMark')}
             maxLength={REASON_MAX}
             value={reason}
             error={reasonError}
@@ -121,7 +136,8 @@ export function SupplierExtension({ request }: { request: DataRequest }) {
 }
 
 export function RequesterExtension({ request }: { request: DataRequest }) {
-  const { t } = useTranslation(['onboarding', 'common']);
+  const t = useTranslations('onboarding');
+  const tCommon = useTranslations('common');
   const approve = useApproveExtensionMutation();
   const reject = useRejectExtensionMutation();
   const showToast = useToastStore((s) => s.show);
@@ -132,24 +148,36 @@ export function RequesterExtension({ request }: { request: DataRequest }) {
   const identifierReason = identifierVerified ? null : t('common.ownVerificationRequired');
   const ext = request.extension;
   if (!ext) return null;
-  const approveReason = identifierReason ?? (extensionDateIssue(ext.until, request.dueDate) ? t('error.EXTENSION_DATE_PAST') : null);
+  const approveReason =
+    identifierReason ?? (extensionDateIssue(ext.until, request.dueDate) ? t('error.EXTENSION_DATE_PAST') : null);
   const close = () => {
     setMode(null);
     setRejectReason('');
     approve.reset();
     reject.reset();
   };
-  const done = (key: string) => () => {
+  const done = (key: 'extension.approved' | 'extension.rejected') => () => {
     showToast(t(key, { company: request.company.name }));
     close();
   };
   const busy = approve.isPending || reject.isPending;
   return (
     <>
-      <Button size="small" variant="tertiary" disabledReason={identifierReason} aria-label={`${request.company.name} ${t('extension.reject')}`} onClick={() => setMode('reject')}>
+      <Button
+        size="small"
+        variant="tertiary"
+        disabledReason={identifierReason}
+        aria-label={`${request.company.name} ${t('extension.reject')}`}
+        onClick={() => setMode('reject')}
+      >
         {t('extension.reject')}
       </Button>
-      <Button size="small" disabledReason={approveReason} aria-label={`${request.company.name} ${t('extension.approve')}`} onClick={() => setMode('approve')}>
+      <Button
+        size="small"
+        disabledReason={approveReason}
+        aria-label={`${request.company.name} ${t('extension.approve')}`}
+        onClick={() => setMode('approve')}
+      >
         {t('extension.approve')}
       </Button>
       <ConfirmModal
@@ -158,14 +186,19 @@ export function RequesterExtension({ request }: { request: DataRequest }) {
         onConfirm={() =>
           mode === 'approve'
             ? approve.mutate(request.id, { onSuccess: done('extension.approved') })
-            : reject.mutate({ requestId: request.id, reason: rejectReason.trim() || undefined }, { onSuccess: done('extension.rejected') })
+            : reject.mutate(
+                { requestId: request.id, reason: rejectReason.trim() || undefined },
+                { onSuccess: done('extension.rejected') },
+              )
         }
         tone={mode === 'reject' ? 'danger' : 'primary'}
-        title={t(mode === 'reject' ? 'extension.rejectTitle' : 'extension.approveTitle', { company: request.company.name })}
+        title={t(mode === 'reject' ? 'extension.rejectTitle' : 'extension.approveTitle', {
+          company: request.company.name,
+        })}
         confirmLabel={t(mode === 'reject' ? 'extension.reject' : 'extension.approve')}
-        cancelLabel={t('action.cancel', { ns: 'common' })}
+        cancelLabel={tCommon('action.cancel')}
         busy={busy}
-        busyLabel={t('state.submitting', { ns: 'common' })}
+        busyLabel={tCommon('state.submitting')}
         confirmDisabled={blocksSubmit(approve.error ?? reject.error)}
       >
         <div className="u-stack-sm">

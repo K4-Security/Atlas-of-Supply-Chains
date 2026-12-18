@@ -2,10 +2,10 @@
 
 import { useSearchParams } from 'next/navigation';
 import { Suspense } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { safeNextPath } from '@/shared/config';
-import { InfoIcon } from '@/shared/ui/icons';
+import { Icon } from '@/shared/ui/Icon';
 
 export function SessionNotice() {
   return (
@@ -16,12 +16,12 @@ export function SessionNotice() {
 }
 
 function Notice() {
-  const { t } = useTranslation('auth');
+  const t = useTranslations('auth');
   const params = useSearchParams();
   if (!safeNextPath(params.get('next'))) return null;
   return (
     <p className="u-notice" role="status">
-      <InfoIcon aria-hidden="true" width={20} height={20} />
+      <Icon name="info" size="md" />
       <span>{t('login.required')}</span>
     </p>
   );

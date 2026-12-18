@@ -1,16 +1,19 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
-import { ROUTES } from '@/shared/config';
+import { BRAND_LOGO, ROUTES } from '@/shared/config';
 import { useBreakpoint } from '@/shared/hooks/useBreakpoint';
-import { MenuIcon } from '@/shared/ui/icons';
+import { Button } from '@/shared/ui/Button';
+import { Icon } from '@/shared/ui/Icon';
 import { useSidebarStore } from '@/store/sidebarStore';
 
+import type { Locale } from '@/i18n/config';
+import { LanguageSwitcher } from '../LanguageSwitcher';
 import styles from './TopNav.module.css';
+import { Link } from '@/i18n/navigation';
 
 export const SIDEBAR_ID = 'app-sidebar';
 
@@ -18,9 +21,11 @@ type TopNavProps = {
   withMenu?: boolean;
   account?: ReactNode;
   notifications?: ReactNode;
+  /** Saves the language choice; the admin pages pass their own store. */
+  storeLocale?: (locale: Locale) => void;
 };
 
-export function TopNav({ withMenu = false, account, notifications }: TopNavProps) {
+export function TopNav({ withMenu = false, account, notifications, storeLocale }: TopNavProps) {
   const { collapsed, compactOpen } = useSidebarStore();
   return (
     <header className={styles.topnav} data-menu={withMenu} data-collapsed={collapsed} data-compact-open={compactOpen}>
@@ -29,31 +34,28 @@ export function TopNav({ withMenu = false, account, notifications }: TopNavProps
         <Logo />
       </div>
       {notifications}
+      <LanguageSwitcher store={storeLocale} />
       {account}
     </header>
   );
 }
 
 export function Logo({ className }: { className?: string }) {
-  const { t } = useTranslation(['nav', 'common']);
+  const t = useTranslations('nav');
+  const tCommon = useTranslations('common');
   return (
-    <Link
-      href={ROUTES.intro}
-      className={[styles.logo, className].filter(Boolean).join(' ')}
-      aria-label={t('home')}
-    >
-      <Image className={styles.mark} src="/logos/asc-logo.svg" alt="" width={32} height={32} loading="eager" unoptimized />
-      <span className={styles.mobileOnly}>{t('appShort', { ns: 'common' })}</span>
-      <span className={styles.fullName}>{t('appName', { ns: 'common' })}</span>
+    <Link href={ROUTES.intro} className={[styles.logo, className].filter(Boolean).join(' ')} aria-label={t('home')}>
+      <Image className={styles.mark} {...BRAND_LOGO} alt="" loading="eager" unoptimized />
+      <span className={styles.mobileOnly}>{tCommon('appShort')}</span>
+      <span className={styles.fullName}>{tCommon('appName')}</span>
     </Link>
   );
 }
 
 export function MenuButton({ className }: { className?: string }) {
-  const { t } = useTranslation('nav');
+  const t = useTranslations('nav');
   const bp = useBreakpoint();
-  const { collapsed, compactOpen, drawerOpen, toggleCollapsed, setCompactOpen, setDrawerOpen } =
-    useSidebarStore();
+  const { collapsed, compactOpen, drawerOpen, toggleCollapsed, setCompactOpen, setDrawerOpen } = useSidebarStore();
 
   let expanded: boolean;
   let label: string;
@@ -73,7 +75,8 @@ export function MenuButton({ className }: { className?: string }) {
   }
 
   return (
-    <button
+    <Button
+      variant="unstyled"
       type="button"
       className={[styles.menuButton, className].filter(Boolean).join(' ')}
       aria-controls={SIDEBAR_ID}
@@ -83,7 +86,7 @@ export function MenuButton({ className }: { className?: string }) {
       onClick={onClick}
       disabled={bp === null}
     >
-      <MenuIcon aria-hidden="true" />
-    </button>
+      <Icon name="menu" />
+    </Button>
   );
 }

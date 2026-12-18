@@ -12,8 +12,8 @@ build/
 next-env.d.ts
 
 # env files with real values
-.env*
-!.env.example
+# .env*
+# !.env.example
 
 # logs and OS files
 npm-debug.log*

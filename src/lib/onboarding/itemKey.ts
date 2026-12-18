@@ -1,6 +1,11 @@
-import { labelsOf } from '@/i18n/config';
+import { en } from '@/i18n/messages';
 
-const CODE_OF = new Map(Object.entries(labelsOf('onboarding', 'sampleItem')).map(([code, label]) => [label.toLocaleLowerCase(), code] as const));
+// Typed item names are matched against the English labels, whatever the UI locale.
+const CODE_OF = new Map(
+  Object.entries(en.onboarding.sampleItem as Record<string, string>).map(
+    ([code, label]) => [label.toLocaleLowerCase(), code] as const,
+  ),
+);
 
 /** Produces the canonical key used to match equivalent onboarding items. */
 export const itemKey = (item: { name: string; sampleCode?: string | null }) => {

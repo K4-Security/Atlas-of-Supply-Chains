@@ -22,7 +22,11 @@ export type SampleDataItem = (typeof SAMPLE_DATA_ITEMS)[number];
 export const REQUEST_ITEMS_MAX = 30;
 export const ITEM_NAME_MAX = 100;
 export const LINK_MAX = 2000;
-export const SAMPLE_CHIPS = ['CARBON_FOOTPRINT', 'MATERIAL_COMPOSITION', 'ORIGIN_CERTIFICATE'] as const satisfies readonly SampleDataItem[];
+export const SAMPLE_CHIPS = [
+  'CARBON_FOOTPRINT',
+  'MATERIAL_COMPOSITION',
+  'ORIGIN_CERTIFICATE',
+] as const satisfies readonly SampleDataItem[];
 
 export const DUE_DEFAULT_DAYS = 14;
 const toDay = (date: Date) => date.toISOString().slice(0, 10);
@@ -45,13 +49,15 @@ export const maxExtensionDate = (now = new Date()) => {
   return toDay(yearLater);
 };
 /** Uses the current due date as the base when it is still ahead, otherwise today. */
-export const dueBase = (dueDate: string | null, now = new Date()) => (dueDate && dueDate > today(now) ? dueDate : today(now));
+export const dueBase = (dueDate: string | null, now = new Date()) =>
+  dueDate && dueDate > today(now) ? dueDate : today(now);
 export const dueAfter = (days: number, now = new Date()) => addCalendarDays(today(now), days);
 export type ExtensionDateIssue = 'INVALID' | 'NOT_LATER' | 'PAST' | 'TOO_FAR';
 /** Returns the first extension date constraint violated, or null for a permitted date. */
 export const extensionDateIssue = (until: string, dueDate: string, now = new Date()): ExtensionDateIssue | null => {
   const calendar = new Date(`${until}T00:00:00Z`);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(until) || Number.isNaN(calendar.getTime()) || toDay(calendar) !== until) return 'INVALID';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(until) || Number.isNaN(calendar.getTime()) || toDay(calendar) !== until)
+    return 'INVALID';
   if (until <= dueDate) return 'NOT_LATER';
   if (until < today(now)) return 'PAST';
   return until > maxExtensionDate(now) ? 'TOO_FAR' : null;

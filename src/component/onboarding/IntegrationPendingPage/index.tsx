@@ -1,13 +1,13 @@
 'use client';
 
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { Page } from '@/layout/Page';
 import { Alert } from '@/shared/ui/Alert';
 import { Card } from '@/shared/ui/Card';
 
 export function IntegrationPendingPage({ view }: { view: 'assets' | 'access' }) {
-  const { t } = useTranslation('onboarding', { keyPrefix: 'integration' });
+  const t = useTranslations('onboarding.integration');
 
   return (
     <Page title={t(`${view}.title`)} description={t(`${view}.description`)}>

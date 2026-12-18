@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { companyListPath } from '@/shared/config/linkTarget';
 import { useChatStore } from '@/store/chatStore';
@@ -14,7 +14,7 @@ import { useFormatDate } from '@/shared/hooks/useFormatDate';
 import { Button } from '@/shared/ui/Button';
 import { ButtonLink } from '@/shared/ui/Button/ButtonLink';
 import { ErrorAlert } from '@/shared/ui/ErrorAlert';
-import { ChatIcon } from '@/shared/ui/icons';
+import { Icon } from '@/shared/ui/Icon';
 import { Modal } from '@/shared/ui/Modal';
 import { QueryState } from '@/shared/ui/QueryState';
 import { useDataRequestModalStore } from '@/store/onboardingStore';
@@ -22,7 +22,10 @@ import { useToastStore } from '@/shared/ui/Toast';
 
 import { formatBusinessNumber } from '@/constants/company';
 import type { CompanyDetail, SearchCompany } from '@/schema/company';
-import { IdentifierCell, RelationCell, useRequestReason } from './CompanySearchPage/CompanyCells';
+import { useRequestReason } from '@/hooks/company';
+import { useGuideState } from '@/hooks/guide';
+import { GuideNote } from '@/component/guide/GuideNote';
+import { IdentifierCell, RelationCell } from './CompanySearchPage/CompanyCells';
 
 type CompanyDetailModalProps = {
   companyId: string | null;
@@ -34,8 +37,15 @@ type CompanyDetailModalProps = {
   dataRequest?: boolean;
 };
 
-export function CompanyDetailModal({ companyId, onClose, onRequest, renderDisconnect, dataRequest = true }: CompanyDetailModalProps) {
-  const { t } = useTranslation(['company', 'connection', 'common', 'chat']);
+export function CompanyDetailModal({
+  companyId,
+  onClose,
+  onRequest,
+  renderDisconnect,
+  dataRequest = true,
+}: CompanyDetailModalProps) {
+  const t = useTranslations('company');
+  const tCommon = useTranslations('common');
   const query = useCompanyDetailQuery(companyId);
   const company = query.error ? undefined : query.data;
   const countryName = useCountryName();
@@ -46,15 +56,17 @@ export function CompanyDetailModal({ companyId, onClose, onRequest, renderDiscon
       onClose={onClose}
       size="wide"
       title={company?.name || t('detail.title')}
-      closeLabel={t('action.close', { ns: 'common' })}
-      footer={company && <DetailActions company={company} onClose={onClose} onRequest={onRequest} renderDisconnect={renderDisconnect} dataRequest={dataRequest} />}
+      closeLabel={tCommon('action.close')}
+      footer={
+        company && <DetailActions company={company} onClose={onClose} onRequest={onRequest} dataRequest={dataRequest} />
+      }
     >
       <QueryState
         query={query}
         ns="company"
         errorActions={
           <Button variant="secondary" onClick={onClose}>
-            {t('action.close', { ns: 'common' })}
+            {tCommon('action.close')}
           </Button>
         }
       >
@@ -63,14 +75,20 @@ export function CompanyDetailModal({ companyId, onClose, onRequest, renderDiscon
             <section aria-label={t('detail.profile')}>
               <dl className="u-fields u-fields-wide">
                 <dt>{t('registration.field.businessNumber')}</dt>
-                <dd>{c.businessNumber ? (c.country === 'KR' ? formatBusinessNumber(c.businessNumber) : c.businessNumber) : '—'}</dd>
+                <dd>
+                  {c.businessNumber
+                    ? c.country === 'KR'
+                      ? formatBusinessNumber(c.businessNumber)
+                      : c.businessNumber
+                    : '—'}
+                </dd>
                 <Field label={t('registration.field.representativeName')} value={c.representativeName} />
                 <Field label={t('registration.field.country')} value={countryName(c.country)} />
                 <Field label={t('registration.field.address')} value={c.address} />
               </dl>
             </section>
             <IdentifierSection company={c} />
-            <ConnectionSection company={c} onNavigate={onClose} />
+            <ConnectionSection company={c} onNavigate={onClose} renderDisconnect={renderDisconnect} />
             <OnboardingSection company={c} onNavigate={onClose} />
           </div>
         )}
@@ -79,25 +97,30 @@ export function CompanyDetailModal({ companyId, onClose, onRequest, renderDiscon
   );
 }
 
-function DetailActions({ company: c, onClose, onRequest, renderDisconnect, dataRequest }: { company: CompanyDetail } & Pick<CompanyDetailModalProps, 'onClose' | 'onRequest' | 'renderDisconnect' | 'dataRequest'>) {
-  const { t } = useTranslation(['company', 'chat']);
+function DetailActions({
+  company: c,
+  onClose,
+  onRequest,
+  dataRequest,
+}: { company: CompanyDetail } & Pick<CompanyDetailModalProps, 'onClose' | 'onRequest' | 'dataRequest'>) {
+  const t = useTranslations('company');
+  const tChat = useTranslations('chat');
   const reason = useRequestReason()(c);
   const openChat = useChatStore((s) => s.showCompany);
   const openDataRequest = useDataRequestModalStore((s) => s.show);
   if (c.relation === 'CONNECTED') {
     return (
       <>
-        {c.connectionId && renderDisconnect?.(c.connectionId, c.name)}
         <Button
           variant="secondary"
-          aria-label={t('chat:window.title', { name: c.name })}
+          aria-label={tChat('window.title', { name: c.name })}
           onClick={() => {
             onClose();
             openChat(c.id);
           }}
         >
-          <ChatIcon aria-hidden="true" width={18} height={18} />
-          {t('chat:open')}
+          <Icon name="chat" size="sm" />
+          {tChat('open')}
         </Button>
         {dataRequest && (
           <Button
@@ -115,16 +138,27 @@ function DetailActions({ company: c, onClose, onRequest, renderDisconnect, dataR
   }
   if (c.relation !== 'NONE' && c.relation !== 'REJECTED') return null;
   return (
-    <Button
-      disabledReason={reason}
-      onClick={() => {
-        onClose();
-        onRequest(c);
-      }}
-    >
-      {t('search.request')}
-    </Button>
+    <>
+      {!reason && <RequestHint />}
+      <Button
+        disabledReason={reason}
+        onClick={() => {
+          onClose();
+          onRequest(c);
+        }}
+      >
+        {t('search.request')}
+      </Button>
+    </>
   );
+}
+
+/** The getting-started hints close when a dialog opens, so the connect step continues here until a request is sent. */
+function RequestHint() {
+  const t = useTranslations('company');
+  const { progress } = useGuideState();
+  if (progress?.step !== 'connect' || progress.pendingSent) return null;
+  return <GuideNote step="connect">{t('detail.requestHint')}</GuideNote>;
 }
 
 function Field({ label, value }: { label: string; value: string | null }) {
@@ -141,7 +175,8 @@ const IDENTIFIER_KEY = { LEI: 'lei', DID: 'did', GLN: 'gln' } as const;
 const DETAIL_ITEMS = ['LEI', 'DID', 'GLN'] as const;
 
 function IdentifierSection({ company: c }: { company: CompanyDetail }) {
-  const { t } = useTranslation(['company', 'identifier']);
+  const t = useTranslations('company');
+  const tIdentifier = useTranslations('identifier');
   const formatDate = useFormatDate();
   const notice = useSendIdentifierNoticeMutation();
   const showToast = useToastStore((s) => s.show);
@@ -149,14 +184,20 @@ function IdentifierSection({ company: c }: { company: CompanyDetail }) {
   const canNotify = c.relation === 'CONNECTED' && (display === 'FAILED' || display === 'EXPIRED');
   return (
     <section className="u-stack-sm" aria-labelledby="company-detail-identifier">
-      <h3 id="company-detail-identifier" className="u-heading">{t('detail.identity')}</h3>
+      <h3 id="company-detail-identifier" className="u-heading">
+        {t('detail.identity')}
+      </h3>
       <div className="u-cluster">
         <IdentifierCell row={c} />
-        {c.identifierCheckedAt && <span className="u-small u-muted">{t('detail.identifierCheckedAt', { date: formatDate(c.identifierCheckedAt) })}</span>}
+        {c.identifierCheckedAt && (
+          <span className="u-small u-muted">
+            {t('detail.identifierCheckedAt', { date: formatDate(c.identifierCheckedAt) })}
+          </span>
+        )}
       </div>
       <dl className="u-fields u-fields-wide">
         {DETAIL_ITEMS.filter((item) => isActiveIdentifierItem(item) || c[IDENTIFIER_KEY[item]]).map((item) => (
-          <Field key={item} label={t(`identifier:item.${item}`)} value={c[IDENTIFIER_KEY[item]]} />
+          <Field key={item} label={tIdentifier(`item.${item}`)} value={c[IDENTIFIER_KEY[item]]} />
         ))}
       </dl>
       {canNotify && (
@@ -165,8 +206,14 @@ function IdentifierSection({ company: c }: { company: CompanyDetail }) {
             size="small"
             variant="secondary"
             disabled={notice.isPending}
-            disabledReason={c.identifierNoticeAt ? t('detail.identifyNotice.sentAt', { date: formatDate(c.identifierNoticeAt) }) : null}
-            onClick={() => notice.mutate(c.id, { onSuccess: () => showToast(t('detail.identifyNotice.done', { company: c.name })) })}
+            disabledReason={
+              c.identifierNoticeAt
+                ? t('detail.identifyNotice.sentAt', { date: formatDate(c.identifierNoticeAt) })
+                : null
+            }
+            onClick={() =>
+              notice.mutate(c.id, { onSuccess: () => showToast(t('detail.identifyNotice.done', { company: c.name })) })
+            }
           >
             {t('detail.identifyNotice.action')}
           </Button>
@@ -177,24 +224,47 @@ function IdentifierSection({ company: c }: { company: CompanyDetail }) {
   );
 }
 
-function ConnectionSection({ company: c, onNavigate }: { company: CompanyDetail; onNavigate: () => void }) {
-  const { t } = useTranslation(['company', 'connection']);
+// Disconnect sits with the connection it ends, away from the footer's Chat and Request data.
+function ConnectionSection({
+  company: c,
+  onNavigate,
+  renderDisconnect,
+}: { company: CompanyDetail; onNavigate: () => void } & Pick<CompanyDetailModalProps, 'renderDisconnect'>) {
+  const t = useTranslations('company');
+  const tConnection = useTranslations('connection');
   const formatDate = useFormatDate();
   const requests = c.connections.filter((x) => x.route === 'REQUEST');
   return (
     <section className="u-stack-sm" aria-labelledby="company-detail-connection">
-      <h3 id="company-detail-connection" className="u-heading">{t('search.col.relation')}</h3>
-      <div className="u-cluster">
-        <RelationCell row={c} />
-        {c.partnerRelation && <span className="u-small u-muted">{t(`connection:partnerRelation.${c.partnerRelation}`)}</span>}
-        {c.route === 'INVITE' && <span className="u-small u-muted">{t('search.route.INVITE')}</span>}
-        {c.relationAt && <span className="u-small u-muted">{formatDate(c.relationAt)}</span>}
+      <h3 id="company-detail-connection" className="u-heading">
+        {t('search.col.relation')}
+      </h3>
+      <div className="u-split">
+        <div className="u-cluster">
+          <RelationCell row={c} />
+          {c.partnerRelation && (
+            <span className="u-small u-muted">{tConnection(`partnerRelation.${c.partnerRelation}`)}</span>
+          )}
+          {c.route === 'INVITE' && <span className="u-small u-muted">{t('search.route.INVITE')}</span>}
+          {c.relationAt && <span className="u-small u-muted">{formatDate(c.relationAt)}</span>}
+        </div>
+        {c.relation === 'CONNECTED' && c.connectionId && renderDisconnect?.(c.connectionId, c.name)}
       </div>
       <div className="u-cluster">
         {(['SENT', 'RECEIVED'] as const).map(
           (direction) =>
             requests.some((x) => x.direction === direction) && (
-              <ButtonLink key={direction} size="small" variant="secondary" onClick={onNavigate} href={companyListPath(direction === 'SENT' ? 'SENT_CONNECTION' : 'RECEIVED_CONNECTION', c.id, tabOfConnections(requests, direction))}>
+              <ButtonLink
+                key={direction}
+                size="small"
+                variant="secondary"
+                onClick={onNavigate}
+                href={companyListPath(
+                  direction === 'SENT' ? 'SENT_CONNECTION' : 'RECEIVED_CONNECTION',
+                  c.id,
+                  tabOfConnections(requests, direction),
+                )}
+              >
                 {t(`detail.openConnection.${direction}`)}
               </ButtonLink>
             ),
@@ -205,21 +275,37 @@ function ConnectionSection({ company: c, onNavigate }: { company: CompanyDetail;
 }
 
 const tabOfConnections = (list: CompanyDetail['connections'], direction: ConnectionDirection) =>
-  direction === 'SENT' ? 'all' : list.some((x) => x.direction === 'RECEIVED' && x.status === 'REQUESTED') ? 'pending' : 'done';
+  direction === 'SENT'
+    ? 'all'
+    : list.some((x) => x.direction === 'RECEIVED' && x.status === 'REQUESTED')
+      ? 'pending'
+      : 'done';
 
 function OnboardingSection({ company: c, onNavigate }: { company: CompanyDetail; onNavigate: () => void }) {
-  const { t } = useTranslation('company');
+  const t = useTranslations('company');
   const of = (direction: DataRequestDirection) => c.dataRequests.filter((r) => r.direction === direction);
   return (
     <section className="u-stack-sm" aria-labelledby="company-detail-data">
-      <h3 id="company-detail-data" className="u-heading">{t('detail.onboarding')}</h3>
+      <h3 id="company-detail-data" className="u-heading">
+        {t('detail.onboarding')}
+      </h3>
       {c.dataRequests.length === 0 && <p className="u-small u-muted">{t('detail.noData')}</p>}
       <div className="u-cluster">
         {(['SENT', 'RECEIVED'] as const).map((direction) => {
           const list = of(direction);
           return (
             list.length > 0 && (
-              <ButtonLink key={direction} size="small" variant="secondary" onClick={onNavigate} href={companyListPath(direction === 'SENT' ? 'SENT_DATA' : 'RECEIVED_DATA', c.id, list.some((r) => r.status === 'OPEN') ? 'open' : 'closed')}>
+              <ButtonLink
+                key={direction}
+                size="small"
+                variant="secondary"
+                onClick={onNavigate}
+                href={companyListPath(
+                  direction === 'SENT' ? 'SENT_DATA' : 'RECEIVED_DATA',
+                  c.id,
+                  list.some((r) => r.status === 'OPEN') ? 'open' : 'closed',
+                )}
+              >
                 {t(`detail.openData.${direction}`, { count: list.length })}
               </ButtonLink>
             )

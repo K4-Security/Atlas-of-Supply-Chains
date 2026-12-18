@@ -1,5 +1,3 @@
-
-
 import type { HTMLAttributes, RefCallback } from 'react';
 
 import type { TableColumn } from './types';
@@ -20,7 +18,17 @@ type TableRowsProps<T> = {
 const cellClass = (col: Pick<TableColumn<unknown>, 'priority' | 'actions'>) =>
   [col.priority === 'low' && styles.low, col.actions && styles.actionCol].filter(Boolean).join(' ') || undefined;
 
-export function TableRows<T>({ mobile, caption, columns, visible, getRowKey, rowProps, numbered, numberLabel, firstNumber }: TableRowsProps<T>) {
+export function TableRows<T>({
+  mobile,
+  caption,
+  columns,
+  visible,
+  getRowKey,
+  rowProps,
+  numbered,
+  numberLabel,
+  firstNumber,
+}: TableRowsProps<T>) {
   return mobile ? (
     <ul className={styles.cards} aria-label={caption}>
       {visible.map((row, i) => (
@@ -35,7 +43,9 @@ export function TableRows<T>({ mobile, caption, columns, visible, getRowKey, row
             {columns.map((col) => (
               <div key={col.key} className={col.actions ? `${styles.field} ${styles.fieldActions}` : styles.field}>
                 <dt className={col.actions ? 'visually-hidden' : styles.fieldLabel}>{col.header}</dt>
-                <dd className={col.actions ? `${styles.fieldValue} ${styles.actions}` : styles.fieldValue}>{col.cell(row)}</dd>
+                <dd className={col.actions ? `${styles.fieldValue} ${styles.actions}` : styles.fieldValue}>
+                  {col.cell(row)}
+                </dd>
               </div>
             ))}
           </dl>
@@ -66,8 +76,13 @@ export function TableRows<T>({ mobile, caption, columns, visible, getRowKey, row
               {numbered && <td className={styles.numberCol}>{firstNumber + i}</td>}
               {columns.map((col) => (
                 <td key={col.key} className={cellClass(col)}>
-                  {col.actions ? <div className={styles.actions}>{col.cell(row)}</div>
-                    : col.truncate ? <div className={styles.truncated + " u-preview-title"}>{col.cell(row)}</div> : col.cell(row)}
+                  {col.actions ? (
+                    <div className={styles.actions}>{col.cell(row)}</div>
+                  ) : col.truncate ? (
+                    <div className={styles.truncated + ' u-preview-title'}>{col.cell(row)}</div>
+                  ) : (
+                    col.cell(row)
+                  )}
                 </td>
               ))}
             </tr>

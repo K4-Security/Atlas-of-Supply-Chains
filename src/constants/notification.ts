@@ -55,7 +55,11 @@ export const notificationCategory = (kind: NotificationKind, result: string | nu
     case 'CONNECTION_REQUEST_RECEIVED':
       return 'CONNECTION_REQUEST';
     case 'CONNECTION_RESULT':
-      return result === 'CONNECTED' || result === 'INVITE_CONNECTED' ? 'CONNECTION_ACCEPTED' : result === 'NEEDS_INFO' ? 'CONNECTION_NEEDS_INFO' : 'CONNECTION_REJECTED';
+      return result === 'CONNECTED' || result === 'INVITE_CONNECTED'
+        ? 'CONNECTION_ACCEPTED'
+        : result === 'NEEDS_INFO'
+          ? 'CONNECTION_NEEDS_INFO'
+          : 'CONNECTION_REJECTED';
     case 'IDENTIFIER_RESULT':
     case 'INVITED_SUPPLIER_IDENTIFIER_RESULT':
       return result === 'VERIFIED' ? 'IDENTIFIER_VERIFIED' : 'IDENTIFIER_FAILED';

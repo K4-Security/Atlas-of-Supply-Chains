@@ -18,13 +18,19 @@ export type IdentifierTrigger = (typeof IDENTIFIER_TRIGGER)[number];
 export const IDENTIFIER_RUN_STATUS = ['VERIFYING', 'VERIFIED', 'FAILED'] as const;
 export type IdentifierRunStatus = (typeof IDENTIFIER_RUN_STATUS)[number];
 
-export const IDENTIFIER_ITEM_RESULT = ['NOT_ENTERED', 'UNVERIFIED', 'VERIFYING', 'PASSED', 'EXPIRED', 'FAILED'] as const;
+export const IDENTIFIER_ITEM_RESULT = [
+  'NOT_ENTERED',
+  'UNVERIFIED',
+  'VERIFYING',
+  'PASSED',
+  'EXPIRED',
+  'FAILED',
+] as const;
 export type IdentifierItemResult = (typeof IDENTIFIER_ITEM_RESULT)[number];
 
 export const IDENTITY_VALIDITY = ['VALID', 'INVALID'] as const;
 export type IdentityValidity = (typeof IDENTITY_VALIDITY)[number];
 export const EXPIRY_SOON_DAYS = 30;
-
 
 export const IDENTIFIER_DISPLAY = [...IDENTIFIER_STATUS, 'EXPIRED'] as const;
 export type IdentifierDisplay = (typeof IDENTIFIER_DISPLAY)[number];
@@ -35,4 +41,3 @@ export const identifierDisplay = (status: IdentifierStatus, validity: IdentityVa
 /** Every registered identifier passed and none has expired: pending, failed and expired companies do not count. */
 export const isIdentityVerified = (status: IdentifierStatus, validity: IdentityValidity | null) =>
   identifierDisplay(status, validity) === 'VERIFIED' && validity === 'VALID';
-

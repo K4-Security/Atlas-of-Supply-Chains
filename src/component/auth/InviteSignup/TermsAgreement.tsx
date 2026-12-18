@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { Button } from '@/shared/ui/Button';
 import { Checkbox } from '@/shared/ui/Checkbox';
@@ -20,7 +20,8 @@ type TermsAgreementProps = {
 };
 
 export function TermsAgreement({ value, error, onChange }: TermsAgreementProps) {
-  const { t } = useTranslation(['auth', 'common']);
+  const t = useTranslations('auth');
+  const tCommon = useTranslations('common');
   const headingId = useId();
   const errorId = useId();
   const [viewing, setViewing] = useState<Term | null>(null);
@@ -49,7 +50,12 @@ export function TermsAgreement({ value, error, onChange }: TermsAgreementProps) 
             aria-describedby={describedBy}
             onChange={(e) => onChange({ ...value, [term]: e.target.checked })}
           />
-          <Button variant="link" aria-haspopup="dialog" aria-label={t(`terms.${term}.view`)} onClick={() => setViewing(term)}>
+          <Button
+            variant="link"
+            aria-haspopup="dialog"
+            aria-label={t(`terms.${term}.view`)}
+            onClick={() => setViewing(term)}
+          >
             {t('terms.view')}
           </Button>
         </div>
@@ -63,7 +69,7 @@ export function TermsAgreement({ value, error, onChange }: TermsAgreementProps) 
         open={viewing !== null}
         onClose={() => setViewing(null)}
         title={viewing ? t(`terms.${viewing}.title`) : ''}
-        closeLabel={t('action.close', { ns: 'common' })}
+        closeLabel={tCommon('action.close')}
       >
         {viewing && <div>{t(`terms.${viewing}.body`, { operator: t('terms.operator') })}</div>}
       </Modal>

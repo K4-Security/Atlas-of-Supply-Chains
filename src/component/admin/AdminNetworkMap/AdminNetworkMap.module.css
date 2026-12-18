@@ -1,0 +1,86 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.canvas {
+  position: relative;
+  overflow: hidden;
+  height: clamp(480px, 68dvh, 820px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-bg-subtle);
+}
+
+.tooltip {
+  display: grid;
+  gap: 2px;
+  max-width: 320px;
+  font-family: var(--font-family);
+  font-size: var(--font-size-xsmall);
+  white-space: normal;
+}
+
+.tooltipTitle {
+  font-weight: 700;
+}
+
+.legend {
+  font-size: var(--font-size-xsmall);
+  color: var(--color-text-muted);
+}
+
+.legendList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.legendNode {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.legendNode[data-role='SUPPLIER'] {
+  background: var(--admin-role-supplier);
+}
+
+.legendNode[data-role='BOTH'] {
+  background: var(--admin-role-both);
+}
+
+.legendNode[data-role='CUSTOMER'] {
+  background: var(--admin-role-customer);
+}
+
+.legendNode[data-role='ISOLATED'] {
+  background: var(--admin-role-isolated);
+}
+
+.legendSelected {
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--admin-selected);
+  border-radius: 50%;
+}
+
+.legendLine {
+  width: 28px;
+  border-top: 2px solid var(--admin-link);
+}
+
+.legendLine[data-kind='requested'] {
+  border-top: 2px dashed var(--admin-link-request);
+}

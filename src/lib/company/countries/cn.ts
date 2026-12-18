@@ -10,4 +10,9 @@ const check = (v: string) => {
   return CHARS[(31 - (sum % 31)) % 31] === v[17];
 };
 
-export const cn: BusinessNumberRule = { example: '91110000ABCDEFGH12', normalize: compact, issue: shape(/^[0-9A-HJ-NP-RTUW-Y]{18}$/, check), source: null };
+export const cn: BusinessNumberRule = {
+  example: '91110000ABCDEFGH12',
+  normalize: compact,
+  issue: shape(/^[0-9A-HJ-NP-RTUW-Y]{18}$/, check),
+  source: null,
+};

@@ -1,8 +1,6 @@
 {
   "title": "Messages",
-  "menuLabel_zero": "Messages",
-  "menuLabel_one": "Messages, {{count}} unread",
-  "menuLabel_other": "Messages, {{count}} unread",
+  "menuLabel": "{count, plural, zero {Messages} one {Messages, # unread} other {Messages, # unread}}",
   "open": "Chat",
   "launcher": {
     "close": "Close messages"
@@ -20,8 +18,7 @@
     "loadingMore": "Loading conversations.",
     "moreError": "More conversations could not be loaded.",
     "noMessages": "No messages yet.",
-    "unread_one": "{{count}} unread message",
-    "unread_other": "{{count}} unread messages",
+    "unread": "{count, plural, one {# unread message} other {# unread messages}}",
     "readOnly": "Read-only",
     "blocked": {
       "NOT_CONNECTED": "Not connected",
@@ -35,7 +32,7 @@
     "backToActive": "Back to conversations"
   },
   "window": {
-    "title": "Chat with {{name}}",
+    "title": "Chat with {name}",
     "history": "Message history",
     "older": "Show earlier messages",
     "olderLoading": "Loading earlier messages.",
@@ -65,18 +62,18 @@
   },
   "header": {
     "viewAll": "View all",
-    "viewAllLabel": "View all company details for {{name}}"
+    "viewAllLabel": "View all company details for {name}"
   },
   "close": {
     "action": "Close conversation",
     "title": "Close this conversation?",
-    "body": "Neither you nor {{name}} will be able to send new messages. The message history is kept, and both companies can still read it under Closed conversations.",
+    "body": "Neither you nor {name} will be able to send new messages. The message history is kept, and both companies can still read it under Closed conversations.",
     "confirm": "Close conversation",
     "closing": "Closing."
   },
   "closed": {
-    "byMe": "You closed this conversation on {{date}}.",
-    "byPartner": "{{name}} closed this conversation on {{date}}.",
+    "byMe": "You closed this conversation on {date}.",
+    "byPartner": "{name} closed this conversation on {date}.",
     "reopenHint": "Reopen it to send messages again.",
     "noReopen": "It can be reopened only while your companies are connected.",
     "reopen": "Reopen conversation",

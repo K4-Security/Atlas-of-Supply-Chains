@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { REFERENCE_STATUS } from '@/lib/dashboard';
 import type { DashboardSummary } from '@/schema/dashboard';
@@ -9,7 +9,7 @@ import styles from './ReferenceRequestStatus.module.css';
 type ReferenceRequestStatusProps = { counts: DashboardSummary['references']['sent'] };
 
 export function ReferenceRequestStatus({ counts }: ReferenceRequestStatusProps) {
-  const { t } = useTranslation('dashboard');
+  const t = useTranslations('dashboard');
   const { total, byStatus } = counts;
   const pct = (n: number) => (total ? Math.round((n / total) * 100) : 0);
   const summary = REFERENCE_STATUS.map((s) => `${t(`progress.status.${s}`)} ${byStatus[s]}`).join(', ');
@@ -17,7 +17,14 @@ export function ReferenceRequestStatus({ counts }: ReferenceRequestStatusProps) 
     <div className="u-stack">
       <div className={styles.bar} role="img" aria-label={summary}>
         {REFERENCE_STATUS.map((s) =>
-          byStatus[s] ? <span key={s} className={styles.segment} data-status={s} style={{ width: `${(byStatus[s] / total) * 100}%` }} /> : null,
+          byStatus[s] ? (
+            <span
+              key={s}
+              className={styles.segment}
+              data-status={s}
+              style={{ width: `${(byStatus[s] / total) * 100}%` }}
+            />
+          ) : null,
         )}
       </div>
       <ul className={styles.list}>

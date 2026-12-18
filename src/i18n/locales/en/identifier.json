@@ -9,7 +9,7 @@
     "item": {
       "NOT_ENTERED": "Not added",
       "UNVERIFIED": "Not verified",
-      "VERIFYING": "Under verification",
+      "VERIFYING": "Verifying",
       "PASSED": "Verified",
       "FAILED": "Failed",
       "EXPIRED": "Expired"
@@ -26,6 +26,16 @@
     "VLEI_LEI_MISMATCH": "The vLEI credential is for a different LEI.",
     "VLEI_REVOKED": "The vLEI credential has been revoked.",
     "VLEI_EXPIRED": "The vLEI credential has expired."
+  },
+  "reasonFix": {
+    "LEI_NOT_FOUND": "Check the 20 characters against your GLEIF record, then verify again.",
+    "DID_NOT_RESOLVED": "Check the DID method and ID, then verify again.",
+    "GLN_NOT_FOUND": "Check the 13 digits against your GS1 record, then verify again.",
+    "UNKNOWN": "Try verifying again later.",
+    "VLEI_SIGNATURE_INVALID": "Ask your vLEI issuer for a new credential.",
+    "VLEI_LEI_MISMATCH": "Upload the credential issued for this LEI.",
+    "VLEI_REVOKED": "Ask your vLEI issuer for a new credential.",
+    "VLEI_EXPIRED": "Ask your vLEI issuer for a new credential."
   },
   "action": {
     "verify": "Verify",
@@ -78,8 +88,8 @@
   "issuance": {
     "title": "Identifier Issuance",
     "description": "Get a new identifier from its issuer, then add and verify it in My Company.",
-    "link": "Go to {{provider}}",
-    "linkOf": "Get {{name}} from {{provider}}",
+    "link": "Go to {provider}",
+    "linkOf": "Get {name} from {provider}",
     "issuers": {
       "godiddy": {
         "name": "DID",
@@ -123,11 +133,11 @@
   },
   "check": {
     "run": "Verify",
-    "runOf": "Verify {{item}}",
+    "runOf": "Verify {item}",
     "error": "Verification is unavailable right now. Try again shortly.",
-    "passedOf": "{{item}} verified.",
-    "failedOf": "{{item}} failed verification.",
-    "waitingOf": "Verifying {{item}}. This takes a few seconds."
+    "passedOf": "{item} verified.",
+    "failedOf": "{item} failed verification.",
+    "waitingOf": "Verifying {item}. This takes a few seconds."
   },
   "identity": {
     "col": {
@@ -140,25 +150,19 @@
     "soon": "Expires soon",
     "saveHint": "Saving checks the format only. Select Verify in the table to verify the value.",
     "planned": "Not yet supported",
-    "plannedOf": "{{item}} is not yet supported",
+    "plannedOf": "{item} is not yet supported",
     "unchangedHintOf": {
       "LEI": "Enter a different LEI to save your changes.",
       "DID": "Enter a different DID to save your changes.",
       "GLN": "Enter a different GLN to save your changes."
-    }
-  },
-  "summary": {
-    "VERIFIED": "All added identifiers passed their latest checks.",
-    "EXPIRED": "Some identifiers have expired. Verify them to lift the limit.",
-    "VERIFYING": "Verifying. Please wait a moment.",
-    "FAILED": "Correct the identifiers that failed.",
-    "UNREGISTERED": "Add an LEI, DID, or vLEI credential and verify it to complete identifier verification."
+    },
+    "verifyHint": "Select Verify to check it."
   },
   "remove": {
     "action": "Remove",
-    "title": "Remove the {{item}}?",
+    "title": "Remove the {item}?",
     "body": "The value is removed and your verification status is decided by the identifiers that remain. You can add it again later.",
-    "done": "Removed the {{item}}.",
+    "done": "Removed the {item}.",
     "lastOne": "At least one identifier is needed. Add another one before removing this."
   },
   "glnUnavailable": "GLN (Support Planned)",
@@ -170,7 +174,7 @@
     "noFile": "No file chosen",
     "saveHint": "Upload a vLEI credential in JSON format (.json). Saving checks the file and that it is for your registered LEI. Select Verify in the table to verify it.",
     "onFile": "Credential on file",
-    "forLei": "For LEI {{lei}}",
+    "forLei": "For LEI {lei}",
     "replace": "Edit",
     "fileError": {
       "format": "Choose a .json file containing a JSON object.",
@@ -180,8 +184,18 @@
   },
   "format": {
     "LEI": "Enter a 20-character LEI using letters and numbers.",
-    "DID": "Enter a DID in the form did:<method>:<id>.",
+    "DID": "Enter a DID in the form did:'<method>':'<id>'.",
     "GLN": "Enter a 13-digit GLN."
   },
-  "saved": "Saved the {{item}}. Select Verify to verify it."
+  "saved": "Saved the {item}. Select Verify to verify it.",
+  "guide": {
+    "add": {
+      "title": "Add your {item}",
+      "body": "Select Add to enter your {item}. Saving checks the format only; you verify it next."
+    },
+    "verify": {
+      "title": "Verify your {item}",
+      "body": "Selecting Verify starts verification of your registered identifier."
+    }
+  }
 }

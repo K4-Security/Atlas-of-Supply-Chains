@@ -1,0 +1,44 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-guide);
+  pointer-events: none;
+}
+
+.ring {
+  position: fixed;
+  border-radius: var(--radius-medium);
+  outline: 2px solid var(--color-primary);
+  box-shadow: 0 0 0 6px var(--color-primary-subtle-hover);
+  pointer-events: none;
+}
+
+.panel {
+  position: fixed;
+  display: grid;
+  gap: var(--space-2);
+  width: 340px;
+  max-width: calc(100vw - 24px);
+  padding: var(--space-4);
+  border-radius: var(--radius-medium);
+  background: var(--color-toast-bg);
+  color: var(--color-bg);
+  box-shadow: var(--shadow-overlay);
+  pointer-events: auto;
+}
+
+.step {
+  color: var(--color-intro-light);
+  font-size: var(--font-size-xsmall);
+  font-weight: 700;
+}
+
+.title {
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}

@@ -1,29 +1,29 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
-import { ROUTES } from '@/shared/config';
+import { PARTNER_LOGOS, ROUTES, type PartnerKey } from '@/shared/config';
 import { Page } from '@/layout/Page';
 import { ButtonLink } from '@/shared/ui/Button/ButtonLink';
 
 import styles from './IdentifierIssuancePage.module.css';
+import { Link } from '@/i18n/navigation';
 
-type IssuerKey = 'godiddy' | 'gs1' | 'gleif';
-type Issuer = { key: IssuerKey; src: string; width: number; height: number; href: string };
+type Issuer = { key: Extract<PartnerKey, 'godiddy' | 'gs1' | 'gleif'>; href: string };
 
 // TODO: Replace the GS1 Korea and GLEIF placeholders with confirmed issuer pages.
 const ISSUERS: Issuer[] = [
-  { key: 'godiddy', src: '/logos/godiddy.svg', width: 200, height: 56, href: 'https://godiddy.com' },
-  { key: 'gs1', src: '/logos/gs1-korea.png', width: 95, height: 59, href: 'about:blank' },
-  { key: 'gleif', src: '/logos/gleif.png', width: 200, height: 201, href: 'about:blank' },
+  { key: 'godiddy', href: 'https://godiddy.com' },
+  { key: 'gs1', href: 'about:blank' },
+  { key: 'gleif', href: 'about:blank' },
 ];
 
 const STEPS = ['issue', 'add', 'verify'] as const;
 
 export function IdentifierIssuancePage() {
-  const { t } = useTranslation(['identifier', 'common']);
+  const t = useTranslations('identifier');
+  const tCommon = useTranslations('common');
 
   return (
     <Page title={t('issuance.title')} description={t('issuance.description')}>
@@ -53,13 +53,19 @@ export function IdentifierIssuancePage() {
       </ol>
 
       <ul className={styles.grid}>
-        {ISSUERS.map(({ key, src, width, height, href }) => {
+        {ISSUERS.map(({ key, href }) => {
           const provider = t(`issuance.issuers.${key}.short`);
           const name = t(`issuance.issuers.${key}.name`);
           return (
             <li key={key} className={styles.card}>
               <div className={styles.logoBox}>
-                <Image className={styles.logo} data-logo={key} src={src} alt={t(`partners.${key}`, { ns: 'common' })} width={width} height={height} sizes="240px" />
+                <Image
+                  className={styles.logo}
+                  data-logo={key}
+                  {...PARTNER_LOGOS[key]}
+                  alt={tCommon(`partners.${key}`)}
+                  sizes="240px"
+                />
               </div>
               <div className={styles.body}>
                 <h2 className={styles.name}>{name}</h2>
@@ -73,7 +79,7 @@ export function IdentifierIssuancePage() {
                   rel="noopener noreferrer"
                   variant="secondary"
                   fullWidth
-                  aria-label={`${t('issuance.linkOf', { name, provider })} (${t('action.newTab', { ns: 'common' })})`}
+                  aria-label={`${t('issuance.linkOf', { name, provider })} (${tCommon('action.newTab')})`}
                 >
                   {t('issuance.link', { provider })}
                 </ButtonLink>

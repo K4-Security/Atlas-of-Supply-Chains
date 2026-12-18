@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { useAcceptConnectionMutation, useRejectConnectionMutation } from '@/query/connection';
 import { useMeQuery } from '@/query/auth';
@@ -14,11 +14,21 @@ import { REJECTION_KIND, REJECTION_REASON, type Disclosure, type RejectionKind }
 import type { ConnectionRow } from '@/schema/connection';
 import { DisclosureSelect } from '@/component/company/DisclosureSelect';
 
-export function ConnectionDecisionModal({ row, mode, onClose }: { row: ConnectionRow; mode: 'accept' | 'reject'; onClose: () => void }) {
-  const { t } = useTranslation(['connection', 'common']);
+export function ConnectionDecisionModal({
+  row,
+  mode,
+  onClose,
+}: {
+  row: ConnectionRow;
+  mode: 'accept' | 'reject';
+  onClose: () => void;
+}) {
+  const t = useTranslations('connection');
+  const tCommon = useTranslations('common');
   const { data: me } = useMeQuery();
   const askDisclosure = mode === 'accept' && Boolean(me?.company && !me.company.disclosure);
-  const [disclosure, setDisclosure] = useState<Disclosure | null>(null);
+  // Show partners is preselected, the same default as a connection request.
+  const [disclosure, setDisclosure] = useState<Disclosure | null>('ALLOW');
   const accept = useAcceptConnectionMutation();
   const reject = useRejectConnectionMutation();
   const showToast = useToastStore((s) => s.show);
@@ -27,7 +37,7 @@ export function ConnectionDecisionModal({ row, mode, onClose }: { row: Connectio
   const [message, setMessage] = useState('');
   const [messageTouched, setMessageTouched] = useState(false);
   const otherReason = reason === 'OTHER';
-  const messageError = otherReason && !message.trim() ? t('validation.required', { ns: 'common' }) : undefined;
+  const messageError = otherReason && !message.trim() ? tCommon('validation.required') : undefined;
   const done = () => {
     showToast(t(mode === 'accept' ? 'received.accepted' : 'received.rejected', { company: row.company.name }));
     onClose();
@@ -35,7 +45,10 @@ export function ConnectionDecisionModal({ row, mode, onClose }: { row: Connectio
   const confirm = () =>
     mode === 'accept'
       ? accept.mutate({ id: row.id, disclosure: (askDisclosure && disclosure) || undefined }, { onSuccess: done })
-      : reject.mutate({ id: row.id, input: { kind, reason, message: message.trim() || undefined } }, { onSuccess: done });
+      : reject.mutate(
+          { id: row.id, input: { kind, reason, message: message.trim() || undefined } },
+          { onSuccess: done },
+        );
 
   return (
     <ConfirmModal
@@ -45,15 +58,21 @@ export function ConnectionDecisionModal({ row, mode, onClose }: { row: Connectio
       tone={mode === 'accept' ? 'primary' : 'danger'}
       title={t(mode === 'accept' ? 'received.acceptTitle' : 'received.rejectTitle', { company: row.company.name })}
       confirmLabel={t(mode === 'accept' ? 'action.accept' : 'action.reject')}
-      cancelLabel={t('action.cancel', { ns: 'common' })}
+      cancelLabel={tCommon('action.cancel')}
       busy={accept.isPending || reject.isPending}
-      busyLabel={t('state.submitting', { ns: 'common' })}
-      confirmDisabled={mode === 'reject' ? !reason || Boolean(messageError) || blocksSubmit(reject.error) : (askDisclosure && !disclosure) || blocksSubmit(accept.error)}
+      busyLabel={tCommon('state.submitting')}
+      confirmDisabled={
+        mode === 'reject'
+          ? !reason || Boolean(messageError) || blocksSubmit(reject.error)
+          : (askDisclosure && !disclosure) || blocksSubmit(accept.error)
+      }
     >
       {mode === 'accept' ? (
         <div className="u-stack-sm">
           <p>{t('received.acceptBody')}</p>
-          {askDisclosure && <DisclosureSelect value={disclosure} onChange={setDisclosure} hint={t('disclosure.firstHint')} />}
+          {askDisclosure && (
+            <DisclosureSelect value={disclosure} onChange={setDisclosure} hint={t('disclosure.firstHint')} />
+          )}
           <ErrorAlert error={accept.error} ns="connection" />
         </div>
       ) : (
@@ -83,7 +102,7 @@ export function ConnectionDecisionModal({ row, mode, onClose }: { row: Connectio
           <TextField
             label={t(otherReason ? 'received.rejectOther' : 'received.rejectMessage')}
             required={otherReason}
-            requiredLabel={t('validation.requiredMark', { ns: 'common' })}
+            requiredLabel={tCommon('validation.requiredMark')}
             maxLength={1000}
             value={message}
             error={messageTouched ? messageError : undefined}

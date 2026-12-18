@@ -15,40 +15,57 @@
     "optional": "Optional",
     "samplesTitle": "Choose from common items",
     "customTitle": "Add a custom item",
-    "selectedTitle": "Requested items ({{count}})",
-    "remove": "Remove {{name}}",
-    "sent": "Data requested from {{company}}.",
+    "selectedTitle": "Requested items ({count})",
+    "remove": "Remove {name}",
+    "sent": "Data requested from {company}.",
     "partnerPlaceholder": "Search by company name or identifier",
-    "connectedAt": "Connected {{date}}",
+    "connectedAt": "Connected {date}",
     "againNote": "Sending a cancelled request again. The partner and items are filled in; check the due date and message.",
     "alreadyRequested": "Already in the request.",
     "duplicateItem": "This item already exists.",
-    "addingTitle": "Items to add ({{count}})",
-    "expiredPartners": "({{count}} with expired verification excluded)",
+    "addingTitle": "Items to add ({count})",
+    "expiredPartners": "({count} with expired verification excluded)",
     "itemName": "Item name",
     "linkPlaceholder": "Data link (optional)  https://",
     "linkLabel": "Data link (optional)",
-    "linkOf": "Data link for {{name}} (optional)",
+    "linkOf": "Data link for {name} (optional)",
     "filter": {
       "view": "Show",
       "noOpen": "Hide partners with an open request",
       "country": "Country",
       "connectedAt": "Connected"
     },
-    "noPartnersTitle": "No partner is available for data requests.",
-    "noPartnersHint": "You can request data from connected, verified partners.",
-    "findPartners": "Go to company search",
     "sourceMissing": "The request to send again could not be found. Create a new one.",
+    "partnerFailed": "Could not load partners. Change the search or try again.",
     "partnerMissing": "You cannot request data from that partner now. Choose another partner.",
     "side": {
       "SUPPLIER": "Supplier",
       "CUSTOMER": "Customer"
     },
-    "dueHint": "Choose a due date between tomorrow and {{max}}.",
-    "partnerHint_one": "{{count}} partner available",
-    "partnerHint_other": "{{count}} partners available",
-    "itemsFull": "A request can have up to {{max}} items.",
-    "draftLeft": "You are still typing an item. Press Add or clear it."
+    "dueHint": "Choose a due date between tomorrow and {max}.",
+    "partnerHint": "{count, plural, one {# partner available} other {# partners available}}",
+    "itemsFull": "A request can have up to {max} items.",
+    "draftLeft": "You are still typing an item. Press Add or clear it.",
+    "itemsHint": "Choose the documents you need from the partner. Add any that are not listed.",
+    "requiredHint": "The partner can submit only after adding a link for every required item. Uncheck Required on items you can do without.",
+    "guide": "Choose a partner, then enter the items to request and the due date.",
+    "need": {
+      "own": {
+        "title": "Verify your own identifiers first.",
+        "body": "Your company needs a valid, verified identifier to request data.",
+        "action": "Check My Company"
+      },
+      "noPartner": {
+        "title": "Connect with a company first.",
+        "body": "You can request data from companies you are connected with.",
+        "action": "Go to company search"
+      },
+      "partnerInvalid": {
+        "title": "No company can receive a request right now.",
+        "body": "Your connected companies have not completed verification, or it has expired.",
+        "action": "View connected companies"
+      }
+    }
   },
   "sampleItem": {
     "CARBON_FOOTPRINT": "Carbon footprint report",
@@ -75,9 +92,9 @@
       "action": "Action"
     },
     "submit": "Add",
-    "resubmit": "Resubmit",
+    "resubmit": "Fix link",
     "edit": "Edit",
-    "formTitleItem": "Add a link for {{item}}",
+    "formTitleItem": "Add a link for {item}",
     "current": "Currently saved",
     "link": "Data link",
     "linkPlaceholder": "https://",
@@ -86,12 +103,12 @@
     "save": "Save",
     "saved": "Saved. The automatic check result appears shortly.",
     "finalSubmit": "Submit data links",
-    "finalSubmitted": "Data submitted to {{company}}.",
-    "confirmTitle": "Submit to {{company}}?",
-    "confirmBody": "The items below are sent to the requester. After submitting you can edit them only if they are returned.",
+    "finalSubmitted": "Data submitted to {company}.",
+    "confirmTitle": "Submit to {company}?",
+    "confirmBody": "The items below are sent to the requester. After submitting you can edit them only if the requester asks for changes.",
     "confirmListLabel": "Items to submit",
     "draftNote": "Only your company can see these links until you submit them.",
-    "submittedNote": "Submitted on {{date}}. You can edit it only if the requester returns it.",
+    "submittedNote": "Submitted on {date}. You can edit it only if the requester asks for changes.",
     "blocked": {
       "LOCKED": "This request is closed.",
       "SUBMITTED": "Already submitted.",
@@ -101,7 +118,13 @@
     },
     "linkHint": "Enter the URL where the data can be viewed.",
     "clear": "Clear",
-    "cleared": "Cleared."
+    "cleared": "Cleared.",
+    "guide": {
+      "missing": "Required items left: {items}. Select Add on each one and save its link.",
+      "mismatch": "Items to check: {items}. Select Fix link and save a new link. Optional items can be cleared in the same window.",
+      "returned": "Read the reason above, edit the links of the items it mentions, then select Submit data links.",
+      "ready": "Ready to submit. The requesting company sees your links only after you select Submit data links."
+    }
   },
   "requestsPage": {
     "title": "Connect data",
@@ -113,8 +136,7 @@
     "hint": {
       "sent": "Data you requested from connected companies. Review their responses and approve them here.",
       "received": "Data other companies requested from you. Add the links and submit your response here."
-    },
-    "toConnected": "Go to connected companies"
+    }
   },
   "verification": {
     "title": "Sent data requests",
@@ -126,18 +148,23 @@
       "item": "Item",
       "result": "Result"
     },
-    "confirmTitle": "Approve the response from {{company}}?",
+    "confirmTitle": "Approve the response from {company}?",
     "confirmBody": "After approval the items are locked. To change them, send a new data request.",
-    "approved": "Response approved for {{company}}.",
+    "approved": "Response approved for {company}.",
     "cancel": "Cancel",
     "newRequest": "Request data",
-    "submittedNote": "{{company}} submitted a response on {{date}}. Review it before approving.",
-    "itemsTitleOf": "Request details for {{company}}"
+    "submittedNote": "{company} submitted a response on {date}.",
+    "itemsTitleOf": "Request details for {company}",
+    "guide": {
+      "requested": "The partner is preparing the links. You can review them here once they submit.",
+      "submitted": "Check the links, then approve them or request changes with a reason.",
+      "returned": "Waiting for the partner to make the changes and submit again."
+    }
   },
   "status": {
     "data": {
       "MISSING": "No link added",
-      "VERIFYING": "Under verification",
+      "VERIFYING": "Verifying",
       "MISMATCH": "Mismatch detected",
       "DONE": "Link added"
     },
@@ -147,7 +174,7 @@
     }
   },
   "common": {
-    "progress": "{{done}}/{{total}}",
+    "progress": "{done}/{total}",
     "required": "Required",
     "empty": "No data requests received.",
     "emptySent": "No data requests sent.",
@@ -162,7 +189,7 @@
     "stage": "Stage",
     "hideItems": "Hide details",
     "updatedAt": "Last updated",
-    "resubmitted": "Resubmitted {{count}}×",
+    "resubmitted": "Resubmitted {count}×",
     "ownVerificationRequired": "Your company must complete identifier verification first.",
     "viewDetail": "View details",
     "detailCol": "Details",
@@ -170,16 +197,15 @@
     "guideLink": "Open the requester's data link",
     "partnerVerificationRequired": "The other company must complete identifier verification first.",
     "partnerExpired": "The other company's verification has expired, so this is on hold until they verify.",
-    "emptySentHint": "Send a data request from the Connected tab of Connect with companies.",
-    "emptyHint": "Requests from partners appear here.",
+    "emptySentHint": "Ask a connected company for documents, such as a carbon footprint report.",
+    "emptyHint": "When a partner asks you for documents, the request appears here with its due date.",
     "emptyClosed": "No closed requests.",
-    "progressOf": "{{company}} item progress",
-    "mismatchCount": "{{count}} mismatched",
+    "progressOf": "{company} item progress",
+    "mismatchCount": "{count} mismatched",
     "withdrawn": "Registration cancelled",
-    "linksAdded_one": "{{done}} of {{count}} link added",
-    "linksAdded_other": "{{done}} of {{count}} links added",
-    "linksSubmitted_one": "{{done}} of {{count}} link submitted",
-    "linksSubmitted_other": "{{done}} of {{count}} links submitted"
+    "linksAdded": "{count, plural, one {{done} of # link added} other {{done} of # links added}}",
+    "linksSubmitted": "{count, plural, one {{done} of # link submitted} other {{done} of # links submitted}}",
+    "checkMyCompany": "Check My Company"
   },
   "stage": {
     "label": "Progress",
@@ -194,6 +220,18 @@
     "VALUE_MISMATCH": "The submitted value does not meet the request.",
     "LINK_UNREACHABLE": "This link cannot be opened. Please check the address."
   },
+  "reasonFix": {
+    "received": {
+      "ISSUER_MISMATCH": "Save a link to a document issued under your registered company name.",
+      "VALUE_MISMATCH": "Save a link to the document that was requested.",
+      "LINK_UNREACHABLE": "Make sure the link is public, then save it again."
+    },
+    "sent": {
+      "ISSUER_MISMATCH": "The partner sees the same note and can submit a new link.",
+      "VALUE_MISMATCH": "The partner sees the same note and can submit a new link.",
+      "LINK_UNREACHABLE": "The partner sees the same note and can submit a new link."
+    }
+  },
   "value": {
     "none": "Not submitted"
   },
@@ -204,7 +242,7 @@
     "INVALID_INPUT": "Check your input.",
     "NOT_FOUND": "Request not found.",
     "DUPLICATE_REQUEST": "An open request with the same items to this partner already exists.",
-    "ITEM_VERIFYING": "This item is being checked. Submit again after the result.",
+    "ITEM_VERIFYING": "This item is being checked. Save it again after the result.",
     "EXTENSION_USED": "An extension can be requested only once per request.",
     "EXTENSION_PAST_DUE": "The due date has passed.",
     "EXTENSION_NOT_REQUESTED": "There is no extension request to handle.",
@@ -248,41 +286,40 @@
     "rejectReasonLabel": "Rejection reason",
     "rejectReasonOptional": "Rejection reason (optional)",
     "send": "Send request",
-    "requested": "Asked {{company}} for an extension.",
+    "requested": "Asked {company} for an extension.",
     "blocked": {
       "used": "An extension can be requested only once per request.",
       "pastDue": "The due date has passed, so an extension cannot be requested."
     },
     "short": {
-      "REQUESTED": "Extension requested (until {{date}})",
-      "APPROVED": "Extended to {{date}}",
+      "REQUESTED": "Extension requested (until {date})",
+      "APPROVED": "Extended to {date}",
       "REJECTED": "Extension rejected",
       "CLOSED": "Extension request closed"
     },
     "note": {
-      "REQUESTED": "Extension requested until {{until}} ({{date}})",
-      "APPROVED": "Due date extended to {{until}} ({{date}})",
-      "REJECTED": "The extension request was rejected ({{date}})",
-      "CLOSED": "The extension request closed before a decision ({{date}})"
+      "REQUESTED": "Extension requested until {until} ({date})",
+      "APPROVED": "Due date extended to {until} ({date})",
+      "REJECTED": "The extension request was rejected ({date})",
+      "CLOSED": "The extension request closed before a decision ({date})"
     },
     "approve": "Approve extension",
     "reject": "Reject extension",
-    "approveTitle": "Approve the extension for {{company}}?",
-    "approveBody": "The due date is extended to {{date}}. The partner is notified.",
-    "rejectTitle": "Reject the extension for {{company}}?",
-    "approved": "Approved the extension for {{company}}.",
-    "rejected": "Rejected the extension for {{company}}.",
+    "approveTitle": "Approve the extension for {company}?",
+    "approveBody": "The due date is extended to {date}. The partner is notified.",
+    "rejectTitle": "Reject the extension for {company}?",
+    "approved": "Approved the extension for {company}.",
+    "rejected": "Rejected the extension for {company}.",
     "panelTitle": "Due date extension request",
     "until": "New due date (UTC)",
-    "untilHint": "Choose a date after {{due}} and on or before {{max}}.",
+    "untilHint": "Choose a date after {due} and on or before {max}.",
     "dateIssue": {
       "INVALID": "Pick a valid date.",
-      "NOT_LATER": "Pick a date after the current due date ({{due}}).",
+      "NOT_LATER": "Pick a date after the current due date ({due}).",
       "PAST": "That date has passed. Pick another date.",
-      "TOO_FAR": "You can pick a date up to {{max}}."
+      "TOO_FAR": "You can pick a date up to {max}."
     },
-    "added_one": "+{{count}} day",
-    "added_other": "+{{count}} days"
+    "added": "{count, plural, one {+# day} other {+# days}}"
   },
   "again": {
     "action": "Request again",
@@ -290,29 +327,50 @@
   },
   "editRequest": {
     "action": "Edit request",
-    "title": "Edit the request to {{company}}",
+    "title": "Edit the request to {company}",
     "note": "The partner is notified. Items already requested cannot be removed or changed.",
     "overdue": "This request is past due. Pick a new due date.",
-    "dueHint": "The current due date is {{due}}. It can only move later, up to {{max}}.",
+    "dueHint": "The current due date is {due}. It can only move later, up to {max}.",
     "items": "Items to add (optional)",
     "submit": "Send changes",
-    "done": "Updated the request to {{company}}.",
+    "done": "Updated the request to {company}.",
     "due": "New due date (UTC)",
-    "dueRange": "Pick a date from {{from}} to {{max}}."
+    "dueRange": "Pick a date from {from} to {max}."
   },
   "cancelRequest": {
     "action": "Cancel request",
-    "title": "Cancel the data request to {{company}}?",
+    "title": "Cancel the data request to {company}?",
     "body": "The partner is notified. Anything they have not submitted is deleted.",
-    "done": "Cancelled the data request to {{company}}."
+    "done": "Cancelled the data request to {company}."
   },
   "returned": {
     "action": "Request changes",
-    "title": "Request changes to the data submitted by {{company}}?",
+    "title": "Request changes to the data submitted by {company}?",
     "body": "The request goes back to awaiting submission, and the partner can correct and submit it again.",
     "reasonLabel": "Reason",
-    "done": "Requested changes to the data submitted by {{company}}.",
-    "note": "Changes requested on {{date}}"
+    "reasonHint": "Name the items to fix and what to change. The partner sees this text as written.",
+    "done": "Requested changes to the data submitted by {company}.",
+    "note": "Changes requested on {date}"
+  },
+  "dataGuide": {
+    "link": "View data request guide",
+    "title": "Data request guide",
+    "items": {
+      "title": "Choosing items",
+      "body": "Request only the documents you need from the partner. Name each item after the type of document, and use the data link for a template or instructions."
+    },
+    "required": {
+      "title": "Required and optional items",
+      "body": "Every required item needs a link before the request can be submitted. Optional items can be left empty."
+    },
+    "mismatch": {
+      "title": "When a mismatch is detected",
+      "body": "The link status shows the reason and how to fix it. Once the company that received the request saves a corrected link, it is checked again automatically. A request with a mismatch cannot be submitted."
+    },
+    "returned": {
+      "title": "When changes are requested",
+      "body": "Read the reason in the request details and edit the links of those items. Saving does not send them, so select Submit data links again."
+    }
   },
   "discard": {
     "title": "Discard this request?",

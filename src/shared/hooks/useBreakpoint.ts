@@ -40,5 +40,4 @@ const getServerSnapshot = () => null;
  * return breakpoint === null ? <CompactPlaceholder /> : <ResponsiveContent breakpoint={breakpoint} />;
  * ```
  */
-export const useBreakpoint = (): Breakpoint | null =>
-  useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+export const useBreakpoint = (): Breakpoint | null => useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);

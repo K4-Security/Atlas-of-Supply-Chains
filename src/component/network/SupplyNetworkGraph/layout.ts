@@ -1,13 +1,22 @@
 import type { SupplyStatus } from '@/constants/connection';
 
-import type { NetworkDirection } from '@/constants/network';
 import type { NetworkNode, SupplyNetwork } from '@/schema/network';
 
 /** Visible graph node after grouping and limiting the source network. */
 export type TopoNode = { x: number; y: number } & (
   | { id: string; kind: 'me'; name: string }
   | { id: string; kind: 'company'; node: NetworkNode }
-  | { id: string; kind: 'cluster'; key: string; side: NetworkNode['side']; tier: 1 | 2; status: SupplyStatus; count: number; parentName: string | null; country: string | null }
+  | {
+      id: string;
+      kind: 'cluster';
+      key: string;
+      side: NetworkNode['side'];
+      tier: 1 | 2;
+      status: SupplyStatus;
+      count: number;
+      parentName: string | null;
+      country: string | null;
+    }
 );
 export type TopoEdge = { id: string; from: string; to: string; status: SupplyStatus };
 
@@ -41,9 +50,6 @@ export const describeGroup = (network: SupplyNetwork, key: string) => {
 };
 
 const STATUS_ORDER: SupplyStatus[] = ['CONNECTED', 'REQUESTED', 'REJECTED', 'NOT_CONNECTED'];
-
-export const visibleNodes = (nodes: NetworkNode[], direction: NetworkDirection) =>
-  nodes.filter((n) => direction === 'all' || n.side === (direction === 'suppliers' ? 'DOWN' : 'UP'));
 
 export const EDGE_STYLE: Record<SupplyStatus, { stroke: string; width: number; dashes?: number[] }> = {
   CONNECTED: { stroke: 'var(--color-status-connected)', width: 6 },
@@ -106,14 +112,20 @@ export function placeNodes(items: Item[], meId: string, overview: boolean): Map<
   return pos;
 }
 
-const flow = (side: NetworkNode['side'], inner: string, outer: string) => (side === 'DOWN' ? { from: outer, to: inner } : { from: inner, to: outer });
+const flow = (side: NetworkNode['side'], inner: string, outer: string) =>
+  side === 'DOWN' ? { from: outer, to: inner } : { from: inner, to: outer };
 
 const dominantStatus = (members: NetworkNode[]): SupplyStatus => {
   const count = (s: SupplyStatus) => members.filter((m) => m.status === s).length;
   return [...STATUS_ORDER].sort((a, b) => count(b) - count(a) || STATUS_ORDER.indexOf(a) - STATUS_ORDER.indexOf(b))[0];
 };
 
-function budgeted(network: SupplyNetwork, shown: NetworkNode[], keyOf: (n: NetworkNode) => string | null, bundleTier1 = false): { nodes: TopoNode[]; edges: TopoEdge[] } {
+function budgeted(
+  network: SupplyNetwork,
+  shown: NetworkNode[],
+  keyOf: (n: NetworkNode) => string | null,
+  bundleTier1 = false,
+): { nodes: TopoNode[]; edges: TopoEdge[] } {
   const meId = network.me.id;
   const rank = (s: SupplyStatus) => STATUS_ORDER.indexOf(s);
   const groups = new Map<string, NetworkNode[]>();
@@ -130,7 +142,9 @@ function budgeted(network: SupplyNetwork, shown: NetworkNode[], keyOf: (n: Netwo
       visible -= members.length - 1;
     }
   }
-  const candidates = [...groups.entries()].filter(([k, m]) => m.length > GROUP_KEEP && !collapsed.has(k)).sort((a, b) => b[1].length - a[1].length);
+  const candidates = [...groups.entries()]
+    .filter(([k, m]) => m.length > GROUP_KEEP && !collapsed.has(k))
+    .sort((a, b) => b[1].length - a[1].length);
   for (const [k, members] of candidates) {
     if (visible <= NODE_BUDGET) break;
     collapsed.add(k);
@@ -146,7 +160,9 @@ function budgeted(network: SupplyNetwork, shown: NetworkNode[], keyOf: (n: Netwo
     const parent = byId.get(n.parentId);
     return parent ? (clusterOf(parent) ?? parent.id) : meId;
   };
-  const singles = shown.filter((n) => !clusterOf(n)).sort((a, b) => rank(a.status) - rank(b.status) || a.name.localeCompare(b.name));
+  const singles = shown
+    .filter((n) => !clusterOf(n))
+    .sort((a, b) => rank(a.status) - rank(b.status) || a.name.localeCompare(b.name));
   const clusters = [...collapsed].map((k) => {
     const members = groups.get(k)!;
     const first = members[0];
@@ -173,7 +189,18 @@ function budgeted(network: SupplyNetwork, shown: NetworkNode[], keyOf: (n: Netwo
     nodes: [
       { id: meId, kind: 'me', name: network.me.name, x: 0, y: 0 },
       ...clusters.map(
-        (c): TopoNode => ({ id: c.id, kind: 'cluster', key: c.key, side: c.side, tier: c.tier, status: c.status, count: c.count, parentName: c.parentName, country: c.country, ...at(c.id) }),
+        (c): TopoNode => ({
+          id: c.id,
+          kind: 'cluster',
+          key: c.key,
+          side: c.side,
+          tier: c.tier,
+          status: c.status,
+          count: c.count,
+          parentName: c.parentName,
+          country: c.country,
+          ...at(c.id),
+        }),
       ),
       ...singles.map((n): TopoNode => ({ id: n.id, kind: 'company', node: n, ...at(n.id) })),
     ],
@@ -184,9 +211,23 @@ function budgeted(network: SupplyNetwork, shown: NetworkNode[], keyOf: (n: Netwo
   };
 }
 
-/** Builds clustered overview or group-detail nodes and edges from the supply data. */
-export function buildTopology(network: SupplyNetwork, direction: NetworkDirection, view: GraphView): { nodes: TopoNode[]; edges: TopoEdge[] } {
-  const all = visibleNodes(network.nodes, direction);
+/** Builds clustered overview or group-detail nodes and edges, and records the time as `supply-map:layout`. */
+export function buildTopology(
+  network: SupplyNetwork,
+  all: NetworkNode[],
+  view: GraphView,
+): { nodes: TopoNode[]; edges: TopoEdge[] } {
+  const start = performance.now();
+  const topology = layoutView(network, all, view);
+  performance.measure('supply-map:layout', { start });
+  return topology;
+}
+
+function layoutView(
+  network: SupplyNetwork,
+  all: NetworkNode[],
+  view: GraphView,
+): { nodes: TopoNode[]; edges: TopoEdge[] } {
   if (view.mode === 'overview') return budgeted(network, all, groupKey, true);
 
   const members = all.filter((n) => inGroup(n, view.key));

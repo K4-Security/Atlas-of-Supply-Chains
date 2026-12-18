@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { useFormatDate } from '@/shared/hooks/useFormatDate';
 import { isGone } from '@/shared/lib/errorCause';
@@ -31,13 +31,17 @@ type QueryStateProps<T> = {
 
 /** Chooses between query content, its first-load placeholder, and a recoverable error view. */
 export function QueryState<T>({ query, ns, children, errorActions, skeleton }: QueryStateProps<T>) {
-  const { t } = useTranslation('common');
+  const t = useTranslations('common');
   const formatDate = useFormatDate();
   const { data, error } = query;
   const retry = () => void query.refetch();
 
   if (data === undefined || (error && isGone(error))) {
-    return error ? <ErrorState error={error} ns={ns} onRetry={retry} actions={errorActions} /> : (skeleton ?? <Spinner label={t('state.loading')} />);
+    return error ? (
+      <ErrorState error={error} ns={ns} onRetry={retry} actions={errorActions} />
+    ) : (
+      (skeleton ?? <Spinner label={t('state.loading')} />)
+    );
   }
   return (
     <>

@@ -1,7 +1,7 @@
 {
   "title": "Dashboard",
   "description": "See your supply chain at a glance.",
-  "updatedAt": "As of {{time}}",
+  "updatedAt": "As of {time}",
   "period": {
     "label": "Period",
     "6m": "Past 6 months",
@@ -12,11 +12,7 @@
     "connected": "Connected companies",
     "verified": "Verified companies",
     "onboardingDone": "Approved data submissions",
-    "change": "vs. previous month:",
-    "changeLine": "{{delta}} vs. previous month",
-    "up": "up",
-    "down": "down",
-    "same": "No change",
+    "changeLine": "{delta} vs. previous month",
     "failed": "Could not load."
   },
   "status": {
@@ -46,19 +42,19 @@
     },
     "status": {
       "DONE": "Completed",
-      "VERIFYING": "Under verification",
+      "VERIFYING": "Verifying",
       "MISMATCH": "Mismatch detected",
       "MISSING": "Not submitted",
       "APPROVED": "Approved",
       "PENDING": "Pending",
       "REJECTED": "Rejected"
     },
-    "count": "{{count}}",
+    "count": "{count}",
     "link": {
       "sent": "View all outgoing data requests",
       "received": "View all incoming data requests"
     },
-    "bar": "{{done}} of {{total}} items done",
+    "bar": "{done} of {total} items done",
     "action": {
       "sent": "Request data"
     },
@@ -71,33 +67,41 @@
     "title": "Data requests",
     "requestedByMe": "Outgoing requests",
     "requestedFromMe": "Incoming requests",
-    "progress": "{{done}} of {{total}} onboarded",
+    "progress": "{done} of {total} onboarded",
     "state": {
-      "IN_PROGRESS": "In progress",
-      "ALL_DONE": "Pending approval",
-      "APPROVED": "Approved"
+      "sent": {
+        "requested": "Awaiting submission",
+        "submitted": "Needs your review",
+        "returned": "Awaiting resubmission"
+      },
+      "received": {
+        "requested": "Needs your data",
+        "submitted": "Awaiting approval",
+        "returned": "Needs changes"
+      }
     },
-    "more": "Show {{count}} more",
+    "more": "Show {count} more",
     "open": "Open request",
     "hint": {
-      "requestedByMe": "Manage requests to reference partner data.",
-      "requestedFromMe": "Manage requests to reference partner data."
+      "requestedByMe": "Once a partner submits, check the links, then approve them or request changes.",
+      "requestedFromMe": "Add a link for each requested item and submit before the due date."
     },
     "detail": "View details",
     "approve": "Approve request",
     "viewAll": "View all",
     "emptySent": "No open data requests sent.",
     "emptyReceived": "No open data requests received.",
-    "moreItems_one": "+{{count}} more",
-    "moreItems_other": "+{{count}} more",
+    "moreItems": "{count, plural, one {+# more} other {+# more}}",
     "role": {
       "owner": "Data owner",
       "requester": "Requesting company"
     },
-    "doneCount_one": "{{done}} of {{count}} link added",
-    "doneCount_other": "{{done}} of {{count}} links added",
-    "doneCountSent_one": "{{done}} of {{count}} link submitted",
-    "doneCountSent_other": "{{done}} of {{count}} links submitted"
+    "doneCount": "{count, plural, one {{done} of # link added} other {{done} of # links added}}",
+    "doneCountSent": "{count, plural, one {{done} of # link submitted} other {{done} of # links submitted}}",
+    "action": {
+      "requested": "Submit data",
+      "returned": "Review requested changes"
+    }
   },
   "viewAll": "View all"
 }

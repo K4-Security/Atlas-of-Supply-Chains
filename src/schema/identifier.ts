@@ -1,6 +1,14 @@
 import { z } from 'zod';
 
-import { IDENTITY_VALIDITY, IDENTIFIER_ITEM, IDENTIFIER_ITEM_RESULT, IDENTIFIER_RUN_STATUS, IDENTIFIER_STATUS, IDENTIFIER_TRIGGER, type IdentifierItem } from '@/constants/identifier';
+import {
+  IDENTITY_VALIDITY,
+  IDENTIFIER_ITEM,
+  IDENTIFIER_ITEM_RESULT,
+  IDENTIFIER_RUN_STATUS,
+  IDENTIFIER_STATUS,
+  IDENTIFIER_TRIGGER,
+  type IdentifierItem,
+} from '@/constants/identifier';
 
 export const identifierItemSchema = z.object({
   item: z.enum(IDENTIFIER_ITEM),
@@ -51,11 +59,10 @@ export const IDENTIFIER_FORMAT: Partial<Record<IdentifierItem, RegExp>> = {
 export const identifierValueSchemaFor = (item: IdentifierItem) => {
   const format = IDENTIFIER_FORMAT[item];
   const value = item === 'LEI' ? identifierValueSchema.transform((v) => v.toUpperCase()) : identifierValueSchema;
-  return format ? value.refine((v) => v === '' || format.test(v), `identifier:format.${item}`) : value;
+  return format ? value.refine((v) => v === '' || format.test(v), `identifier.format.${item}`) : value;
 };
 
 export const identifierCheckSchema = z.object({ result: z.enum(['PASSED', 'FAILED']), reason: z.string().nullable() });
 export type IdentifierCheck = z.infer<typeof identifierCheckSchema>;
-
 
 export const VLEI_MAX = 65536;

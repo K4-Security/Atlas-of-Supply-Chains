@@ -1,9 +1,16 @@
 import { z } from 'zod';
 
-
 import { IDENTITY_VALIDITY, IDENTIFIER_STATUS } from '@/constants/identifier';
 
-import { CONNECTION_DIRECTION, CONNECTION_ROUTE, CONNECTION_TYPE, DISCLOSURE, PARTNER_RELATION, REJECTION_KIND, SUPPLY_STATUS } from '@/constants/connection';
+import {
+  CONNECTION_DIRECTION,
+  CONNECTION_ROUTE,
+  CONNECTION_TYPE,
+  DISCLOSURE,
+  PARTNER_RELATION,
+  REJECTION_KIND,
+  SUPPLY_STATUS,
+} from '@/constants/connection';
 import { optionalText, requiredText } from '@/shared/lib/schema';
 
 export const companyRefSchema = z.object({
@@ -36,9 +43,8 @@ export const connectionRowSchema = z.object({
 });
 export type ConnectionRow = z.infer<typeof connectionRowSchema>;
 
-
 export const connectionRequestBody = z
-  .object({
+  .strictObject({
     companyId: z.string().min(1),
     disclosure: z.enum(DISCLOSURE).optional(),
     type: z.enum(CONNECTION_TYPE),
@@ -47,7 +53,7 @@ export const connectionRequestBody = z
   })
   .refine((b) => b.type !== 'OTHER' || Boolean(b.otherType), { path: ['otherType'] });
 export const connectionRejectBody = z
-  .object({ kind: z.enum(REJECTION_KIND), reason: requiredText(50), message: optionalText(1000) })
+  .strictObject({ kind: z.enum(REJECTION_KIND), reason: requiredText(50), message: optionalText(1000) })
   .refine((b) => b.reason !== 'OTHER' || Boolean(b.message), { path: ['message'] });
 
 export type ConnectionRequestBody = z.input<typeof connectionRequestBody>;

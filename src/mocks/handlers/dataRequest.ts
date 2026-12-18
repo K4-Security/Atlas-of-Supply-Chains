@@ -1,7 +1,22 @@
 import { http, HttpResponse } from 'msw/http';
 
-import { dataRequestBody, dataRequestUpdateBody, dataReturnBody, dataSubmitBody, extensionRejectBody, extensionRequestBody } from '@/schema/onboarding';
-import { deadlineAt, dueBase, extensionDateIssue, isBeforeDeadline, REQUEST_ITEMS_MAX, requestStage, submitBlocker } from '@/constants/onboarding';
+import {
+  dataRequestBody,
+  dataRequestUpdateBody,
+  dataReturnBody,
+  dataSubmitBody,
+  extensionRejectBody,
+  extensionRequestBody,
+} from '@/schema/onboarding';
+import {
+  deadlineAt,
+  dueBase,
+  extensionDateIssue,
+  isBeforeDeadline,
+  REQUEST_ITEMS_MAX,
+  requestStage,
+  submitBlocker,
+} from '@/constants/onboarding';
 
 import { itemKey } from '@/lib/onboarding/itemKey';
 import { inPeriod } from '@/shared/lib/inPeriod';
@@ -9,15 +24,34 @@ import { linkCheck } from '../schemas';
 
 import { getDb, newId, saveDb } from '../db';
 import type { MockDataRequest, MockDb } from '../types';
-import { anyOf, matchesText, paginate, readListParams } from './list';
-import { api, currentConnection, errorResponse, identityValidity, partnerBlocked, readBody, requesterItem, requireMyCompany, toCompanyRef } from './utils';
+import { anyOf, compareIds, matchesText, paginate, readListParams } from './list';
+import {
+  api,
+  currentConnection,
+  errorResponse,
+  identityValidity,
+  partnerBlocked,
+  readBody,
+  requesterItem,
+  requireMyCompany,
+  toCompanyRef,
+} from './utils';
 
 /** Shapes a request for the selected partner, hiding supplier drafts from the requester. */
 export const toDataRequestRow = (db: MockDb, req: MockDataRequest, otherId: string) => {
   const other = db.companies.find((c) => c.id === otherId);
   const withdrawnName = db.withdrawn?.[otherId];
   if (!other && !withdrawnName) return null;
-  const company = other ? toCompanyRef(other) : { id: otherId, name: withdrawnName!, did: null, identifierStatus: 'UNREGISTERED' as const, validity: null, withdrawn: true };
+  const company = other
+    ? toCompanyRef(other)
+    : {
+        id: otherId,
+        name: withdrawnName!,
+        did: null,
+        identifierStatus: 'UNREGISTERED' as const,
+        validity: null,
+        withdrawn: true,
+      };
   const asRequester = otherId === req.supplierId;
   const conn = currentConnection(db, req.requesterId, req.supplierId);
   return {
@@ -32,7 +66,11 @@ export const toDataRequestRow = (db: MockDb, req: MockDataRequest, otherId: stri
     cancelledAt: req.cancelledAt ?? null,
     submittedAt: req.submittedAt ?? null,
     extension: req.extension
-      ? { ...req.extension, decidedAt: req.extension.decidedAt ?? null, rejectReason: req.extension.rejectReason ?? null }
+      ? {
+          ...req.extension,
+          decidedAt: req.extension.decidedAt ?? null,
+          rejectReason: req.extension.rejectReason ?? null,
+        }
       : null,
     canRequestExtension: canRequestExtension(req),
     returned: req.returned ?? null,
@@ -56,7 +94,11 @@ export const toDataRequestRow = (db: MockDb, req: MockDataRequest, otherId: stri
 };
 
 const DAY = 86_400_000;
-const canRequestExtension = (req: MockDataRequest) => req.status === 'OPEN' && !req.submittedAt && (!req.extension || req.extension.status === 'CLOSED') && isBeforeDeadline(req.dueDate);
+const canRequestExtension = (req: MockDataRequest) =>
+  req.status === 'OPEN' &&
+  !req.submittedAt &&
+  (!req.extension || req.extension.status === 'CLOSED') &&
+  isBeforeDeadline(req.dueDate);
 const dueOf = (dueDate: string) => {
   const left = deadlineAt(dueDate) - Date.now();
   return left <= 0 ? 'OVERDUE' : left <= 7 * DAY ? 'SOON' : 'LATER';
@@ -66,12 +108,17 @@ const listRequests = (request: Request, side: 'sent' | 'received') => {
   const db = getDb();
   const me = requireMyCompany(request, db);
   if (me instanceof Response) return me;
+  const sort = new URL(request.url).searchParams.getAll('sort');
+  if (sort.length > 1 || (sort.length === 1 && sort[0] !== 'actionRequired'))
+    return errorResponse(400, 'INVALID_INPUT');
+  const waiting = (r: Parameters<typeof requestStage>[0]) =>
+    Number(sort.length === 1 && requestStage(r) === 'SUBMITTED');
   const p = readListParams(request);
   const rows = db.dataRequests
     .filter((r) => (side === 'sent' ? r.requesterId === me.id : r.supplierId === me.id))
     .map((r) => toDataRequestRow(db, r, side === 'sent' ? r.supplierId : r.requesterId))
     .filter((r) => r !== null)
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt) || a.id.localeCompare(b.id))
+    .sort((a, b) => waiting(b) - waiting(a) || b.createdAt.localeCompare(a.createdAt) || compareIds(a.id, b.id))
     .filter(
       (r) =>
         matchesText(p.q, r.company.name, r.message, ...r.items.flatMap((i) => [i.name, i.value])) &&
@@ -81,12 +128,15 @@ const listRequests = (request: Request, side: 'sent' | 'received') => {
         anyOf(p.list('period'), (v) => inPeriod(r.createdAt, v, true)),
     );
   return HttpResponse.json(
-    paginate(rows, p, { getId: (r) => r.id, defaultTab: 'open', tabs: { open: (r) => r.status === 'OPEN', closed: (r) => r.status !== 'OPEN' } }),
+    paginate(rows, p, {
+      getId: (r) => r.id,
+      defaultTab: 'open',
+      tabs: { open: (r) => r.status === 'OPEN', closed: (r) => r.status !== 'OPEN' },
+    }),
   );
 };
 
-
-// Use deterministic markers to demonstrate verification failures without fetching submitted links.
+// TODO(demo): Demo-only keyword rule for submitted links; production checks the linked content.
 const MISMATCH_MARKS = ['mismatch', 'invalid', 'fail', 'bad', 'old'];
 
 const closeExtension = (req: MockDataRequest, at: string) => {
@@ -111,7 +161,14 @@ const itemSetKey = (rows: ItemKeyRow[]) => JSON.stringify(rows.map(itemKey).sort
 // Ignore item order so equivalent open requests cannot be submitted twice.
 const openDuplicate = (db: MockDb, requesterId: string, supplierId: string, rows: ItemKeyRow[], exceptId?: string) => {
   const key = itemSetKey(rows);
-  return db.dataRequests.some((r) => r.id !== exceptId && r.requesterId === requesterId && r.supplierId === supplierId && r.status === 'OPEN' && itemSetKey(r.items) === key);
+  return db.dataRequests.some(
+    (r) =>
+      r.id !== exceptId &&
+      r.requesterId === requesterId &&
+      r.supplierId === supplierId &&
+      r.status === 'OPEN' &&
+      itemSetKey(r.items) === key,
+  );
 };
 
 /**
@@ -122,9 +179,11 @@ const openDuplicate = (db: MockDb, requesterId: string, supplierId: string, rows
  */
 export const dataRequestHandlers = [
   http.put(api('/data-requests/:id/items/:itemId/draft'), async ({ params, request }) => {
+    const db = getDb();
+    const me = requireMyCompany(request, db);
+    if (me instanceof Response) return me;
     const body = await readBody(request, dataSubmitBody);
     if (body instanceof Response) return body;
-    const db = getDb(); const me = requireMyCompany(request, db); if (me instanceof Response) return me;
     const req = db.dataRequests.find((r) => r.id === params.id && r.supplierId === me.id);
     const item = req?.items.find((i) => i.id === params.itemId);
     if (!req || !item) return errorResponse(404, 'NOT_FOUND');
@@ -156,10 +215,13 @@ export const dataRequestHandlers = [
       current.reason = linkIssue ?? (mismatches ? 'VALUE_MISMATCH' : undefined);
       saveDb();
     }, 800);
-    saveDb(); return HttpResponse.json(toDataRequestRow(db, req, req.requesterId));
+    saveDb();
+    return HttpResponse.json(toDataRequestRow(db, req, req.requesterId));
   }),
   http.delete(api('/data-requests/:id/items/:itemId/draft'), ({ params, request }) => {
-    const db = getDb(); const me = requireMyCompany(request, db); if (me instanceof Response) return me;
+    const db = getDb();
+    const me = requireMyCompany(request, db);
+    if (me instanceof Response) return me;
     const req = db.dataRequests.find((r) => r.id === params.id && r.supplierId === me.id);
     const item = req?.items.find((i) => i.id === params.itemId);
     if (!req || !item) return errorResponse(404, 'NOT_FOUND');
@@ -171,12 +233,20 @@ export const dataRequestHandlers = [
     if (blocked) return blocked;
     if (item.required) return errorResponse(409, 'ITEM_REQUIRED');
     if (item.status === 'VERIFYING') return errorResponse(409, 'ITEM_VERIFYING');
-    Object.assign(item, { status: 'MISSING', method: undefined, value: undefined, reason: undefined, updatedAt: undefined });
+    Object.assign(item, {
+      status: 'MISSING',
+      method: undefined,
+      value: undefined,
+      reason: undefined,
+      updatedAt: undefined,
+    });
     saveDb();
     return HttpResponse.json(toDataRequestRow(db, req, req.requesterId));
   }),
   http.post(api('/data-requests/:id/submit'), ({ params, request }) => {
-    const db = getDb(); const me = requireMyCompany(request, db); if (me instanceof Response) return me;
+    const db = getDb();
+    const me = requireMyCompany(request, db);
+    if (me instanceof Response) return me;
     const req = db.dataRequests.find((r) => r.id === params.id && r.supplierId === me.id);
     if (!req) return errorResponse(404, 'NOT_FOUND');
     if (me.identifierStatus !== 'VERIFIED') return errorResponse(403, 'IDENTIFIER_VERIFICATION_REQUIRED');
@@ -184,7 +254,7 @@ export const dataRequestHandlers = [
     const blocked = partnerBlocked(db, req.requesterId);
     if (blocked) return blocked;
     const blocker = submitBlocker(req);
-    if (blocker) return errorResponse(409, blocker === 'LOCKED' ? 'REQUEST_LOCKED' : 'SUBMIT_' + blocker);
+    if (blocker) return errorResponse(409, blocker === 'LOCKED' ? 'REQUEST_LOCKED' : `SUBMIT_${blocker}`);
     const now = Date.now();
     if (!isBeforeDeadline(req.dueDate, now)) return errorResponse(409, 'SUBMIT_PAST_DUE');
     const at = new Date(now).toISOString();
@@ -192,19 +262,34 @@ export const dataRequestHandlers = [
     delete req.returned;
     closeExtension(req, at);
     for (const item of req.items) {
-      item.submitted = { status: item.status, method: item.method, value: item.value, reason: item.reason, updatedAt: item.updatedAt, resubmissionCount: item.resubmissionCount };
+      item.submitted = {
+        status: item.status,
+        method: item.method,
+        value: item.value,
+        reason: item.reason,
+        updatedAt: item.updatedAt,
+        resubmissionCount: item.resubmissionCount,
+      };
     }
     db.notifications.push({
-      id: newId('noti'), recipientCompanyId: req.requesterId, kind: 'DATA_SUBMITTED', subjectCompanyId: me.id, subjectName: me.name,
-      target: { type: 'SENT_DATA', id: req.id }, read: false, createdAt: at,
+      id: newId('noti'),
+      recipientCompanyId: req.requesterId,
+      kind: 'DATA_SUBMITTED',
+      subjectCompanyId: me.id,
+      subjectName: me.name,
+      target: { type: 'SENT_DATA', id: req.id },
+      read: false,
+      createdAt: at,
     });
     saveDb();
     return HttpResponse.json(toDataRequestRow(db, req, req.requesterId));
   }),
   http.put(api('/data-requests/:id'), async ({ params, request }) => {
+    const db = getDb();
+    const me = requireMyCompany(request, db);
+    if (me instanceof Response) return me;
     const body = await readBody(request, dataRequestUpdateBody);
     if (body instanceof Response) return body;
-    const db = getDb(); const me = requireMyCompany(request, db); if (me instanceof Response) return me;
     const req = db.dataRequests.find((r) => r.id === params.id && r.requesterId === me.id);
     if (!req) return errorResponse(404, 'NOT_FOUND');
     if (req.status !== 'OPEN') return errorResponse(409, 'REQUEST_LOCKED');
@@ -215,18 +300,37 @@ export const dataRequestHandlers = [
     if (blocked) return blocked;
     const { dueDate } = body;
     if (dueDate !== undefined && dueDate <= req.dueDate) return errorResponse(422, 'DUE_NOT_LATER');
-    if (dueDate !== undefined && extensionDateIssue(dueDate, dueBase(req.dueDate))) return errorResponse(422, 'DUE_OUT_OF_RANGE');
+    if (dueDate !== undefined && extensionDateIssue(dueDate, dueBase(req.dueDate)))
+      return errorResponse(422, 'DUE_OUT_OF_RANGE');
     if (dueDate === undefined && !isBeforeDeadline(req.dueDate)) return errorResponse(409, 'DUE_REQUIRED');
     const existing = new Set(req.items.map(itemKey));
     const items = body.items ?? [];
     if (req.items.length + items.length > REQUEST_ITEMS_MAX) return errorResponse(400, 'INVALID_INPUT');
     if (items.some((i) => existing.has(itemKey(i)))) return errorResponse(409, 'DUPLICATE_ITEM');
-    if (items.length > 0 && openDuplicate(db, me.id, req.supplierId, [...req.items, ...items], req.id)) return errorResponse(409, 'DUPLICATE_REQUEST');
+    if (items.length > 0 && openDuplicate(db, me.id, req.supplierId, [...req.items, ...items], req.id))
+      return errorResponse(409, 'DUPLICATE_REQUEST');
     const at = new Date().toISOString();
     const tell = (kind: 'DATA_ITEMS_ADDED' | 'DATA_REQUEST_UPDATED', result?: string) =>
-      db.notifications.push({ id: newId('noti'), recipientCompanyId: req.supplierId, kind, subjectCompanyId: me.id, subjectName: me.name, result, target: { type: 'RECEIVED_DATA', id: req.id }, read: false, createdAt: at });
+      db.notifications.push({
+        id: newId('noti'),
+        recipientCompanyId: req.supplierId,
+        kind,
+        subjectCompanyId: me.id,
+        subjectName: me.name,
+        result,
+        target: { type: 'RECEIVED_DATA', id: req.id },
+        read: false,
+        createdAt: at,
+      });
     for (const i of items) {
-      req.items.push({ id: newId('item'), name: i.sampleCode ?? i.name.trim(), sampleCode: i.sampleCode, guideUrl: i.guideUrl, required: i.required, status: 'MISSING' });
+      req.items.push({
+        id: newId('item'),
+        name: i.sampleCode ?? i.name.trim(),
+        sampleCode: i.sampleCode,
+        guideUrl: i.guideUrl,
+        required: i.required,
+        status: 'MISSING',
+      });
     }
     if (items.length > 0) tell('DATA_ITEMS_ADDED', String(items.length));
     const message = body.message === undefined ? req.message : body.message || undefined;
@@ -240,7 +344,9 @@ export const dataRequestHandlers = [
     return HttpResponse.json(toDataRequestRow(db, req, req.supplierId));
   }),
   http.post(api('/data-requests/:id/cancel'), ({ params, request }) => {
-    const db = getDb(); const me = requireMyCompany(request, db); if (me instanceof Response) return me;
+    const db = getDb();
+    const me = requireMyCompany(request, db);
+    if (me instanceof Response) return me;
     const req = db.dataRequests.find((r) => r.id === params.id && r.requesterId === me.id);
     if (!req) return errorResponse(404, 'NOT_FOUND');
     if (req.status !== 'OPEN') return errorResponse(409, 'REQUEST_LOCKED');
@@ -250,16 +356,36 @@ export const dataRequestHandlers = [
     req.cancelledAt = at;
     closeExtension(req, at);
     for (const item of req.items) {
-      Object.assign(item, item.submitted ?? { status: 'MISSING', method: undefined, value: undefined, reason: undefined, updatedAt: undefined });
+      Object.assign(
+        item,
+        item.submitted ?? {
+          status: 'MISSING',
+          method: undefined,
+          value: undefined,
+          reason: undefined,
+          updatedAt: undefined,
+        },
+      );
     }
-    db.notifications.push({ id: newId('noti'), recipientCompanyId: req.supplierId, kind: 'DATA_REQUEST_CANCELLED', subjectCompanyId: me.id, subjectName: me.name, target: { type: 'RECEIVED_DATA', id: req.id }, read: false, createdAt: at });
+    db.notifications.push({
+      id: newId('noti'),
+      recipientCompanyId: req.supplierId,
+      kind: 'DATA_REQUEST_CANCELLED',
+      subjectCompanyId: me.id,
+      subjectName: me.name,
+      target: { type: 'RECEIVED_DATA', id: req.id },
+      read: false,
+      createdAt: at,
+    });
     saveDb();
     return HttpResponse.json(toDataRequestRow(db, req, req.supplierId));
   }),
   http.post(api('/data-requests/:id/return'), async ({ params, request }) => {
+    const db = getDb();
+    const me = requireMyCompany(request, db);
+    if (me instanceof Response) return me;
     const body = await readBody(request, dataReturnBody);
     if (body instanceof Response) return body;
-    const db = getDb(); const me = requireMyCompany(request, db); if (me instanceof Response) return me;
     const req = db.dataRequests.find((r) => r.id === params.id && r.requesterId === me.id);
     if (!req) return errorResponse(404, 'NOT_FOUND');
     if (req.status !== 'OPEN') return errorResponse(409, 'REQUEST_LOCKED');
@@ -268,14 +394,25 @@ export const dataRequestHandlers = [
     const at = new Date().toISOString();
     req.submittedAt = undefined;
     req.returned = { reason: body.reason, at };
-    db.notifications.push({ id: newId('noti'), recipientCompanyId: req.supplierId, kind: 'DATA_RETURNED', subjectCompanyId: me.id, subjectName: me.name, target: { type: 'RECEIVED_DATA', id: req.id }, read: false, createdAt: at });
+    db.notifications.push({
+      id: newId('noti'),
+      recipientCompanyId: req.supplierId,
+      kind: 'DATA_RETURNED',
+      subjectCompanyId: me.id,
+      subjectName: me.name,
+      target: { type: 'RECEIVED_DATA', id: req.id },
+      read: false,
+      createdAt: at,
+    });
     saveDb();
     return HttpResponse.json(toDataRequestRow(db, req, req.supplierId));
   }),
   http.post(api('/data-requests/:id/extension'), async ({ params, request }) => {
+    const db = getDb();
+    const me = requireMyCompany(request, db);
+    if (me instanceof Response) return me;
     const body = await readBody(request, extensionRequestBody);
     if (body instanceof Response) return body;
-    const db = getDb(); const me = requireMyCompany(request, db); if (me instanceof Response) return me;
     const req = db.dataRequests.find((r) => r.id === params.id && r.supplierId === me.id);
     if (!req) return errorResponse(404, 'NOT_FOUND');
     if (req.status !== 'OPEN') return errorResponse(409, 'REQUEST_LOCKED');
@@ -285,15 +422,30 @@ export const dataRequestHandlers = [
     if (!isBeforeDeadline(req.dueDate)) return errorResponse(409, 'EXTENSION_PAST_DUE');
     const issue = extensionDateIssue(body.until, req.dueDate);
     if (issue) return errorResponse(422, `EXTENSION_DATE_${issue}`);
-    req.extension = { until: body.until, reason: body.reason, status: 'REQUESTED', requestedAt: new Date().toISOString() };
+    req.extension = {
+      until: body.until,
+      reason: body.reason,
+      status: 'REQUESTED',
+      requestedAt: new Date().toISOString(),
+    };
     db.notifications.push({
-      id: newId('noti'), recipientCompanyId: req.requesterId, kind: 'EXTENSION_REQUESTED', subjectCompanyId: me.id, subjectName: me.name,
-      result: body.until, target: { type: 'SENT_DATA', id: req.id }, read: false, createdAt: req.extension.requestedAt,
+      id: newId('noti'),
+      recipientCompanyId: req.requesterId,
+      kind: 'EXTENSION_REQUESTED',
+      subjectCompanyId: me.id,
+      subjectName: me.name,
+      result: body.until,
+      target: { type: 'SENT_DATA', id: req.id },
+      read: false,
+      createdAt: req.extension.requestedAt,
     });
     saveDb();
     return HttpResponse.json(toDataRequestRow(db, req, req.requesterId));
   }),
   http.post(api('/data-requests/:id/extension/:decision'), async ({ params, request }) => {
+    const db = getDb();
+    const me = requireMyCompany(request, db);
+    if (me instanceof Response) return me;
     const decision = params.decision;
     if (decision !== 'approve' && decision !== 'reject') return errorResponse(404, 'NOT_FOUND');
     let rejectReason: string | undefined;
@@ -302,19 +454,31 @@ export const dataRequestHandlers = [
       if (body instanceof Response) return body;
       rejectReason = body.reason || undefined;
     }
-    const db = getDb(); const me = requireMyCompany(request, db); if (me instanceof Response) return me;
     const req = db.dataRequests.find((r) => r.id === params.id && r.requesterId === me.id);
     if (!req) return errorResponse(404, 'NOT_FOUND');
     if (req.status !== 'OPEN') return errorResponse(409, 'REQUEST_LOCKED');
     if (req.extension?.status !== 'REQUESTED') return errorResponse(409, 'EXTENSION_NOT_REQUESTED');
     if (me.identifierStatus !== 'VERIFIED') return errorResponse(403, 'IDENTIFIER_VERIFICATION_REQUIRED');
-    if (decision === 'approve' && extensionDateIssue(req.extension.until, req.dueDate)) return errorResponse(409, 'EXTENSION_DATE_PAST');
+    if (decision === 'approve' && extensionDateIssue(req.extension.until, req.dueDate))
+      return errorResponse(409, 'EXTENSION_DATE_PAST');
     const at = new Date().toISOString();
-    req.extension = { ...req.extension, status: decision === 'approve' ? 'APPROVED' : 'REJECTED', decidedAt: at, rejectReason };
+    req.extension = {
+      ...req.extension,
+      status: decision === 'approve' ? 'APPROVED' : 'REJECTED',
+      decidedAt: at,
+      rejectReason,
+    };
     if (decision === 'approve') req.dueDate = req.extension.until;
     db.notifications.push({
-      id: newId('noti'), recipientCompanyId: req.supplierId, kind: 'EXTENSION_RESULT', subjectCompanyId: me.id, subjectName: me.name,
-      result: req.extension.status, target: { type: 'RECEIVED_DATA', id: req.id }, read: false, createdAt: at,
+      id: newId('noti'),
+      recipientCompanyId: req.supplierId,
+      kind: 'EXTENSION_RESULT',
+      subjectCompanyId: me.id,
+      subjectName: me.name,
+      result: req.extension.status,
+      target: { type: 'RECEIVED_DATA', id: req.id },
+      read: false,
+      createdAt: at,
     });
     saveDb();
     return HttpResponse.json(toDataRequestRow(db, req, req.supplierId));
@@ -322,7 +486,9 @@ export const dataRequestHandlers = [
   http.get(api('/data-requests/sent'), ({ request }) => listRequests(request, 'sent')),
   http.get(api('/data-requests/received'), ({ request }) => listRequests(request, 'received')),
   http.get(api('/data-requests/:id'), ({ params, request }) => {
-    const db = getDb(); const me = requireMyCompany(request, db); if (me instanceof Response) return me;
+    const db = getDb();
+    const me = requireMyCompany(request, db);
+    if (me instanceof Response) return me;
     const req = db.dataRequests.find((r) => r.id === params.id && (r.requesterId === me.id || r.supplierId === me.id));
     if (!req) return errorResponse(404, 'NOT_FOUND');
     return HttpResponse.json(toDataRequestRow(db, req, req.requesterId === me.id ? req.supplierId : req.requesterId));
@@ -368,7 +534,12 @@ export const dataRequestHandlers = [
 
     const { supplierId, items, dueDate, message } = body;
     if (extensionDateIssue(dueDate, dueBase(null))) return errorResponse(422, 'DUE_OUT_OF_RANGE');
-    const list = items.map((i) => ({ name: i.sampleCode ?? i.name, sampleCode: i.sampleCode, guideUrl: i.guideUrl, required: i.required }));
+    const list = items.map((i) => ({
+      name: i.sampleCode ?? i.name,
+      sampleCode: i.sampleCode,
+      guideUrl: i.guideUrl,
+      required: i.required,
+    }));
     const supplier = db.companies.find((c) => c.id === supplierId);
     const connected = supplierId !== me.id && currentConnection(db, me.id, supplierId)?.status === 'CONNECTED';
     if (!supplier || !connected) return errorResponse(409, 'PARTNER_NOT_CONNECTED');
@@ -384,7 +555,14 @@ export const dataRequestHandlers = [
       message: message?.trim() || undefined,
       createdAt: new Date().toISOString(),
       status: 'OPEN',
-      items: list.map((i) => ({ id: newId('item'), name: i.name, sampleCode: i.sampleCode, guideUrl: i.guideUrl, required: i.required, status: 'MISSING' })),
+      items: list.map((i) => ({
+        id: newId('item'),
+        name: i.name,
+        sampleCode: i.sampleCode,
+        guideUrl: i.guideUrl,
+        required: i.required,
+        status: 'MISSING',
+      })),
     };
     db.dataRequests.push(created);
     db.notifications.push({

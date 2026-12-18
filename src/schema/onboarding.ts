@@ -3,12 +3,21 @@ import { z } from 'zod';
 import { SUPPLY_STATUS } from '@/constants/connection';
 import { IDENTITY_VALIDITY, IDENTIFIER_STATUS } from '@/constants/identifier';
 
-import { DATA_METHOD, DATA_STATUS, EXTENSION_STATUS, ITEM_NAME_MAX, isHttpsLink, LINK_MAX, REQUEST_ITEMS_MAX, REQUEST_STATUS, SAMPLE_DATA_ITEMS } from '@/constants/onboarding';
+import {
+  DATA_METHOD,
+  DATA_STATUS,
+  EXTENSION_STATUS,
+  ITEM_NAME_MAX,
+  isHttpsLink,
+  LINK_MAX,
+  REQUEST_ITEMS_MAX,
+  REQUEST_STATUS,
+  SAMPLE_DATA_ITEMS,
+} from '@/constants/onboarding';
 import { itemKey } from '@/lib/onboarding/itemKey';
-import { optionalText, requiredText } from '@/shared/lib/schema';
+import { optionalLongText, requiredLongText } from '@/shared/lib/schema';
 
 export { DATA_METHOD };
-
 
 export const dataItemSchema = z.object({
   id: z.string(),
@@ -46,7 +55,14 @@ export const dataRequestSchema = z.object({
   returned: z.object({ reason: z.string(), at: z.string() }).nullable().default(null),
   items: z.array(dataItemSchema),
   extension: z
-    .object({ until: z.string(), reason: z.string(), status: z.enum(EXTENSION_STATUS), requestedAt: z.string(), decidedAt: z.string().nullable(), rejectReason: z.string().nullable() })
+    .object({
+      until: z.string(),
+      reason: z.string(),
+      status: z.enum(EXTENSION_STATUS),
+      requestedAt: z.string(),
+      decidedAt: z.string().nullable(),
+      rejectReason: z.string().nullable(),
+    })
     .nullable(),
   canRequestExtension: z.boolean(),
 });
@@ -60,28 +76,40 @@ export type ReturnDataRequestInput = DataReturnBody & { requestId: string };
 export type RequestExtensionInput = ExtensionRequestBody & { requestId: string };
 export type RejectExtensionInput = ExtensionRejectBody & { requestId: string };
 
-
-const linkText = z.string().trim().max(LINK_MAX).refine(isHttpsLink);
+const linkText = z
+  .string()
+  .trim()
+  .refine((v) => v.length <= LINK_MAX && isHttpsLink(v));
 const requestItems = z
-  .array(z.object({ name: requiredText(ITEM_NAME_MAX), sampleCode: z.enum(SAMPLE_DATA_ITEMS).optional(), guideUrl: linkText.optional(), required: z.boolean() }))
+  .array(
+    z.strictObject({
+      name: requiredLongText(ITEM_NAME_MAX),
+      sampleCode: z.enum(SAMPLE_DATA_ITEMS).optional(),
+      guideUrl: linkText.optional(),
+      required: z.boolean(),
+    }),
+  )
   .min(1)
   .max(REQUEST_ITEMS_MAX)
   .refine((items) => new Set(items.map(itemKey)).size === items.length);
 const dueDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
-export const dataRequestBody = z.object({
+export const dataRequestBody = z.strictObject({
   supplierId: z.string().min(1),
   items: requestItems,
   dueDate,
-  message: optionalText(1000),
+  message: optionalLongText(1000),
 });
 export const dataRequestUpdateBody = z
-  .object({ items: requestItems.optional(), dueDate: dueDate.optional(), message: optionalText(1000) })
+  .strictObject({ items: requestItems.optional(), dueDate: dueDate.optional(), message: optionalLongText(1000) })
   .refine((b) => b.items !== undefined || b.dueDate !== undefined || b.message !== undefined);
-export const dataReturnBody = z.object({ reason: requiredText(200) });
-export const dataSubmitBody = z.object({ method: z.enum(DATA_METHOD), value: linkText });
+export const dataReturnBody = z.strictObject({ reason: requiredLongText(200) });
+export const dataSubmitBody = z.strictObject({ method: z.enum(DATA_METHOD), value: linkText });
 
-export const extensionRequestBody = z.object({ until: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), reason: requiredText(200) });
-export const extensionRejectBody = z.object({ reason: optionalText(200) });
+export const extensionRequestBody = z.strictObject({
+  until: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  reason: requiredLongText(200),
+});
+export const extensionRejectBody = z.strictObject({ reason: optionalLongText(200) });
 export type DataRequestBody = z.input<typeof dataRequestBody>;
 export type DataSubmitBody = z.input<typeof dataSubmitBody>;
 export type DataRequestUpdateBody = z.input<typeof dataRequestUpdateBody>;

@@ -1,19 +1,31 @@
 import { BUSINESS_EXAMPLE, businessNumberCheckDigit } from '@/constants/company';
 
-/** Enables demo credentials and sample company fields in the authentication forms. */
+// TODO(demo): Demo-only; set to false before production so the forms start empty.
 export const DEMO_PREFILL = true;
 
-/** The K4SECURITY demo account uses a plain sign-in ID. */
+// TODO(demo): Demo-only guest / guest account; remove before production.
 export const GUEST_LOGIN = { email: 'guest', password: 'guest' };
 
-/** Demo sign-ups use guest2, guest3, ... as the sign-in id; the Go API accepts the same pattern. */
+// TODO(demo): Demo-only operator sign-in for local and demo servers; real operators come from server settings.
+export const DEMO_ADMIN_LOGIN = { loginId: 'admin', password: 'admin' };
+
+// TODO(demo): Demo-only guide partner that the mock API accepts at once; choose a real partner before production.
+export const TUTORIAL_PARTNER = { id: 'company-guest', name: 'K4SECURITY' } as const;
+
+// TODO(demo): Demo-only guest2, guest3, ... sign-in IDs (the Go API accepts them too); remove before production.
 export const DEMO_GUEST_ID = /^guest\d+$/;
 
-/** A guest id may use itself as the password (guest2 / guest2); every other account follows the password rule. */
-export const isDemoGuestPassword = (id: string, password: string) => DEMO_GUEST_ID.test(id.trim()) && password === id.trim();
+// TODO(demo): Demo-only password exception (guest2 / guest2); remove before production.
+export const isDemoGuestPassword = (id: string, password: string) =>
+  DEMO_GUEST_ID.test(id.trim()) && password === id.trim();
+
+/** Returns the password for a changed sign-in ID: a guest password follows a guest ID, anything else stays. */
+export const followGuestId = (id: string, password: string) =>
+  DEMO_PREFILL && DEMO_GUEST_ID.test(id.trim()) && DEMO_GUEST_ID.test(password) ? id.trim() : password;
 
 /** Returns the next demo guest ID, or null for a non-demo ID. */
-export const nextDemoGuestId = (id: string) => (DEMO_GUEST_ID.test(id) ? `guest${Number(id.slice('guest'.length)) + 1}` : null);
+export const nextDemoGuestId = (id: string) =>
+  DEMO_GUEST_ID.test(id) ? `guest${Number(id.slice('guest'.length)) + 1}` : null;
 
 export const DEMO_COMPANY = {
   name: 'SOULBRAIN',
@@ -37,3 +49,25 @@ export const demoRegistration = () => {
   }
   return { email: FIRST_DEMO_GUEST_ID, password: FIRST_DEMO_GUEST_ID, businessNumber };
 };
+
+// TODO(demo): Demo-only. Sentences stored in the demo data, with their common.demoMessage keys; remove before production.
+export const DEMO_MESSAGES = new Map([
+  ['We’d like to connect so we can request data references from your company.', 'connect'],
+  [
+    'We source etching chemicals from you and would like to connect.\nWe need carbon footprint and origin data.',
+    'connectEtching',
+  ],
+  ['We are looking for a second source of security sensor modules.', 'connectSensor'],
+  ['We need a second source of board-to-board connectors for the camera module.', 'connectConnector'],
+  [
+    'We plan to mount your camera modules on our inspection drones.\nWe will need carbon footprint and origin data.',
+    'connectDrone',
+  ],
+  ['We are not sourcing this material at the moment.', 'rejectSourcing'],
+  ['We are not supplying cover glass for this product line.', 'rejectCoverGlass'],
+  ['Please describe the scope of cooperation and the data items you need.', 'needsScope'],
+  ['Please tell us which adhesive grades and data items you need.', 'needsAdhesive'],
+  ['We need the following data to calculate our product carbon footprint.', 'dataFootprint'],
+  ['We are waiting for composition data from our own supplier.', 'extendSupplier'],
+  ['Our cell supplier is still preparing the composition sheet.', 'extendCell'],
+] as const);

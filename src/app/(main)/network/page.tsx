@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
 
-import { fixedT } from '@/i18n/config';
+import { getTranslations } from 'next-intl/server';
 import { FreshOnNavigate } from '@/shared/ui/FreshOnNavigate';
 import { NetworkMapPage } from '@/component/network/NetworkMapPage';
 
-export const metadata: Metadata = { title: fixedT('network')('title') };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('network');
+  return { title: t('title') };
+}
 
 export default function Page() {
   return (

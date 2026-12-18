@@ -1,4 +1,11 @@
-import { useInfiniteQuery, useMutation, useMutationState, useQuery, useQueryClient, type InfiniteData } from '@tanstack/react-query';
+import {
+  useInfiniteQuery,
+  useMutation,
+  useMutationState,
+  useQuery,
+  useQueryClient,
+  type InfiniteData,
+} from '@tanstack/react-query';
 
 import { closeChat, getChats, getChatThread, markChatRead, reopenChat, sendChatMessage } from '@/api/chat';
 import type { ChatList, ChatStatus, ChatThread } from '@/schema/chat';
@@ -13,11 +20,14 @@ function markVisibleChats(data: InfiniteData<ChatList>, reads: ChatRead[]) {
   const readIds = new Map(reads.map((read) => [read.conversationId, read.lastReadMessageId]));
   const matches = (item: ChatList['items'][number]) =>
     readIds.has(item.conversationId) && readIds.get(item.conversationId) === item.lastMessage?.id;
-  const count = data.pages.flatMap((page) => page.items).filter(matches).reduce((sum, item) => sum + item.unreadCount, 0);
+  const count = data.pages
+    .flatMap((page) => page.items)
+    .filter(matches)
+    .reduce((sum, item) => sum + item.unreadCount, 0);
   return data.pages.map((page) => ({
     ...page,
     unreadCount: page.unreadCount === undefined ? undefined : Math.max(0, page.unreadCount - count),
-    items: page.items.map((item) => matches(item) ? { ...item, unreadCount: 0 } : item),
+    items: page.items.map((item) => (matches(item) ? { ...item, unreadCount: 0 } : item)),
   }));
 }
 
@@ -36,7 +46,7 @@ export function useChatsQuery(status: ChatStatus = 'ACTIVE') {
     getNextPageParam: (last) => last.nextCursor ?? undefined,
     refetchInterval: status === 'ACTIVE' && pending.length === 0 ? 30_000 : false,
   });
-  const pages = (query.data && pending.length ? markVisibleChats(query.data, pending) : query.data?.pages);
+  const pages = query.data && pending.length ? markVisibleChats(query.data, pending) : query.data?.pages;
   return {
     ...query,
     data: pages && {
@@ -64,13 +74,15 @@ export const useSendChatMessageMutation = (companyId: string) => {
       await queryClient.cancelQueries({ queryKey: threadKey(companyId) });
       queryClient.setQueryData<ChatThread>(threadKey(companyId), (thread) =>
         thread && !thread.messages.some((item) => item.id === message.id)
-          ? { ...thread, conversationId: message.conversationId, messages: [...thread.messages, message] } : thread,
+          ? { ...thread, conversationId: message.conversationId, messages: [...thread.messages, message] }
+          : thread,
       );
       void queryClient.invalidateQueries({ queryKey: listKey });
     },
     // A 409 means the room was closed or the connection ended meanwhile; reload the thread to show why.
     onError: (error) => {
-      if (error instanceof ApiError && error.status === 409) void queryClient.invalidateQueries({ queryKey: threadKey(companyId) });
+      if (error instanceof ApiError && error.status === 409)
+        void queryClient.invalidateQueries({ queryKey: threadKey(companyId) });
     },
   });
 };
@@ -83,8 +95,9 @@ export const useMarkChatReadMutation = (onError: (error: unknown) => void) => {
     mutationFn: markChatRead,
     onSuccess: async (_, read) => {
       await queryClient.cancelQueries({ queryKey: listKey });
-      queryClient.setQueriesData<InfiniteData<ChatList>>({ queryKey: listKey }, (data) =>
-        data && { ...data, pages: markVisibleChats(data, [read]) },
+      queryClient.setQueriesData<InfiniteData<ChatList>>(
+        { queryKey: listKey },
+        (data) => data && { ...data, pages: markVisibleChats(data, [read]) },
       );
     },
     onError,
@@ -101,10 +114,16 @@ export const useMarkChatReadMutation = (onError: (error: unknown) => void) => {
 
 export const useCloseChatMutation = () => {
   const queryClient = useQueryClient();
-  return useMutation({ mutationFn: closeChat, onSuccess: () => queryClient.invalidateQueries({ queryKey: chatsQueryKey }) });
+  return useMutation({
+    mutationFn: closeChat,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: chatsQueryKey }),
+  });
 };
 
 export const useReopenChatMutation = () => {
   const queryClient = useQueryClient();
-  return useMutation({ mutationFn: reopenChat, onSuccess: () => queryClient.invalidateQueries({ queryKey: chatsQueryKey }) });
+  return useMutation({
+    mutationFn: reopenChat,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: chatsQueryKey }),
+  });
 };

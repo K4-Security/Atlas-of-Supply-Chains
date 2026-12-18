@@ -1,6 +1,11 @@
 import { create } from 'zustand';
 
-type OpenOptions = { partnerId?: string | null; fromId?: string | null; onSent?: (requestId: string) => void; onClose?: () => void };
+type OpenOptions = {
+  partnerId?: string | null;
+  fromId?: string | null;
+  onSent?: (requestId: string) => void;
+  onClose?: () => void;
+};
 
 type DataRequestModalState = {
   open: boolean;

@@ -29,7 +29,14 @@ const toKoreanShape = (o: CheckOutcome): BusinessCheckResult => ({
 
 /** Maps a mock Korean registration check to the legacy response, including ERROR for unavailable checks. */
 export const checkBusinessNumber = async (input: BusinessCheckInput): Promise<BusinessCheckResult> =>
-  toKoreanShape(await checkCompanyNumber({ country: 'KR', number: input.businessNumber, representativeName: input.representativeName, openingDate: input.openingDate }));
+  toKoreanShape(
+    await checkCompanyNumber({
+      country: 'KR',
+      number: input.businessNumber,
+      representativeName: input.representativeName,
+      openingDate: input.openingDate,
+    }),
+  );
 
 /**
  * Handles mock business registration prechecks.

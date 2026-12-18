@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { DisclosureSelect } from '@/component/company/DisclosureSelect';
 import { useMyCompanyQuery, useSetDisclosureMutation } from '@/query/company';
@@ -17,7 +17,6 @@ import { Skeleton } from '@/shared/ui/Skeleton';
 import { StatusChip } from '@/shared/ui/StatusChip';
 import { useToastStore } from '@/shared/ui/Toast';
 import { UrlParams, type FocusParams } from '@/shared/ui/UrlParams';
-import { VerifiedIcon } from '@/shared/ui/icons';
 import { IdentifierHistoryTable, IdentityVerification } from '@/component/identifier/VerificationPage';
 
 import { businessNumberRule } from '@/lib/company/businessNumber';
@@ -28,7 +27,8 @@ import { CancelRegistration } from './CancelRegistration';
 import styles from './CompanyInfoPage.module.css';
 
 export function CompanyInfoPage() {
-  const { t } = useTranslation(['company', 'identifier', 'common']);
+  const t = useTranslations('company');
+  const tIdentifier = useTranslations('identifier');
   const query = useMyCompanyQuery();
   const [editing, setEditing] = useState(false);
   const [focus, setFocus] = useState<FocusParams>({ id: null, item: null });
@@ -48,19 +48,25 @@ export function CompanyInfoPage() {
         title={t('info.identifyTitle')}
         actions={
           <Button variant="link" onClick={() => setHistoryOpen(true)}>
-            {t('page.historyOpen', { ns: 'identifier' })}
+            {tIdentifier('page.historyOpen')}
           </Button>
         }
       >
         <IdentityVerification />
       </Card>
-      <Modal open={historyOpen} onClose={() => setHistoryOpen(false)} title={t('page.historyTitle', { ns: 'identifier' })} size="wide">
+      <Modal
+        open={historyOpen}
+        onClose={() => setHistoryOpen(false)}
+        title={tIdentifier('page.historyTitle')}
+        size="wide"
+      >
         <IdentifierHistoryTable highlightKey={focus.id} />
       </Modal>
       <Card
         title={t('info.basicTitle')}
         actions={
-          !editing && query.data && (
+          !editing &&
+          query.data && (
             <Button variant="tertiary" onClick={() => setEditing(true)}>
               {t('info.edit')}
             </Button>
@@ -68,12 +74,16 @@ export function CompanyInfoPage() {
         }
       >
         <QueryState query={query} ns="company" skeleton={<Skeleton variant="fields" rows={6} />}>
-          {(company) => (editing ? <EditForm company={company} onClose={() => setEditing(false)} /> : <BasicInfo company={company} />)}
+          {(company) =>
+            editing ? <EditForm company={company} onClose={() => setEditing(false)} /> : <BasicInfo company={company} />
+          }
         </QueryState>
       </Card>
 
       <Card title={t('disclosure.title')}>
-        <QueryState query={query} ns="company" skeleton={<Skeleton variant="fields" rows={1} />}>{(company) => <DisclosureSetting company={company} />}</QueryState>
+        <QueryState query={query} ns="company" skeleton={<Skeleton variant="fields" rows={1} />}>
+          {(company) => <DisclosureSetting company={company} />}
+        </QueryState>
       </Card>
 
       <CancelRegistration />
@@ -82,7 +92,8 @@ export function CompanyInfoPage() {
 }
 
 function DisclosureSetting({ company }: { company: MyCompany }) {
-  const { t } = useTranslation(['company', 'connection']);
+  const t = useTranslations('company');
+  const tConnection = useTranslations('connection');
   const save = useSetDisclosureMutation();
   const showToast = useToastStore((s) => s.show);
   return (
@@ -92,7 +103,11 @@ function DisclosureSetting({ company }: { company: MyCompany }) {
         value={save.isPending ? save.variables : company.disclosure}
         disabled={save.isPending}
         hint={t(company.disclosure ? 'disclosure.hint' : 'disclosure.unsetHint')}
-        onChange={(value) => save.mutate(value, { onSuccess: () => showToast(t('disclosure.saved', { value: t(`connection:disclosure.option.${value}`) })) })}
+        onChange={(value) =>
+          save.mutate(value, {
+            onSuccess: () => showToast(t('disclosure.saved', { value: tConnection(`disclosure.option.${value}`) })),
+          })
+        }
       />
       <ErrorAlert error={save.error} ns="company" />
     </div>
@@ -100,21 +115,29 @@ function DisclosureSetting({ company }: { company: MyCompany }) {
 }
 
 function BasicInfo({ company }: { company: MyCompany }) {
-  const { t } = useTranslation('company');
+  const t = useTranslations('company');
   const formatDate = useFormatDate();
   const country = useCountryName()(company.country);
   const vat = company.country && businessNumberRule(company.country)?.source === 'VIES';
   const businessVerified = company.businessCheck?.result === 'VERIFIED';
   return (
     <div className="u-stack-sm">
-      {(!company.country || !company.businessNumber || !company.address) && <p className="u-small u-muted">{t('info.optionalDetails')}</p>}
+      {(!company.country || !company.businessNumber || !company.address) && (
+        <p className="u-small u-muted">{t('info.optionalDetails')}</p>
+      )}
       <dl className={styles.basicFields}>
         <dt>{t('registration.field.name')}</dt>
         <dd>{company.name}</dd>
         <dt>{t('registration.field.country')}</dt>
         <dd>{country ?? '—'}</dd>
         <dt>{t(vat ? 'registration.field.vatNumber' : 'registration.field.businessNumber')}</dt>
-        <dd>{company.businessNumber ? (company.country === 'KR' ? formatBusinessNumber(company.businessNumber) : company.businessNumber) : '—'}</dd>
+        <dd>
+          {company.businessNumber
+            ? company.country === 'KR'
+              ? formatBusinessNumber(company.businessNumber)
+              : company.businessNumber
+            : '—'}
+        </dd>
         {company.country === 'KR' && (
           <>
             <dt>{t('registration.field.representativeName')}</dt>
@@ -126,7 +149,6 @@ function BasicInfo({ company }: { company: MyCompany }) {
               {company.businessCheck ? (
                 <span className="u-inline">
                   <StatusChip tone={businessVerified ? 'success' : 'danger'}>
-                    {businessVerified && <VerifiedIcon className={styles.verifiedIcon} width={14} height={14} aria-hidden="true" />}
                     {t(`businessCheck.result.${company.businessCheck.result}`)}
                   </StatusChip>
                   <span className="u-small u-muted">{formatDate(company.businessCheck.checkedAt)}</span>

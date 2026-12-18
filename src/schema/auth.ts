@@ -1,6 +1,5 @@
 import { z } from 'zod';
 
-import { VLEI_MAX } from '@/schema/identifier';
 import { companyDetailFields, requireKoreanBusinessNumber, signupCompanyBody } from '@/schema/company';
 import { DISCLOSURE } from '@/constants/connection';
 import { DEMO_GUEST_ID, isDemoGuestPassword } from '@/constants/demo';
@@ -19,6 +18,7 @@ export const myCompanySchema = z.object({
 });
 
 export const meSchema = z.object({
+  kind: z.literal('company'),
   user: z.object({
     id: z.string(),
     email: z.string(),
@@ -29,7 +29,6 @@ export const meSchema = z.object({
 export type Me = z.infer<typeof meSchema>;
 export type MyCompany = z.infer<typeof myCompanySchema>;
 
-
 // Sign-in also accepts older plain ids that are not email addresses; sign-up still requires one
 export const loginInputSchema = z.object({
   email: z.string().trim().min(1, 'validation.required'),
@@ -39,10 +38,14 @@ export type LoginInput = z.infer<typeof loginInputSchema>;
 
 const PASSWORD_RULE = /^(?=.*[A-Za-z])(?=.*\d).{8,64}$/;
 
-// Accept demo guest IDs alongside emails so repeat sign-ups can share the seeded workflow.
+// TODO(demo): Demo guest IDs and their password exception skip the email and password rules; remove before production.
 const signupId = (message?: string) =>
-  z.string().trim().refine((v) => DEMO_GUEST_ID.test(v) || z.email().max(254).safeParse(v).success, message);
-const validSignupPassword = (id: string, password: string) => PASSWORD_RULE.test(password) || isDemoGuestPassword(id, password);
+  z
+    .string()
+    .trim()
+    .refine((v) => DEMO_GUEST_ID.test(v) || z.email().max(254).safeParse(v).success, message);
+const validSignupPassword = (id: string, password: string) =>
+  PASSWORD_RULE.test(password) || isDemoGuestPassword(id, password);
 
 export const signupInputSchema = z
   .object({
@@ -54,8 +57,10 @@ export const signupInputSchema = z
     agreePrivacy: z.boolean().refine((v) => v, 'validation.agreeRequired'),
   })
   .superRefine((v, ctx) => {
-    if (v.password && !validSignupPassword(v.email, v.password)) ctx.addIssue({ code: 'custom', path: ['password'], message: 'validation.passwordRule' });
-    if (v.passwordConfirm && v.passwordConfirm !== v.password) ctx.addIssue({ code: 'custom', path: ['passwordConfirm'], message: 'validation.passwordMismatch' });
+    if (v.password && !validSignupPassword(v.email, v.password))
+      ctx.addIssue({ code: 'custom', path: ['password'], message: 'validation.passwordRule' });
+    if (v.passwordConfirm && v.passwordConfirm !== v.password)
+      ctx.addIssue({ code: 'custom', path: ['passwordConfirm'], message: 'validation.passwordMismatch' });
     requireKoreanBusinessNumber(v, ctx);
   });
 export type SignupInput = z.infer<typeof signupInputSchema>;
@@ -74,21 +79,19 @@ export const EMPTY_SIGNUP: SignupInput = {
   agreePrivacy: false,
 };
 
-
 export const inviteSchema = z.object({
   code: z.string(),
   inviterCompanyName: z.string().nullable(),
 });
 export type Invite = z.infer<typeof inviteSchema>;
 
-
 export const signupBody = z
-  .object({
+  .strictObject({
     email: signupId(),
     password: z.string().min(1),
     inviteCode: z.string().optional(),
     company: signupCompanyBody,
-    vleiCredential: z.string().max(VLEI_MAX).optional(),
+    vleiCredential: z.string().optional(),
   })
   .refine((v) => validSignupPassword(v.email, v.password), { path: ['password'] });
 export type SignupBody = z.input<typeof signupBody>;

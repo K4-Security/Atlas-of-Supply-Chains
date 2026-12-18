@@ -8,4 +8,9 @@ const validDate = (v: string) => {
   return date.getUTCMonth() === m - 1 && date.getUTCDate() === d;
 };
 
-export const mx: BusinessNumberRule = { example: 'ABC010101AB1', normalize: compact, issue: shape(/^[A-ZÑ&]{3}\d{6}[A-Z0-9]{2}[0-9A]$/, validDate), source: null };
+export const mx: BusinessNumberRule = {
+  example: 'ABC010101AB1',
+  normalize: compact,
+  issue: shape(/^[A-ZÑ&]{3}\d{6}[A-Z0-9]{2}[0-9A]$/, validDate),
+  source: null,
+};

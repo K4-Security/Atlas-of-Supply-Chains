@@ -34,7 +34,14 @@
   letter-spacing: 0.02em;
   color: var(--color-text-primary);
   min-width: 0;
-  overflow-wrap: anywhere;
+  /* The bar has a fixed height, so a squeezed name truncates instead of wrapping out of it. */
+  white-space: nowrap;
+}
+
+.logo > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .mark {
@@ -67,7 +74,7 @@
   }
 
   .fullName {
-    display: inline;
+    display: block;
   }
 
   .topnav[data-menu='true'] .brand {

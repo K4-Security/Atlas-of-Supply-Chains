@@ -1,10 +1,10 @@
 'use client';
 
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useCallback, useMemo } from 'react';
 
 import type { FilterValues } from '@/shared/ui/FilterPanel';
-
+import { usePathname, useRouter } from '@/i18n/navigation';
 
 type ListStateOptions = {
   filterKeys: readonly string[];
@@ -74,4 +74,3 @@ export function useListState({ filterKeys, defaultTab }: ListStateOptions) {
       update(Object.fromEntries(filterKeys.map((key) => [key, values[key]?.length ? values[key].join(',') : null]))),
   };
 }
-

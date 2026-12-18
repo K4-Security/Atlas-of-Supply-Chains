@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { TextField } from '@/shared/ui/TextField';
 
@@ -18,8 +18,16 @@ type Field = {
 };
 
 /** Number field for countries other than Korea: EU countries take a VAT number with [Verify] (VIES), others show their format */
-export function ForeignNumberField({ country, field, required }: { country: string; field: Field; required?: boolean }) {
-  const { t } = useTranslation('company');
+export function ForeignNumberField({
+  country,
+  field,
+  required,
+}: {
+  country: string;
+  field: Field;
+  required?: boolean;
+}) {
+  const t = useTranslations('company');
   const rule = businessNumberRule(country);
   const vat = rule?.source === 'VIES';
   const vatCheck = useVatNumberCheck(country, field.value);
@@ -31,6 +39,7 @@ export function ForeignNumberField({ country, field, required }: { country: stri
       spellCheck={false}
       maxLength={COMPANY_MAX.businessNumber}
       {...field}
+      error={vat ? vatCheck.fieldError(field.error) : field.error}
     />
   );
   return vat ? <VatNumberCheck state={vatCheck}>{input}</VatNumberCheck> : input;

@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "title": "Admin dashboard"
+  },
+  "header": {
+    "accountLabel": "Admin account",
+    "logout": "Sign out",
+    "logoutTitle": "Sign out?",
+    "logoutDescription": "The admin session ends and you return to the sign-in page.",
+    "cancel": "Cancel"
+  },
+  "page": {
+    "title": "Supply chain overview",
+    "description": "See how every registered company is connected across supply chains.",
+    "updatedAt": "As of {time}"
+  },
+  "kpi": {
+    "total": "Registered companies",
+    "connected": "Connected companies",
+    "pending": "Pending requests",
+    "companies": "{count, plural, one {# company} other {# companies}}",
+    "requests": "{count, plural, one {# request} other {# requests}}",
+    "ratio": "{percent}% of all ({part}/{total})",
+    "newRequests": "{period}: {count, plural, one {# new request} other {# new requests}}",
+    "changeLine": "{delta} vs. {months, plural, one {# month} other {# months}} ago"
+  },
+  "map": {
+    "title": "Supply chain map",
+    "description": "Every registered company in one network. Arrows point from supplier to customer.",
+    "search": "Find a company",
+    "searchPlaceholder": "Type a company name",
+    "searchSubmit": "Search",
+    "clearSearch": "Clear search and filters",
+    "searching": "Searching companies…",
+    "country": "Country",
+    "allCountries": "All countries",
+    "link": "Connection",
+    "allLinks": "All companies",
+    "linkConnected": "Connected ({count})",
+    "linkIsolated": "Not connected ({count})",
+    "showRequests": "Show pending requests",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fit": "Reset",
+    "filtered": "Showing {shown} of {total} companies",
+    "partnersShown": "{count, plural, one {# direct partner} other {# direct partners}} also shown, faded",
+    "allShown": "Showing all {count} companies",
+    "isolatedNote": "{count} companies without an approved link are drawn in grey on the outer ring.",
+    "canvasLabel": "Supply chain map. Select a company to open its details beside the map.",
+    "emptyFilter": "No company matches these filters.",
+    "noLinksTitle": "No approved supply chain links yet",
+    "noLinksDescription": "All {count} registered companies are unconnected. See them in the company list below.",
+    "noCompaniesTitle": "No companies have registered",
+    "noCompaniesDescription": "Supply chains appear here once companies register.",
+    "selected": "{name} selected"
+  },
+  "tooltip": {
+    "links": "{suppliers} suppliers · {customers} customers",
+    "edge": "{supplier} → {customer}",
+    "requested": "Request pending",
+    "since": "Since {date}"
+  },
+  "legend": {
+    "title": "Legend",
+    "SUPPLIER": "Supplier",
+    "BOTH": "Supplier and customer",
+    "CUSTOMER": "Customer",
+    "ISOLATED": "Unconnected",
+    "selected": "Selected",
+    "connected": "Approved link (supplier → customer)",
+    "requested": "Pending request"
+  },
+  "panel": {
+    "label": "Selected company",
+    "clear": "Clear selection",
+    "country": "Country",
+    "suppliers": "Direct suppliers",
+    "customers": "Direct customers",
+    "registeredAt": "Registered",
+    "identifier": "Identifier check",
+    "disclosure": "Partner disclosure",
+    "disclosureALLOW": "Shown",
+    "disclosureDENY": "Hidden",
+    "disclosureNone": "Not set",
+    "disclosureNote": "This company hides its partners; company views mask them.",
+    "requestsSent": "Sent, pending",
+    "requestsReceived": "Received, pending",
+    "requestsRejected": "Rejected",
+    "history": "Connections",
+    "historyEmpty": "No connection history.",
+    "detailError": "Could not load more details.",
+    "isolatedHint": "Not on the map because it has no approved link.",
+    "partner": "Company",
+    "relation": "Relation",
+    "relationSUPPLIER": "Supplier",
+    "relationCUSTOMER": "Customer",
+    "direction": "Action",
+    "action": {
+      "SENT": "Requested",
+      "CONNECTED": "Accepted",
+      "DISCONNECTED": "Accepted",
+      "REJECTED": "Rejected",
+      "REQUESTED": "Awaiting reply"
+    },
+    "status": "Status",
+    "date": "Date"
+  },
+  "status": {
+    "REQUESTED": "Pending",
+    "CONNECTED": "Connected",
+    "REJECTED": "Rejected",
+    "DISCONNECTED": "Disconnected"
+  },
+  "identifierStatus": {
+    "UNREGISTERED": "Not registered",
+    "VERIFYING": "Checking",
+    "VERIFIED": "Verified",
+    "FAILED": "Failed"
+  },
+  "list": {
+    "searchTitle": "Search results",
+    "allTitle": "All companies",
+    "name": "Company",
+    "country": "Country",
+    "suppliers": "Suppliers",
+    "customers": "Customers",
+    "pending": "Pending requests",
+    "registeredAt": "Registered",
+    "empty": "No company matches.",
+    "pager": "{caption} pages"
+  },
+  "forbidden": {
+    "title": "This page is for admins only",
+    "description": "You are signed in with a company account. Sign in again with the admin account.",
+    "toDashboard": "Go to my dashboard"
+  },
+  "error": {
+    "FORBIDDEN": "Admin access is required",
+    "UNAUTHENTICATED": "Admin sign-in is required"
+  }
+}

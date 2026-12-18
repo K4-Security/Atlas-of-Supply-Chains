@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { Alert } from '../Alert';
 
@@ -10,7 +10,7 @@ type FocusMissingProps = {
 };
 
 export function FocusMissing({ id, rows }: FocusMissingProps) {
-  const { t } = useTranslation('common');
+  const t = useTranslations('common');
   if (!id || !rows || rows.some((r) => r.id === id)) return null;
   return <Alert tone="warning">{t('focusMissing')}</Alert>;
 }

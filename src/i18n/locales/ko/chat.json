@@ -1,0 +1,82 @@
+{
+  "title": "메시지",
+  "menuLabel": "{count, plural, =0 {메시지} other {메시지, 읽지 않은 메시지 #개}}",
+  "open": "채팅",
+  "launcher": {
+    "close": "메시지 닫기"
+  },
+  "dock": {
+    "back": "대화 목록으로",
+    "recent": "최근 대화",
+    "more": "더 보기"
+  },
+  "list": {
+    "empty": "아직 대화가 없습니다.",
+    "emptyHint": "기업 검색이나 공급망 지도에서 연결된 기업을 선택해 대화를 시작하세요.",
+    "error": "대화를 불러오지 못했습니다.",
+    "loadMore": "대화 더 보기",
+    "loadingMore": "대화를 불러오는 중입니다.",
+    "moreError": "대화를 더 불러오지 못했습니다.",
+    "noMessages": "아직 메시지가 없습니다.",
+    "unread": "{count, plural, other {읽지 않은 메시지 #개}}",
+    "readOnly": "읽기 전용",
+    "blocked": {
+      "NOT_CONNECTED": "연결되지 않음",
+      "DISCONNECTED": "연결 종료",
+      "UNAVAILABLE": "탈퇴한 기업",
+      "CLOSED": "종료됨"
+    },
+    "showClosed": "종료된 대화",
+    "closedTitle": "종료된 대화",
+    "closedEmpty": "종료된 대화가 없습니다.",
+    "backToActive": "대화 목록으로"
+  },
+  "window": {
+    "title": "{name} 대화",
+    "history": "메시지 기록",
+    "older": "이전 메시지 보기",
+    "olderLoading": "이전 메시지를 불러오는 중입니다.",
+    "readError": "읽음 상태를 저장하지 못했습니다.",
+    "olderError": "이전 메시지를 불러오지 못했습니다. 다시 시도하세요.",
+    "empty": "메시지를 보내 대화를 시작하세요.",
+    "emptyBlocked": "아직 메시지가 없습니다.",
+    "you": "나",
+    "input": "메시지",
+    "placeholder": "메시지를 입력하세요",
+    "hint": "Enter로 보내고 Shift+Enter로 줄을 바꾸세요.",
+    "send": "보내기",
+    "sending": "보내는 중입니다."
+  },
+  "blocked": {
+    "NOT_CONNECTED": "연결된 기업에만 메시지를 보낼 수 있습니다. 이전 메시지는 계속 볼 수 있습니다.",
+    "DISCONNECTED": "연결을 해제한 기업입니다. 이전 메시지만 볼 수 있습니다.",
+    "UNAVAILABLE": "서비스에서 탈퇴한 기업입니다. 이전 메시지만 볼 수 있습니다.",
+    "CLOSED": "종료된 대화입니다. 이전 메시지만 볼 수 있습니다."
+  },
+  "error": {
+    "CHAT_NOT_CONNECTED": "연결된 기업에만 메시지를 보낼 수 있습니다.",
+    "CHAT_DISCONNECTED": "연결이 종료되어 메시지를 보내지 못했습니다.",
+    "CHAT_UNAVAILABLE": "이 기업이 서비스에서 탈퇴해 메시지를 보내지 못했습니다.",
+    "NOT_FOUND": "대화를 찾을 수 없습니다.",
+    "CHAT_CLOSED": "종료된 대화여서 메시지를 보내지 못했습니다."
+  },
+  "header": {
+    "viewAll": "전체 보기",
+    "viewAllLabel": "{name}의 기업 정보 전체 보기"
+  },
+  "close": {
+    "action": "대화 종료",
+    "title": "이 대화를 종료할까요?",
+    "body": "대화를 종료하면 두 기업 모두 새 메시지를 보낼 수 없습니다. {name} 대화 기록은 ‘종료된 대화’에서 계속 볼 수 있습니다.",
+    "confirm": "대화 종료",
+    "closing": "종료하는 중입니다."
+  },
+  "closed": {
+    "byMe": "{date}에 이 대화를 종료했습니다.",
+    "byPartner": "{date}에 상대 기업({name})에서 이 대화를 종료했습니다.",
+    "reopenHint": "다시 메시지를 보내려면 대화를 다시 여세요.",
+    "noReopen": "연결된 기업과의 대화만 다시 열 수 있습니다.",
+    "reopen": "대화 다시 열기",
+    "reopening": "다시 여는 중입니다."
+  }
+}

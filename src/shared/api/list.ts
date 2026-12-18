@@ -12,4 +12,12 @@ export const pageSchema = <T extends ZodType>(item: T) =>
     focusTab: z.string().nullable().default(null),
   });
 /** Paginated API result carrying rows and the total for the active view. */
-export type Page<T> = { items: T[]; total: number; page: number; pageSize: number; counts: Record<string, number>; tab: string | null; focusTab: string | null };
+export type Page<T> = {
+  items: T[];
+  total: number;
+  page: number;
+  pageSize: number;
+  counts: Record<string, number>;
+  tab: string | null;
+  focusTab: string | null;
+};

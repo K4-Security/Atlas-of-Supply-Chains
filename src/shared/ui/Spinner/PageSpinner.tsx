@@ -1,10 +1,10 @@
 'use client';
 
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { Spinner } from '.';
 
 export function PageSpinner() {
-  const { t } = useTranslation('common');
+  const t = useTranslations('common');
   return <Spinner label={t('state.loading')} layout="page" />;
 }

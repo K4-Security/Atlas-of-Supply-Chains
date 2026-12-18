@@ -1,20 +1,26 @@
 'use client';
 
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
 import { Select } from '@/shared/ui/Select';
 
 import { DISCLOSURE, type Disclosure } from '@/constants/connection';
 
-type DisclosureSelectProps = { value: Disclosure | null; onChange: (value: Disclosure) => void; hint: string; disabled?: boolean };
+type DisclosureSelectProps = {
+  value: Disclosure | null;
+  onChange: (value: Disclosure) => void;
+  hint: string;
+  disabled?: boolean;
+};
 
 export function DisclosureSelect({ value, onChange, hint, disabled }: DisclosureSelectProps) {
-  const { t } = useTranslation(['connection', 'common']);
+  const t = useTranslations('connection');
+  const tCommon = useTranslations('common');
   return (
     <Select
       label={t('disclosure.label')}
       required
-      requiredLabel={t('validation.requiredMark', { ns: 'common' })}
+      requiredLabel={tCommon('validation.requiredMark')}
       placeholder={t('disclosure.placeholder')}
       options={DISCLOSURE.map((v) => ({ value: v, label: t(`disclosure.option.${v}`) }))}
       hint={hint}

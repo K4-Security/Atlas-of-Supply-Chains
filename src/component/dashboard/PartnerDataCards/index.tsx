@@ -2,9 +2,9 @@
 
 import type { UseQueryResult } from '@tanstack/react-query';
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslations } from 'next-intl';
 
-import { useIdentifierVerified } from '@/component/identifier/IdentifierBanner';
+import { useIdentifierVerified } from '@/hooks/identifier';
 import { ROUTES } from '@/shared/config';
 import { linkTargetPath } from '@/shared/config/linkTarget';
 import { requestStage } from '@/constants/onboarding';
@@ -38,16 +38,23 @@ type PartnerDataCardsProps = {
   query: UseQueryResult<Page<DataRequest>>;
 };
 
-
 export function PartnerDataCards({ tab, query }: PartnerDataCardsProps) {
-  const { t } = useTranslation(['dashboard', 'onboarding', 'common']);
+  const t = useTranslations('dashboard');
+  const tOnboarding = useTranslations('onboarding');
+  const tCommon = useTranslations('common');
+  const tConnection = useTranslations('connection');
   const identifierVerified = useIdentifierVerified();
   const approve = useApproveDataRequestMutation();
   const [approving, setApproving] = useState<DataRequest | null>(null);
   const [returning, setReturning] = useState<DataRequest | null>(null);
   const sentTab = tab === 'requestedByMe';
 
-  if (!query.data || isGone(query.error)) return <QueryState query={query} ns="onboarding" skeleton={<Skeleton variant="block" height={180} />}>{() => null}</QueryState>;
+  if (!query.data || isGone(query.error))
+    return (
+      <QueryState query={query} ns="onboarding" skeleton={<Skeleton variant="block" height={180} />}>
+        {() => null}
+      </QueryState>
+    );
   const openRequests = query.data.items.filter((req) => req.status === 'OPEN');
   if (openRequests.length === 0) {
     return (
@@ -63,26 +70,45 @@ export function PartnerDataCards({ tab, query }: PartnerDataCardsProps) {
     setApproving(null);
     approve.reset();
   };
-  const rank = (req: DataRequest) => (requestStage(req) === 'SUBMITTED' ? 0 : 1);
-  const shown = openRequests.sort((a, b) => rank(a) - rank(b) || b.createdAt.localeCompare(a.createdAt)).slice(0, CARD_LIMIT);
-  const ownBlocked = identifierVerified ? null : t('common.ownVerificationRequired', { ns: 'onboarding' });
+  const shown = openRequests.slice(0, CARD_LIMIT);
+  const ownBlocked = identifierVerified ? null : tOnboarding('common.ownVerificationRequired');
 
   return (
     <>
-      {query.isError && <QueryState query={query} ns="onboarding">{() => null}</QueryState>}
+      {query.isError && (
+        <QueryState query={query} ns="onboarding">
+          {() => null}
+        </QueryState>
+      )}
       <ResponsiveGrid variant="boxes">
         {shown.map((req) => {
           const relation = supplyStatusPresentation(req.supplyStatus);
           const done = req.items.filter((i) => i.status === 'DONE').length;
           const submitted = requestStage(req) === 'SUBMITTED';
-          const notReady = submitted ? ownBlocked : t('common.approveHint', { ns: 'onboarding' });
-          const progress = t(sentTab ? 'partnerData.doneCountSent' : 'partnerData.doneCount', { done, count: req.items.length }) +
-            (req.items.length > ITEM_LIMIT ? ' · ' + t('partnerData.moreItems', { count: req.items.length - ITEM_LIMIT }) : '');
+          const state = submitted ? 'submitted' : req.returned ? 'returned' : 'requested';
+          // Only the company holding the data has work here, so its link names that work.
+          const detail = t(
+            sentTab || submitted
+              ? 'partnerData.detail'
+              : `partnerData.action.${req.returned ? 'returned' : 'requested'}`,
+          );
+          const notReady = submitted ? ownBlocked : tOnboarding('common.approveHint');
+          const progress =
+            t(sentTab ? 'partnerData.doneCountSent' : 'partnerData.doneCount', { done, count: req.items.length }) +
+            (req.items.length > ITEM_LIMIT
+              ? ' · ' + t('partnerData.moreItems', { count: req.items.length - ITEM_LIMIT })
+              : '');
           return (
             <article key={req.id} className={styles.card} aria-label={req.company.name}>
               <div className={styles.head}>
-                <h4 className={styles.name + ' u-preview-title'}><CompanyName name={req.company.name} identifierStatus={req.company.identifierStatus} validity={req.company.validity} /></h4>
-                <StatusChip tone={relation.tone}>{t(relation.label)}</StatusChip>
+                <h4 className={styles.name + ' u-preview-title'}>
+                  <CompanyName
+                    name={req.company.name}
+                    identifierStatus={req.company.identifierStatus}
+                    validity={req.company.validity}
+                  />
+                </h4>
+                <StatusChip tone={relation.tone}>{tConnection(relation.label)}</StatusChip>
               </div>
               <p className={styles.role}>{t(sentTab ? 'partnerData.role.owner' : 'partnerData.role.requester')}</p>
               <ul className={styles.items}>
@@ -91,13 +117,23 @@ export function PartnerDataCards({ tab, query }: PartnerDataCardsProps) {
                     <span className="u-preview-title">
                       <DataItemName item={i} />
                     </span>
-                    <span className={styles.itemStatus}>{t(sentTab && (i.status === 'DONE' || i.status === 'MISSING') ? `onboarding:status.sent.${i.status}` : `onboarding:status.data.${i.status}`)}</span>
+                    <span className={styles.itemStatus}>
+                      {tOnboarding(
+                        sentTab && (i.status === 'DONE' || i.status === 'MISSING')
+                          ? `status.sent.${i.status}`
+                          : `status.data.${i.status}`,
+                      )}
+                    </span>
                   </li>
                 ))}
               </ul>
               <div className={styles.summary}>
-                <span className="u-muted u-preview-title" title={progress}>{progress}</span>
-                <strong className={styles.state}>{t(`partnerData.state.${submitted ? 'ALL_DONE' : 'IN_PROGRESS'}`)}</strong>
+                <span className="u-muted u-preview-title" title={progress}>
+                  {progress}
+                </span>
+                <strong className={styles.state}>
+                  {t(`partnerData.state.${sentTab ? 'sent' : 'received'}.${state}`)}
+                </strong>
               </div>
               <div className={styles.actions} data-review={sentTab || undefined}>
                 <ButtonLink
@@ -106,14 +142,22 @@ export function PartnerDataCards({ tab, query }: PartnerDataCardsProps) {
                   fullWidth
                   wrap
                   href={linkTargetPath({ type: sentTab ? 'SENT_DATA' : 'RECEIVED_DATA', id: req.id })}
-                  aria-label={`${req.company.name} ${t('partnerData.detail')}`}
+                  aria-label={`${req.company.name} ${detail}`}
                 >
-                  {t('partnerData.detail')}
+                  {detail}
                 </ButtonLink>
                 {sentTab && (
                   <div className={styles.reviewActions}>
-                    <Button size="small" variant="tertiary" className="u-danger" fullWidth wrap disabledReason={notReady} onClick={() => setReturning(req)}>
-                      {t('onboarding:returned.action')}
+                    <Button
+                      size="small"
+                      variant="tertiary"
+                      className="u-danger"
+                      fullWidth
+                      wrap
+                      disabledReason={notReady}
+                      onClick={() => setReturning(req)}
+                    >
+                      {tOnboarding('returned.action')}
                     </Button>
                     <Button size="small" fullWidth wrap disabledReason={notReady} onClick={() => setApproving(req)}>
                       {t('partnerData.approve')}
@@ -132,14 +176,14 @@ export function PartnerDataCards({ tab, query }: PartnerDataCardsProps) {
           onClose={closeApprove}
           onConfirm={() => approve.mutate(approving.id, { onSuccess: closeApprove })}
           tone="primary"
-          title={t('verification.confirmTitle', { ns: 'onboarding', company: approving.company.name })}
-          confirmLabel={t('verification.approve', { ns: 'onboarding' })}
-          cancelLabel={t('verification.cancel', { ns: 'onboarding' })}
+          title={tOnboarding('verification.confirmTitle', { company: approving.company.name })}
+          confirmLabel={tOnboarding('verification.approve')}
+          cancelLabel={tOnboarding('verification.cancel')}
           busy={approve.isPending}
-          busyLabel={t('state.submitting', { ns: 'common' })}
+          busyLabel={tCommon('state.submitting')}
           confirmDisabled={blocksSubmit(approve.error)}
         >
-          {t('verification.confirmBody', { ns: 'onboarding' })}
+          {tOnboarding('verification.confirmBody')}
           <ErrorAlert error={approve.error} ns="onboarding" />
         </ConfirmModal>
       )}

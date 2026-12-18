@@ -1,6 +1,12 @@
 import { getNotifications, markAllNotificationsRead, markNotificationRead } from '@/api/notification';
 import type { NotificationPage } from '@/schema/notification';
-import { useInfiniteQuery, useMutation, useMutationState, useQueryClient, type InfiniteData } from '@tanstack/react-query';
+import {
+  useInfiniteQuery,
+  useMutation,
+  useMutationState,
+  useQueryClient,
+  type InfiniteData,
+} from '@tanstack/react-query';
 
 export const notificationsQueryKey = ['notifications'] as const;
 const readKey = [...notificationsQueryKey, 'read'] as const;
@@ -60,7 +66,10 @@ export function useReadNotifications(onFailed: (error: unknown, id: string | nul
     },
     onSuccess: async (_, id) => {
       await queryClient.cancelQueries({ queryKey: notificationsQueryKey });
-      queryClient.setQueryData<NotificationData>(notificationsQueryKey, (data) => data && markPages(data, new Set([id])));
+      queryClient.setQueryData<NotificationData>(
+        notificationsQueryKey,
+        (data) => data && markPages(data, new Set([id])),
+      );
     },
     onError: onFailed,
     onSettled: () => {
